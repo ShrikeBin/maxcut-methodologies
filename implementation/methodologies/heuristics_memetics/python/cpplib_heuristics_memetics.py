@@ -114,6 +114,12 @@ _lib.run_grasp.argtypes = [
 _lib.run_grasp.restype = _CResult
 
 
+_lib.run_grasp_pr.argtypes = [
+    ctypes.c_char_p, ctypes.c_uint64, ctypes.c_int, ctypes.c_double, ctypes.c_int
+]
+_lib.run_grasp_pr.restype = _CResult
+
+
 # 4. Helpers
 def _get_c_filename(graph: Graph) -> bytes:
     """Helper to extract and encode graph filename."""
@@ -348,6 +354,24 @@ def grasp_search(
     )
     elapsed_time = time.perf_counter() - start_time
     return _unpack_c_result(c_res, n, "GRASP Search (C++)", elapsed_time)
+
+
+def grasp_pr_search(
+    graph: Graph, 
+    seed: int = 42, 
+    max_iterations: int = 50,
+    alpha: float = 0.3, 
+    elite_size: int = 8
+) -> Result:
+    start_time = time.perf_counter()
+    n = graph.V_count
+    c_filename = _get_c_filename(graph)
+
+    c_res = _lib.run_grasp_pr(
+        c_filename, seed, max_iterations, alpha, elite_size
+    )
+    elapsed_time = time.perf_counter() - start_time
+    return _unpack_c_result(c_res, n, "GRASP + Path Relinking (C++)", elapsed_time)
 
 
 # ============ APPROXIMATIONS ==============

@@ -5,6 +5,7 @@
 #include "CutState.hpp"
 #include <vector>
 #include <cstdint>
+#include <numeric>
 
 struct VNSResult {
     std::vector<int8_t> partition;
@@ -33,6 +34,15 @@ GRASPResult grasp_search(
     uint64_t seed = 42,
     int max_iterations = 50,
     double alpha = 0.3
+);
+
+// Grasp with Path-relinking
+GRASPResult grasp_pr_search(
+    const Graph& graph,
+    uint64_t seed = 42,
+    int max_iterations = 50,
+    double alpha = 0.3,
+    int elite_size = 8
 );
 
 #endif // VNS_HPP

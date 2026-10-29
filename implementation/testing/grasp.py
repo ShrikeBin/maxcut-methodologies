@@ -1,7 +1,6 @@
 import sys
 import glob
 import os
-import subprocess
 from itertools import product
 
 from implementation.util.python.Graph import Graph
@@ -12,6 +11,11 @@ import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics
 GRID = {
     "max_iterations": [10, 30, 100, 250, 500, 1000],
     "alpha": [0.0, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0]
+}
+GRID_PR = {
+    "max_iterations": [10, 30, 100, 250, 500, 1000],
+    "alpha": [0.0, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0],
+    "elite_size": [4, 8, 12, 16, 24]
 }
 TOP_AMOUNT = 10
 SEED = 42
@@ -48,10 +52,16 @@ if __name__ == "__main__":
     print(f"Found {len(graph_files)} graph file(s)\n")
 
     # Generate all configurations once
-    keys = GRID.keys()
-    values = GRID.values()
-    combinations = [dict(zip(keys, combination)) for combination in product(*values)]
-    print(f"Total configurations per graph: {len(combinations)}\n")
+    combinations = [dict(zip(GRID.keys(), combination)) for combination in product(*GRID.values())]
+    combinations_pr = [dict(zip(GRID_PR.keys(), combination)) for combination in product(*GRID_PR.values())]
+    print(f"Total configurations per graph (GRASP): {len(combinations)}")
+    print(f"Total configurations per graph (GRASP+PR): {len(combinations_pr)}\n")
+
+    # (method name, function, configurations)
+    methods = [
+        ("GRASP", cpplibhm.grasp_search, combinations),
+        ("GRASP+PR", cpplibhm.grasp_pr_search, combinations_pr),
+    ]
 
     for file_path in graph_files:
         print("==================================================")
@@ -70,11 +80,11 @@ if __name__ == "__main__":
             RST = "\033[0m"
 
             # Helper execution function
-            def run_config(tag, config):
+            def run_config(tag, config, func):
                 param_box = Parameters(name=tag, **config)
                 print(param_box)
 
-                res = cpplibhm.grasp_search(graph, seed=SEED, **config)
+                res = func(graph, seed=SEED, **config)
                 elapsed = res.execution_time
 
                 p_str = res.clear_partition()
@@ -89,24 +99,6 @@ if __name__ == "__main__":
                     "edges": res.cut_edge_count,
                     "print_str": p_str
                 }
-
-            # ==========================================
-            # GRID SEARCH
-            # ==========================================
-            print(f"\n{MAGENTA}*** GRID SEARCH: GRASP Search ***{RST}\n")
-            results_tracker = []
-
-            for idx, config in enumerate(combinations, 1):
-                tag = f"GRASP Search [Config #{idx}/{len(combinations)}]"
-                results_tracker.append(run_config(tag, config))
-
-            # ==========================================
-            # LEADERBOARD & SUMMARY
-            # ==========================================
-            print()
-            print("==================================================")
-            print(f"RESULTS SUMMARY: {file_path}")
-            print("==================================================\n")
 
             def print_leaderboard(title, tracker):
                 top_x = sorted(tracker, key=lambda x: (-x["weight"], x["time"]))[:TOP_AMOUNT]
@@ -123,21 +115,40 @@ if __name__ == "__main__":
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
                 print("\n".join(box_lines))
 
-            print_leaderboard("TOP GRASP SEARCH CONFIGURATIONS", results_tracker)
-            print()
+            for METHOD, func, configs in methods:
 
-            import csv
-            CSV_PATH = "all_results.csv"
-            METHOD = "GRASP" 
-            write_header = not os.path.exists(CSV_PATH) or os.path.getsize(CSV_PATH) == 0
-            with open(CSV_PATH, "a", newline="") as f:
-                w = csv.writer(f)
-                if write_header:
-                    w.writerow(["method", "graph", "config_idx", "config", "weight", "cut_edges", "time_s"])
-                for i, r in enumerate(results_tracker, 1):
-                    cfg = ";".join(f"{k}={v}" for k, v in r["config"].items())
-                    w.writerow([METHOD, os.path.basename(file_path), i, cfg, r["weight"], r["edges"], f"{r['time']:.6f}"])
-            print(f"[+] Appended {len(results_tracker)} rows to {CSV_PATH}")
+                # ==========================================
+                # GRID SEARCH
+                # ==========================================
+                print(f"\n{MAGENTA}*** GRID SEARCH: {METHOD} ***{RST}\n")
+                results_tracker = []
+
+                for idx, config in enumerate(configs, 1):
+                    tag = f"{METHOD} [Config #{idx}/{len(configs)}]"
+                    results_tracker.append(run_config(tag, config, func))
+
+                # ==========================================
+                # LEADERBOARD & SUMMARY
+                # ==========================================
+                print()
+                print("==================================================")
+                print(f"RESULTS SUMMARY ({METHOD}): {file_path}")
+                print("==================================================\n")
+
+                print_leaderboard(f"TOP {METHOD} CONFIGURATIONS", results_tracker)
+                print()
+
+                import csv
+                CSV_PATH = "all_results.csv"
+                write_header = not os.path.exists(CSV_PATH) or os.path.getsize(CSV_PATH) == 0
+                with open(CSV_PATH, "a", newline="") as f:
+                    w = csv.writer(f)
+                    if write_header:
+                        w.writerow(["method", "graph", "config_idx", "config", "weight", "cut_edges", "time_s"])
+                    for i, r in enumerate(results_tracker, 1):
+                        cfg = ";".join(f"{k}={v}" for k, v in r["config"].items())
+                        w.writerow([METHOD, os.path.basename(file_path), i, cfg, r["weight"], r["edges"], f"{r['time']:.6f}"])
+                print(f"[+] Appended {len(results_tracker)} rows to {CSV_PATH}")
 
         except Exception as e:
             print(f"Error occurred: {e}")

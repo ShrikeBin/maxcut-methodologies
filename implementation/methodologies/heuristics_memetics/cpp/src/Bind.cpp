@@ -218,4 +218,17 @@ extern "C" {
         auto res = grasp_search(graph, seed, max_iterations, alpha);
         return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
     }
+
+    CResult run_grasp_pr(
+        const char* filename, 
+        uint64_t seed, 
+        int max_iterations,
+        double alpha, 
+        int elite_size
+    ) {
+        Graph graph(filename);
+        int n = graph.vertex_count();
+        auto res = grasp_pr_search(graph, seed, max_iterations, alpha, elite_size);
+        return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
+    }
 }

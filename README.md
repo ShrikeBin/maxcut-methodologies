@@ -71,7 +71,8 @@ For large-scale graph instances where exact MIP solvers and SDP approximations b
 - **Greedy Randomized Adaptive Search Procedure (GRASP)**
   - **General idea:** Multi-start metaheuristic. Each iteration (1) constructs a partition vertex by vertex: a random first vertex is placed, then at each step the gains of all unassigned vertices are computed, a Restricted Candidate List (RCL) is formed from vertices whose gain is within $\alpha \cdot (\text{max} - \text{min})$ of the best gain, and one RCL member is chosen at random and assigned to a side according to the sign of its gain; then (2) improves the constructed partition with Kernighan-Lin local search. The parameter $\alpha$ controls greediness (0 = purely greedy, 1 = purely random).
   - **Parallelization:** Iterations are distributed dynamically across OpenMP threads, each with its own random number generator and thread-local best; thread-local bests are merged in a critical section.
-  - **Potential Key References / Publications:** *[Cite Feo & Resende, 1995]*
+  - **Path Relinking** Another version of GRASP is presented that aims to improve on basic GRASP by using elite solution templates and tries to apply similar paths onto a new solution.
+  - **Potential Key References / Publications:** *[Cite Feo & Resende, 1995, glover1997 for path relinking]*
 
 - **Simulated Annealing**
   - **General idea:** Probabilistic metaheuristic modeling thermodynamic annealing. At each step a random vertex is selected and its flip gain $\Delta$ evaluated; improving moves are always accepted, while cut-decreasing moves are accepted with the Metropolis probability $e^{\Delta / T}$.
