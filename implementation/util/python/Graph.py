@@ -10,10 +10,18 @@ class Graph:
         self.isWeighted = int(lines[1].split("=")[1].strip())
         self.V_count = int(lines[2].split("=")[1].strip())
         self.E_count = int(lines[3].split("=")[1].strip())
+        self.description = str(lines[4].split("=")[1].strip())
         
         self.matrix = [[0.0] * (self.V_count + 1) for _ in range(self.V_count + 1)]
-            
-        for line in lines[4:]:
+
+        # Find where '/*' graph starts
+        START_IDX = 0
+        for idx, line in enumerate(lines):
+            if line.strip().startswith("/*"):
+                START_IDX = idx + 1
+                break
+
+        for line in lines[START_IDX:]:
             clean_line = line.strip()
             if not clean_line or clean_line.startswith("/*") or clean_line.startswith("*/"):
                 continue
