@@ -76,7 +76,11 @@ _lib.run_genetic_algorithm.argtypes = [
     ctypes.c_uint64,               # Seed
     ctypes.c_int,                  # Population size
     ctypes.c_int,                  # Generations
-    ctypes.c_double,               # Mutation rate
+    ctypes.c_double,               # Mutation rate (< 0 => 1/n)
+    ctypes.c_double,               # Crossover probability
+    ctypes.c_int,                  # Tournament size k
+    ctypes.c_int,                  # Elite count
+    ctypes.c_int,                  # No-improve limit (0 = disabled)
     ctypes.POINTER(ctypes.c_int8)  # Initial partition pointer (or NULL)
 ]
 _lib.run_genetic_algorithm.restype = _CResult
@@ -86,7 +90,11 @@ _lib.run_genetic_ls_algorithm.argtypes = [
     ctypes.c_uint64,               # Seed
     ctypes.c_int,                  # Population size
     ctypes.c_int,                  # Generations
-    ctypes.c_double,               # Mutation rate
+    ctypes.c_double,               # Mutation rate (< 0 => 1/n)
+    ctypes.c_double,               # Crossover probability
+    ctypes.c_int,                  # Tournament size k
+    ctypes.c_int,                  # Elite count
+    ctypes.c_int,                  # No-improve limit (0 = disabled)
     ctypes.POINTER(ctypes.c_int8)  # Initial partition pointer (or NULL)
 ]
 _lib.run_genetic_ls_algorithm.restype = _CResult
@@ -94,10 +102,13 @@ _lib.run_genetic_ls_algorithm.restype = _CResult
 _lib.run_island_ls_algorithm.argtypes = [
     ctypes.c_char_p,               # Graph filename
     ctypes.c_uint64,               # Seed
-    ctypes.c_int,                  # Population size
+    ctypes.c_int,                  # Population size (total, split between islands)
     ctypes.c_int,                  # Generations
     ctypes.c_int,                  # Migration interval
-    ctypes.c_double,               # Mutation rate
+    ctypes.c_double,               # Mutation rate (< 0 => 1/n)
+    ctypes.c_double,               # Crossover probability
+    ctypes.c_int,                  # Tournament size k
+    ctypes.c_int,                  # Elite count
     ctypes.POINTER(ctypes.c_int8)  # Initial partition pointer (or NULL)
 ]
 _lib.run_island_ls_algorithm.restype = _CResult
@@ -251,9 +262,13 @@ def genetic_algorithm(
     graph: Graph,
     seed: int = 42,
     initial_result: Optional[Result] = None,
-    population_size: int = 30,
-    generations: int = 100,
-    mutation_rate: float = 0.05
+    population_size: int = 100,
+    generations: int = 1000,
+    mutation_rate: float = -1.0,
+    crossover_prob: float = 0.9,
+    tournament_k: int = 3,
+    elite_count: int = 1,
+    no_improve_limit: int = 0
 ) -> Result:
     start_time = time.perf_counter()
     n = graph.V_count
@@ -261,7 +276,8 @@ def genetic_algorithm(
     c_init_partition = _convert_partition_to_c(initial_result, n)
 
     c_res = _lib.run_genetic_algorithm(
-        c_filename, seed, population_size, generations, mutation_rate, c_init_partition
+        c_filename, seed, population_size, generations, mutation_rate,
+        crossover_prob, tournament_k, elite_count, no_improve_limit, c_init_partition
     )
     elapsed_time = time.perf_counter() - start_time
     base_tag = "Genetic Algorithm (C++)"
@@ -275,8 +291,12 @@ def genetic_ls_algorithm(
     seed: int = 42,
     initial_result: Optional[Result] = None,
     population_size: int = 30,
-    generations: int = 100,
-    mutation_rate: float = 0.05
+    generations: int = 30,
+    mutation_rate: float = -1.0,
+    crossover_prob: float = 0.9,
+    tournament_k: int = 3,
+    elite_count: int = 1,
+    no_improve_limit: int = 0
 ) -> Result:
     start_time = time.perf_counter()
     n = graph.V_count
@@ -284,7 +304,8 @@ def genetic_ls_algorithm(
     c_init_partition = _convert_partition_to_c(initial_result, n)
 
     c_res = _lib.run_genetic_ls_algorithm(
-        c_filename, seed, population_size, generations, mutation_rate, c_init_partition
+        c_filename, seed, population_size, generations, mutation_rate,
+        crossover_prob, tournament_k, elite_count, no_improve_limit, c_init_partition
     )
     elapsed_time = time.perf_counter() - start_time
     base_tag = "Memetic Algorithm + ls (C++)"
@@ -297,10 +318,13 @@ def island_ls_algorithm(
     graph: Graph,
     seed: int = 42,
     initial_result: Optional[Result] = None,
-    population_size: int = 30,
-    generations: int = 100,
-    migration_interval: int = 10,
-    mutation_rate: float = 0.05
+    population_size: int = 60,
+    generations: int = 30,
+    migration_interval: int = 5,
+    mutation_rate: float = -1.0,
+    crossover_prob: float = 0.9,
+    tournament_k: int = 3,
+    elite_count: int = 1
 ) -> Result:
     start_time = time.perf_counter()
     n = graph.V_count
@@ -308,7 +332,8 @@ def island_ls_algorithm(
     c_init_partition = _convert_partition_to_c(initial_result, n)
 
     c_res = _lib.run_island_ls_algorithm(
-        c_filename, seed, population_size, generations, migration_interval, mutation_rate, c_init_partition
+        c_filename, seed, population_size, generations, migration_interval,
+        mutation_rate, crossover_prob, tournament_k, elite_count, c_init_partition
     )
     elapsed_time = time.perf_counter() - start_time
     base_tag = "Island Memetic Algorithm + ls (C++)"

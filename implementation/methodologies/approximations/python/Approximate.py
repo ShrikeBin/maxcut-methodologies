@@ -38,7 +38,7 @@ def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bo
         # Diagonal constraint: X_ii == 1
         M.constraint("diag_one", X.diag(), mf.Domain.equalsTo(1.0))
         
-        # Maximize: 0.25 * (total_W - Tr(W * X))
+        # Maximize: 0.25 * (total_W - Tr(W * X)) because each edge is doubled
         # Expr.dot performs an efficient elementwise inner product
         M.objective(
             mf.ObjectiveSense.Maximize, 

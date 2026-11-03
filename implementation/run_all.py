@@ -150,6 +150,7 @@ if __name__ == "__main__":
                     run_and_track("GRASP Search", cpplibhm.grasp_search, graph, seed=42, max_iterations=30, alpha=0.3)
 
                     # --- Evolutionary & Memetic Algorithms (C++) ---
+                    #TODO update args
                     run_and_track("Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, population_size=30, generations=100, mutation_rate=0.05)
                     run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, population_size=30, generations=100, mutation_rate=0.05)
                     run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, population_size=30, generations=100, migration_interval=10, mutation_rate=0.05)
@@ -188,6 +189,7 @@ if __name__ == "__main__":
                     run_and_track("Warm Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, initial_result=warmResult, k_max=4, max_iterations=500, prep_time=gw_time)
 
                     # --- Warm-Started Evolutionary & Memetic Algorithms ---
+                    #TODO update args
                     run_and_track("Warm Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, initial_result=warmResult, population_size=30, generations=100, mutation_rate=0.05, prep_time=gw_time)
                     run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=30, generations=100, mutation_rate=0.05, prep_time=gw_time)
                     run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=30, generations=100, migration_interval=10, mutation_rate=0.05, prep_time=gw_time)

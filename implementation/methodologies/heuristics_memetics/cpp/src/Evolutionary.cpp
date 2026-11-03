@@ -6,242 +6,182 @@
 
 struct Individual {
     std::vector<int8_t> chromosome;
-    double fitness;
+    double fitness = -1e18;
 };
 
-// Uniform Crossover
-static Individual crossover(const Individual& p1, const Individual& p2, std::mt19937_64& rng, const Graph& graph) {
-    const int n = graph.vertex_count();
-    std::vector<int8_t> child(n);
-    std::uniform_real_distribution<double> dist(0.0, 1.0);
+static bool fitter(const Individual& a, const Individual& b) { return a.fitness > b.fitness; }
 
-    for (int i = 0; i < n; ++i) {
-        child[i] = (dist(rng) < 0.5) ? p1.chromosome[i] : p2.chromosome[i];
+static Individual make_individual(const Graph& g, std::vector<int8_t> c, bool use_ls,
+                                  std::mt19937_64& rng) {
+    if (use_ls) {
+        auto r = local_search(g, rng(), &c, LocalSearchMode::KERNIGHAN_LIN);
+        return { r.partition, r.cut_weight };
     }
-
-    CutState state(graph);
-    state.set_partition(child);
-    return { child, state.cut_weight() };
+    CutState s(g);
+    s.set_partition(c);
+    double f = s.cut_weight();
+    return { std::move(c), f };
 }
 
-// Mutation
-static void mutate(Individual& ind, double mutation_rate, std::mt19937_64& rng, const Graph& graph) {
-    std::uniform_real_distribution<double> dist(0.0, 1.0);
-    bool changed = false;
-    for (size_t i = 0; i < ind.chromosome.size(); ++i) {
-        if (dist(rng) < mutation_rate) {
-            ind.chromosome[i] = 1 - ind.chromosome[i];
-            changed = true;
-        }
+static std::vector<Individual> init_population(const Graph& g, int size, bool use_ls,
+                                               const std::vector<int8_t>* init,
+                                               std::mt19937_64& rng) {
+    const int n = g.vertex_count();
+    std::vector<Individual> pop;
+    pop.reserve(size);
+    if (init) pop.push_back(make_individual(g, *init, use_ls, rng));
+    while (static_cast<int>(pop.size()) < size) {
+        std::vector<int8_t> c(n);
+        for (auto& x : c) x = rng() & 1;
+        pop.push_back(make_individual(g, std::move(c), use_ls, rng));
     }
-    if (changed) {
-        CutState state(graph);
-        state.set_partition(ind.chromosome);
-        ind.fitness = state.cut_weight();
+    return pop;
+}
+
+// Selection
+static int tournament_select(const std::vector<Individual>& pop, int k, std::mt19937_64& rng) {
+    std::uniform_int_distribution<int> d(0, static_cast<int>(pop.size()) - 1);
+    int best = d(rng);
+    for (int i = 1; i < k; ++i) {
+        int c = d(rng);
+        if (pop[c].fitness > pop[best].fitness) best = c;
     }
+    return best;
+}
+
+// Crossover
+static std::vector<int8_t> crossover(const std::vector<int8_t>& a, std::vector<int8_t> b,
+                                     std::mt19937_64& rng) {
+    const int n = static_cast<int>(a.size());
+    int diff = 0;
+    for (int i = 0; i < n; ++i) diff += (a[i] != b[i]);
+    if (diff > n / 2) for (auto& x : b) x = 1 - x;
+
+    std::vector<int8_t> child(n);
+    for (int i = 0; i < n; ++i) child[i] = (rng() & 1) ? a[i] : b[i];
+    return child;
+}
+
+// One Generation - elite passes - rest is children
+static void next_generation(const Graph& g, std::vector<Individual>& pop, const EvoParams& p,
+                            double mu, bool use_ls, std::mt19937_64& rng) {
+    const int P = static_cast<int>(pop.size());
+    std::sort(pop.begin(), pop.end(), fitter);
+
+    std::vector<Individual> next;
+    next.reserve(P);
+    const int elite = std::min(p.elite_count, P);
+    for (int i = 0; i < elite; ++i) next.push_back(pop[i]);
+
+    std::uniform_real_distribution<double> u(0.0, 1.0);
+    while (static_cast<int>(next.size()) < P) {
+        int i1 = tournament_select(pop, p.tournament_k, rng);
+        int i2 = tournament_select(pop, p.tournament_k, rng);
+        for (int t = 0; i2 == i1 && t < 5; ++t) i2 = tournament_select(pop, p.tournament_k, rng);
+
+        std::vector<int8_t> child = (u(rng) < p.crossover_prob)
+            ? crossover(pop[i1].chromosome, pop[i2].chromosome, rng)
+            : pop[i1].chromosome;
+
+        for (auto& x : child) if (u(rng) < mu) x = 1 - x;
+
+        next.push_back(make_individual(g, std::move(child), use_ls, rng));
+    }
+    pop = std::move(next);
+}
+
+static double best_fitness(const std::vector<Individual>& pop) {
+    double b = -1e18;
+    for (const auto& ind : pop) b = std::max(b, ind.fitness);
+    return b;
+}
+
+static EvolutionaryResult run_generational(const Graph& g, uint64_t seed, const EvoParams& p,
+                                           bool use_ls, const std::vector<int8_t>* init) {
+    const int n = g.vertex_count();
+    const double mu = (p.mutation_rate < 0.0) ? 1.0 / n : p.mutation_rate;
+    std::mt19937_64 rng(seed);
+
+    auto pop = init_population(g, p.population_size, use_ls, init, rng);
+    double best = best_fitness(pop);
+    int no_improve = 0;
+
+    for (int gen = 0; gen < p.generations; ++gen) {
+        next_generation(g, pop, p, mu, use_ls, rng);
+
+        double gb = best_fitness(pop);
+        if (gb > best + 1e-9) { best = gb; no_improve = 0; }
+        else                  { ++no_improve; }
+
+        if (p.no_improve_limit > 0 && no_improve >= p.no_improve_limit) break;
+    }
+
+    std::sort(pop.begin(), pop.end(), fitter);
+    CutState final_state(g);
+    final_state.set_partition(pop[0].chromosome);
+    return { pop[0].chromosome, pop[0].fitness, final_state.cut_edge_count() };
 }
 
 // ----------------------------------------------------------------------------
 // 1. PURE GENETIC ALGORITHM
 // ----------------------------------------------------------------------------
-EvolutionaryResult genetic_algorithm(
-    const Graph& graph, uint64_t seed,
-    int population_size, int generations, double mutation_rate,
-    const std::vector<int8_t>* initial_partition
-) {
-    const int n = graph.vertex_count();
-    std::mt19937_64 rng(seed);
-    std::uniform_int_distribution<int> pop_dist(0, population_size - 1);
-
-    std::vector<Individual> pop(population_size);
-    int start_idx = 0;
-
-    if (initial_partition != nullptr) {
-        CutState state(graph);
-        state.set_partition(*initial_partition);
-        pop[0] = { *initial_partition, state.cut_weight() };
-        start_idx = 1;
-    }
-
-    for (int i = start_idx; i < population_size; ++i) {
-        std::vector<int8_t> part(n);
-        for (int j = 0; j < n; ++j) part[j] = rng() % 2;
-        CutState state(graph);
-        state.set_partition(part);
-        pop[i] = { part, state.cut_weight() };
-    }
-
-    for (int gen = 0; gen < generations; ++gen) {
-        std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-            return a.fitness > b.fitness;
-        });
-
-        int p1_idx = std::min(pop_dist(rng), pop_dist(rng));
-        int p2_idx = std::min(pop_dist(rng), pop_dist(rng));
-
-        Individual child = crossover(pop[p1_idx], pop[p2_idx], rng, graph);
-        mutate(child, mutation_rate, rng, graph);
-
-        if (child.fitness > pop.back().fitness) {
-            pop.back() = child;
-        }
-    }
-
-    std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-        return a.fitness > b.fitness;
-    });
-
-    CutState final_state(graph);
-    final_state.set_partition(pop[0].chromosome);
-    return { pop[0].chromosome, pop[0].fitness, final_state.cut_edge_count() };
+EvolutionaryResult genetic_algorithm(const Graph& g, uint64_t seed, const EvoParams& p,
+                                     const std::vector<int8_t>* init) {
+    return run_generational(g, seed, p, /*use_ls=*/false, init);
 }
 
 // ----------------------------------------------------------------------------
-// 2. MEMETIC ALGORITHM WITH KERNIGHAN-LIN (Single Threaded / Sequential)
+// 2. MEMETIC ALGORITHM WITH KERNIGHAN-LIN
 // ----------------------------------------------------------------------------
-EvolutionaryResult genetic_ls_algorithm(
-    const Graph& graph, uint64_t seed,
-    int population_size, int generations, double mutation_rate,
-    const std::vector<int8_t>* initial_partition
-) {
-    const int n = graph.vertex_count();
-    std::mt19937_64 rng(seed);
-    std::uniform_int_distribution<int> pop_dist(0, population_size - 1);
-
-    std::vector<Individual> pop(population_size);
-    int start_idx = 0;
-
-    if (initial_partition != nullptr) {
-        auto ls_res = local_search(graph, rng(), initial_partition, LocalSearchMode::KERNIGHAN_LIN);
-        pop[0] = { ls_res.partition, ls_res.cut_weight };
-        start_idx = 1;
-    }
-
-    for (int i = start_idx; i < population_size; ++i) {
-        std::vector<int8_t> part(n);
-        for (int j = 0; j < n; ++j) part[j] = rng() % 2;
-
-        auto ls_res = local_search(graph, rng(), &part, LocalSearchMode::KERNIGHAN_LIN);
-        pop[i] = { ls_res.partition, ls_res.cut_weight };
-    }
-
-    for (int gen = 0; gen < generations; ++gen) {
-        std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-            return a.fitness > b.fitness;
-        });
-
-        int p1_idx = std::min(pop_dist(rng), pop_dist(rng));
-        int p2_idx = std::min(pop_dist(rng), pop_dist(rng));
-
-        Individual child = crossover(pop[p1_idx], pop[p2_idx], rng, graph);
-        mutate(child, mutation_rate, rng, graph);
-
-        // Kernighan-Lin Refinement
-        auto ls_res = local_search(graph, rng(), &child.chromosome, LocalSearchMode::KERNIGHAN_LIN);
-        child.chromosome = ls_res.partition;
-        child.fitness = ls_res.cut_weight;
-
-        if (child.fitness > pop.back().fitness) {
-            pop.back() = child;
-        }
-    }
-
-    std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-        return a.fitness > b.fitness;
-    });
-
-    CutState final_state(graph);
-    final_state.set_partition(pop[0].chromosome);
-    return { pop[0].chromosome, pop[0].fitness, final_state.cut_edge_count() };
+EvolutionaryResult genetic_ls_algorithm(const Graph& g, uint64_t seed, const EvoParams& p,
+                                        const std::vector<int8_t>* init) {
+    return run_generational(g, seed, p, /*use_ls=*/true, init);
 }
 
 // ----------------------------------------------------------------------------
-// 3. ISLAND MODEL MEMETIC ALGORITHM (Parallel with Ring Migration)
+// 3. ISLAND MODEL MEMETIC ALGORITHM (ring migration)
+// No no_improve_limit: paralelization requirement.
 // ----------------------------------------------------------------------------
-EvolutionaryResult island_ls_algorithm(
-    const Graph& graph, uint64_t seed,
-    int population_size, int generations,
-    int migration_interval, double mutation_rate,
-    const std::vector<int8_t>* initial_partition
-) {
-    const int n = graph.vertex_count();
-    int num_islands = omp_get_max_threads();
-    int island_pop_size = std::max(4, population_size / num_islands);
+EvolutionaryResult island_ls_algorithm(const Graph& g, uint64_t seed, const EvoParams& p,
+                                       int migration_interval,
+                                       const std::vector<int8_t>* init) {
+    const int n = g.vertex_count();
+    const double mu = (p.mutation_rate < 0.0) ? 1.0 / n : p.mutation_rate;
+    const int num_islands = (p.num_islands >= 1) ? p.num_islands : omp_get_max_threads();
+    const int island_size = std::max(4, p.population_size / num_islands);
 
-    std::vector<std::vector<Individual>> islands(num_islands, std::vector<Individual>(island_pop_size));
-    std::vector<Individual> migration_buffers(num_islands);
+    EvoParams ip = p;
+    ip.population_size = island_size;
+
+    std::vector<std::vector<Individual>> islands(num_islands);
+    std::vector<Individual> buffers(num_islands);
 
     #pragma omp parallel num_threads(num_islands)
     {
-        int tid = omp_get_thread_num();
+        const int tid = omp_get_thread_num();
         std::mt19937_64 rng(seed + tid * 777);
-        std::uniform_int_distribution<int> pop_dist(0, island_pop_size - 1);
 
         auto& pop = islands[tid];
-        int start_idx = 0;
+        pop = init_population(g, island_size, /*use_ls=*/true, init, rng);
 
-        if (initial_partition != nullptr) {
-            auto ls_res = local_search(graph, rng(), initial_partition, LocalSearchMode::KERNIGHAN_LIN);
-            pop[0] = { ls_res.partition, ls_res.cut_weight };
-            start_idx = 1;
-        }
-
-        // Initialize local population with ls refinement
-        for (int i = start_idx; i < island_pop_size; ++i) {
-            std::vector<int8_t> part(n);
-            for (int j = 0; j < n; ++j) part[j] = rng() % 2;
-            
-            auto ls_res = local_search(graph, rng(), &part, LocalSearchMode::KERNIGHAN_LIN);
-            pop[i] = { ls_res.partition, ls_res.cut_weight };
-        }
-
-        for (int gen = 0; gen < generations; ++gen) {
-            std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-                return a.fitness > b.fitness;
-            });
-
-            // Handle Ring Migration at fixed intervals
+        for (int gen = 0; gen < p.generations; ++gen) {
             if (gen > 0 && gen % migration_interval == 0) {
-                migration_buffers[tid] = pop[0]; // Export best individual to buffer
-
+                std::sort(pop.begin(), pop.end(), fitter);
+                buffers[tid] = pop[0];
                 #pragma omp barrier
-
-                // Import elite individual from neighboring island (Ring topology)
-                int source_island = (tid + num_islands - 1) % num_islands;
-                pop.back() = migration_buffers[source_island];
-
+                pop.back() = buffers[(tid + num_islands - 1) % num_islands];
                 #pragma omp barrier
             }
-
-            int p1_idx = std::min(pop_dist(rng), pop_dist(rng));
-            int p2_idx = std::min(pop_dist(rng), pop_dist(rng));
-
-            Individual child = crossover(pop[p1_idx], pop[p2_idx], rng, graph);
-            mutate(child, mutation_rate, rng, graph);
-
-            auto ls_res = local_search(graph, rng(), &child.chromosome, LocalSearchMode::KERNIGHAN_LIN);
-            child.chromosome = ls_res.partition;
-            child.fitness = ls_res.cut_weight;
-
-            if (child.fitness > pop.back().fitness) {
-                pop.back() = child;
-            }
+            next_generation(g, pop, ip, mu, /*use_ls=*/true, rng);
         }
-
-        std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) {
-            return a.fitness > b.fitness;
-        });
+        std::sort(pop.begin(), pop.end(), fitter);
     }
 
-    // Find global best across all islands
-    Individual global_best{ {}, -1e18 };
-    for (int i = 0; i < num_islands; ++i) {
-        if (islands[i][0].fitness > global_best.fitness) {
-            global_best = islands[i][0];
-        }
-    }
+    Individual global_best;
+    for (const auto& isl : islands)
+        if (!isl.empty() && isl[0].fitness > global_best.fitness) global_best = isl[0];
 
-    CutState final_state(graph);
+    CutState final_state(g);
     final_state.set_partition(global_best.chromosome);
     return { global_best.chromosome, global_best.fitness, final_state.cut_edge_count() };
 }

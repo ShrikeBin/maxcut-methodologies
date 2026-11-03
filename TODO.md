@@ -15,22 +15,16 @@
         - [ ] tabu search
         - [ ] VNS
 
+- `Graph generation`
+  - apply different models of random graph generation for testing
+    - [ ] Erdős–Rényi Model
+      - [x] uniform
+      - [ ] binomial
+    - [ ] Barabási–Albert Model
+    - [ ] Watts–Strogatz Model
+    - [ ] Stochastic Block Model
+
 ## Writing actual text
-- `Exact Solution`:
-    - Document how it is created
-
-- `Approximations`:
-    - Document and explain better Goeamns (what is it, its projections)
-
-- `Heuristics`:
-    - Document VNS
-    - Document GRASP
-    - Document Kerninghan-Lin/Fiduccia–Mattheyses inspired Variable Depth Pass
-    - Document the implementation of Local Search
-    - Document the implementation of Tabu Search
-    - Document the implementation of Genetic
-    - Document the implementation of Island Genetic
-
 - `Qubo`:
     - Document QAOA
     - Document IBM passes

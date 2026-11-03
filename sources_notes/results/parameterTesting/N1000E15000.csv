@@ -99,512 +99,6 @@ VNS,N1000E15000.graph,33,k_max=12;max_iterations=500,9407.0,9407,18.367430
 VNS,N1000E15000.graph,34,k_max=12;max_iterations=1000,9407.0,9407,36.748956
 VNS,N1000E15000.graph,35,k_max=12;max_iterations=2500,9407.0,9407,91.848344
 VNS,N1000E15000.graph,36,k_max=12;max_iterations=5000,9407.0,9407,183.615646
-Island Genetic Memetic,N1000E15000.graph,1,population_size=10;generations=50;migration_interval=5;mutation_rate=0.01,9506.0,9506,0.572060
-Island Genetic Memetic,N1000E15000.graph,2,population_size=10;generations=50;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.531341
-Island Genetic Memetic,N1000E15000.graph,3,population_size=10;generations=50;migration_interval=5;mutation_rate=0.1,9513.0,9513,0.645516
-Island Genetic Memetic,N1000E15000.graph,4,population_size=10;generations=50;migration_interval=5;mutation_rate=0.2,9519.0,9519,0.723451
-Island Genetic Memetic,N1000E15000.graph,5,population_size=10;generations=50;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.516517
-Island Genetic Memetic,N1000E15000.graph,6,population_size=10;generations=50;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.520308
-Island Genetic Memetic,N1000E15000.graph,7,population_size=10;generations=50;migration_interval=10;mutation_rate=0.1,9513.0,9513,0.590006
-Island Genetic Memetic,N1000E15000.graph,8,population_size=10;generations=50;migration_interval=10;mutation_rate=0.2,9519.0,9519,0.648986
-Island Genetic Memetic,N1000E15000.graph,9,population_size=10;generations=50;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.462922
-Island Genetic Memetic,N1000E15000.graph,10,population_size=10;generations=50;migration_interval=20;mutation_rate=0.05,9502.0,9502,0.481181
-Island Genetic Memetic,N1000E15000.graph,11,population_size=10;generations=50;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.556991
-Island Genetic Memetic,N1000E15000.graph,12,population_size=10;generations=50;migration_interval=20;mutation_rate=0.2,9516.0,9516,0.659223
-Island Genetic Memetic,N1000E15000.graph,13,population_size=10;generations=50;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.403352
-Island Genetic Memetic,N1000E15000.graph,14,population_size=10;generations=50;migration_interval=50;mutation_rate=0.05,9502.0,9502,0.402646
-Island Genetic Memetic,N1000E15000.graph,15,population_size=10;generations=50;migration_interval=50;mutation_rate=0.1,9509.0,9509,0.472518
-Island Genetic Memetic,N1000E15000.graph,16,population_size=10;generations=50;migration_interval=50;mutation_rate=0.2,9515.0,9515,0.554064
-Island Genetic Memetic,N1000E15000.graph,17,population_size=10;generations=100;migration_interval=5;mutation_rate=0.01,9506.0,9506,1.041734
-Island Genetic Memetic,N1000E15000.graph,18,population_size=10;generations=100;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.939752
-Island Genetic Memetic,N1000E15000.graph,19,population_size=10;generations=100;migration_interval=5;mutation_rate=0.1,9513.0,9513,1.048357
-Island Genetic Memetic,N1000E15000.graph,20,population_size=10;generations=100;migration_interval=5;mutation_rate=0.2,9519.0,9519,1.287145
-Island Genetic Memetic,N1000E15000.graph,21,population_size=10;generations=100;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.874645
-Island Genetic Memetic,N1000E15000.graph,22,population_size=10;generations=100;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.992966
-Island Genetic Memetic,N1000E15000.graph,23,population_size=10;generations=100;migration_interval=10;mutation_rate=0.1,9515.0,9515,1.135678
-Island Genetic Memetic,N1000E15000.graph,24,population_size=10;generations=100;migration_interval=10;mutation_rate=0.2,9519.0,9519,1.452543
-Island Genetic Memetic,N1000E15000.graph,25,population_size=10;generations=100;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.882770
-Island Genetic Memetic,N1000E15000.graph,26,population_size=10;generations=100;migration_interval=20;mutation_rate=0.05,9508.0,9508,0.859021
-Island Genetic Memetic,N1000E15000.graph,27,population_size=10;generations=100;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.997991
-Island Genetic Memetic,N1000E15000.graph,28,population_size=10;generations=100;migration_interval=20;mutation_rate=0.2,9516.0,9516,1.138807
-Island Genetic Memetic,N1000E15000.graph,29,population_size=10;generations=100;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.702818
-Island Genetic Memetic,N1000E15000.graph,30,population_size=10;generations=100;migration_interval=50;mutation_rate=0.05,9508.0,9508,0.724724
-Island Genetic Memetic,N1000E15000.graph,31,population_size=10;generations=100;migration_interval=50;mutation_rate=0.1,9514.0,9514,0.981465
-Island Genetic Memetic,N1000E15000.graph,32,population_size=10;generations=100;migration_interval=50;mutation_rate=0.2,9515.0,9515,1.051256
-Island Genetic Memetic,N1000E15000.graph,33,population_size=10;generations=250;migration_interval=5;mutation_rate=0.01,9506.0,9506,2.066381
-Island Genetic Memetic,N1000E15000.graph,34,population_size=10;generations=250;migration_interval=5;mutation_rate=0.05,9505.0,9505,1.815376
-Island Genetic Memetic,N1000E15000.graph,35,population_size=10;generations=250;migration_interval=5;mutation_rate=0.1,9513.0,9513,2.157890
-Island Genetic Memetic,N1000E15000.graph,36,population_size=10;generations=250;migration_interval=5;mutation_rate=0.2,9519.0,9519,2.851479
-Island Genetic Memetic,N1000E15000.graph,37,population_size=10;generations=250;migration_interval=10;mutation_rate=0.01,9517.0,9517,1.927665
-Island Genetic Memetic,N1000E15000.graph,38,population_size=10;generations=250;migration_interval=10;mutation_rate=0.05,9512.0,9512,2.099385
-Island Genetic Memetic,N1000E15000.graph,39,population_size=10;generations=250;migration_interval=10;mutation_rate=0.1,9515.0,9515,2.195930
-Island Genetic Memetic,N1000E15000.graph,40,population_size=10;generations=250;migration_interval=10;mutation_rate=0.2,9519.0,9519,3.136698
-Island Genetic Memetic,N1000E15000.graph,41,population_size=10;generations=250;migration_interval=20;mutation_rate=0.01,9515.0,9515,2.282027
-Island Genetic Memetic,N1000E15000.graph,42,population_size=10;generations=250;migration_interval=20;mutation_rate=0.05,9511.0,9511,1.845847
-Island Genetic Memetic,N1000E15000.graph,43,population_size=10;generations=250;migration_interval=20;mutation_rate=0.1,9516.0,9516,2.218878
-Island Genetic Memetic,N1000E15000.graph,44,population_size=10;generations=250;migration_interval=20;mutation_rate=0.2,9520.0,9520,2.919137
-Island Genetic Memetic,N1000E15000.graph,45,population_size=10;generations=250;migration_interval=50;mutation_rate=0.01,9515.0,9515,1.811654
-Island Genetic Memetic,N1000E15000.graph,46,population_size=10;generations=250;migration_interval=50;mutation_rate=0.05,9513.0,9513,1.805420
-Island Genetic Memetic,N1000E15000.graph,47,population_size=10;generations=250;migration_interval=50;mutation_rate=0.1,9515.0,9515,2.374058
-Island Genetic Memetic,N1000E15000.graph,48,population_size=10;generations=250;migration_interval=50;mutation_rate=0.2,9519.0,9519,2.706888
-Island Genetic Memetic,N1000E15000.graph,49,population_size=10;generations=500;migration_interval=5;mutation_rate=0.01,9506.0,9506,3.928568
-Island Genetic Memetic,N1000E15000.graph,50,population_size=10;generations=500;migration_interval=5;mutation_rate=0.05,9505.0,9505,3.352471
-Island Genetic Memetic,N1000E15000.graph,51,population_size=10;generations=500;migration_interval=5;mutation_rate=0.1,9513.0,9513,4.041999
-Island Genetic Memetic,N1000E15000.graph,52,population_size=10;generations=500;migration_interval=5;mutation_rate=0.2,9519.0,9519,5.541230
-Island Genetic Memetic,N1000E15000.graph,53,population_size=10;generations=500;migration_interval=10;mutation_rate=0.01,9518.0,9518,3.936526
-Island Genetic Memetic,N1000E15000.graph,54,population_size=10;generations=500;migration_interval=10;mutation_rate=0.05,9512.0,9512,3.597846
-Island Genetic Memetic,N1000E15000.graph,55,population_size=10;generations=500;migration_interval=10;mutation_rate=0.1,9515.0,9515,4.064850
-Island Genetic Memetic,N1000E15000.graph,56,population_size=10;generations=500;migration_interval=10;mutation_rate=0.2,9519.0,9519,5.318526
-Island Genetic Memetic,N1000E15000.graph,57,population_size=10;generations=500;migration_interval=20;mutation_rate=0.01,9515.0,9515,3.996834
-Island Genetic Memetic,N1000E15000.graph,58,population_size=10;generations=500;migration_interval=20;mutation_rate=0.05,9517.0,9517,3.544339
-Island Genetic Memetic,N1000E15000.graph,59,population_size=10;generations=500;migration_interval=20;mutation_rate=0.1,9516.0,9516,3.923174
-Island Genetic Memetic,N1000E15000.graph,60,population_size=10;generations=500;migration_interval=20;mutation_rate=0.2,9520.0,9520,5.407055
-Island Genetic Memetic,N1000E15000.graph,61,population_size=10;generations=500;migration_interval=50;mutation_rate=0.01,9515.0,9515,3.420442
-Island Genetic Memetic,N1000E15000.graph,62,population_size=10;generations=500;migration_interval=50;mutation_rate=0.05,9513.0,9513,3.455762
-Island Genetic Memetic,N1000E15000.graph,63,population_size=10;generations=500;migration_interval=50;mutation_rate=0.1,9520.0,9520,4.091493
-Island Genetic Memetic,N1000E15000.graph,64,population_size=10;generations=500;migration_interval=50;mutation_rate=0.2,9519.0,9519,5.263542
-Island Genetic Memetic,N1000E15000.graph,65,population_size=20;generations=50;migration_interval=5;mutation_rate=0.01,9506.0,9506,0.605651
-Island Genetic Memetic,N1000E15000.graph,66,population_size=20;generations=50;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.558695
-Island Genetic Memetic,N1000E15000.graph,67,population_size=20;generations=50;migration_interval=5;mutation_rate=0.1,9513.0,9513,0.634887
-Island Genetic Memetic,N1000E15000.graph,68,population_size=20;generations=50;migration_interval=5;mutation_rate=0.2,9519.0,9519,0.743422
-Island Genetic Memetic,N1000E15000.graph,69,population_size=20;generations=50;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.537782
-Island Genetic Memetic,N1000E15000.graph,70,population_size=20;generations=50;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.535583
-Island Genetic Memetic,N1000E15000.graph,71,population_size=20;generations=50;migration_interval=10;mutation_rate=0.1,9513.0,9513,0.554147
-Island Genetic Memetic,N1000E15000.graph,72,population_size=20;generations=50;migration_interval=10;mutation_rate=0.2,9519.0,9519,0.674075
-Island Genetic Memetic,N1000E15000.graph,73,population_size=20;generations=50;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.478254
-Island Genetic Memetic,N1000E15000.graph,74,population_size=20;generations=50;migration_interval=20;mutation_rate=0.05,9502.0,9502,0.507058
-Island Genetic Memetic,N1000E15000.graph,75,population_size=20;generations=50;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.553947
-Island Genetic Memetic,N1000E15000.graph,76,population_size=20;generations=50;migration_interval=20;mutation_rate=0.2,9516.0,9516,0.628927
-Island Genetic Memetic,N1000E15000.graph,77,population_size=20;generations=50;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.433911
-Island Genetic Memetic,N1000E15000.graph,78,population_size=20;generations=50;migration_interval=50;mutation_rate=0.05,9502.0,9502,0.403096
-Island Genetic Memetic,N1000E15000.graph,79,population_size=20;generations=50;migration_interval=50;mutation_rate=0.1,9509.0,9509,0.524736
-Island Genetic Memetic,N1000E15000.graph,80,population_size=20;generations=50;migration_interval=50;mutation_rate=0.2,9515.0,9515,0.633065
-Island Genetic Memetic,N1000E15000.graph,81,population_size=20;generations=100;migration_interval=5;mutation_rate=0.01,9506.0,9506,1.050617
-Island Genetic Memetic,N1000E15000.graph,82,population_size=20;generations=100;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.932087
-Island Genetic Memetic,N1000E15000.graph,83,population_size=20;generations=100;migration_interval=5;mutation_rate=0.1,9513.0,9513,1.057837
-Island Genetic Memetic,N1000E15000.graph,84,population_size=20;generations=100;migration_interval=5;mutation_rate=0.2,9519.0,9519,1.316171
-Island Genetic Memetic,N1000E15000.graph,85,population_size=20;generations=100;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.959448
-Island Genetic Memetic,N1000E15000.graph,86,population_size=20;generations=100;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.986444
-Island Genetic Memetic,N1000E15000.graph,87,population_size=20;generations=100;migration_interval=10;mutation_rate=0.1,9515.0,9515,1.010634
-Island Genetic Memetic,N1000E15000.graph,88,population_size=20;generations=100;migration_interval=10;mutation_rate=0.2,9519.0,9519,1.170060
-Island Genetic Memetic,N1000E15000.graph,89,population_size=20;generations=100;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.824963
-Island Genetic Memetic,N1000E15000.graph,90,population_size=20;generations=100;migration_interval=20;mutation_rate=0.05,9508.0,9508,0.769231
-Island Genetic Memetic,N1000E15000.graph,91,population_size=20;generations=100;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.960778
-Island Genetic Memetic,N1000E15000.graph,92,population_size=20;generations=100;migration_interval=20;mutation_rate=0.2,9516.0,9516,1.123734
-Island Genetic Memetic,N1000E15000.graph,93,population_size=20;generations=100;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.693553
-Island Genetic Memetic,N1000E15000.graph,94,population_size=20;generations=100;migration_interval=50;mutation_rate=0.05,9508.0,9508,0.698501
-Island Genetic Memetic,N1000E15000.graph,95,population_size=20;generations=100;migration_interval=50;mutation_rate=0.1,9514.0,9514,0.936868
-Island Genetic Memetic,N1000E15000.graph,96,population_size=20;generations=100;migration_interval=50;mutation_rate=0.2,9515.0,9515,1.052427
-Island Genetic Memetic,N1000E15000.graph,97,population_size=20;generations=250;migration_interval=5;mutation_rate=0.01,9506.0,9506,2.052976
-Island Genetic Memetic,N1000E15000.graph,98,population_size=20;generations=250;migration_interval=5;mutation_rate=0.05,9505.0,9505,1.842890
-Island Genetic Memetic,N1000E15000.graph,99,population_size=20;generations=250;migration_interval=5;mutation_rate=0.1,9513.0,9513,2.129292
-Island Genetic Memetic,N1000E15000.graph,100,population_size=20;generations=250;migration_interval=5;mutation_rate=0.2,9519.0,9519,2.950031
-Island Genetic Memetic,N1000E15000.graph,101,population_size=20;generations=250;migration_interval=10;mutation_rate=0.01,9517.0,9517,1.955187
-Island Genetic Memetic,N1000E15000.graph,102,population_size=20;generations=250;migration_interval=10;mutation_rate=0.05,9512.0,9512,2.102397
-Island Genetic Memetic,N1000E15000.graph,103,population_size=20;generations=250;migration_interval=10;mutation_rate=0.1,9515.0,9515,2.329872
-Island Genetic Memetic,N1000E15000.graph,104,population_size=20;generations=250;migration_interval=10;mutation_rate=0.2,9519.0,9519,2.745558
-Island Genetic Memetic,N1000E15000.graph,105,population_size=20;generations=250;migration_interval=20;mutation_rate=0.01,9515.0,9515,2.306461
-Island Genetic Memetic,N1000E15000.graph,106,population_size=20;generations=250;migration_interval=20;mutation_rate=0.05,9511.0,9511,2.003077
-Island Genetic Memetic,N1000E15000.graph,107,population_size=20;generations=250;migration_interval=20;mutation_rate=0.1,9516.0,9516,2.182898
-Island Genetic Memetic,N1000E15000.graph,108,population_size=20;generations=250;migration_interval=20;mutation_rate=0.2,9520.0,9520,2.777650
-Island Genetic Memetic,N1000E15000.graph,109,population_size=20;generations=250;migration_interval=50;mutation_rate=0.01,9515.0,9515,1.701335
-Island Genetic Memetic,N1000E15000.graph,110,population_size=20;generations=250;migration_interval=50;mutation_rate=0.05,9513.0,9513,1.766386
-Island Genetic Memetic,N1000E15000.graph,111,population_size=20;generations=250;migration_interval=50;mutation_rate=0.1,9515.0,9515,2.297036
-Island Genetic Memetic,N1000E15000.graph,112,population_size=20;generations=250;migration_interval=50;mutation_rate=0.2,9519.0,9519,2.569882
-Island Genetic Memetic,N1000E15000.graph,113,population_size=20;generations=500;migration_interval=5;mutation_rate=0.01,9506.0,9506,3.738336
-Island Genetic Memetic,N1000E15000.graph,114,population_size=20;generations=500;migration_interval=5;mutation_rate=0.05,9505.0,9505,3.322378
-Island Genetic Memetic,N1000E15000.graph,115,population_size=20;generations=500;migration_interval=5;mutation_rate=0.1,9513.0,9513,3.940983
-Island Genetic Memetic,N1000E15000.graph,116,population_size=20;generations=500;migration_interval=5;mutation_rate=0.2,9519.0,9519,5.850269
-Island Genetic Memetic,N1000E15000.graph,117,population_size=20;generations=500;migration_interval=10;mutation_rate=0.01,9518.0,9518,3.864280
-Island Genetic Memetic,N1000E15000.graph,118,population_size=20;generations=500;migration_interval=10;mutation_rate=0.05,9512.0,9512,3.460474
-Island Genetic Memetic,N1000E15000.graph,119,population_size=20;generations=500;migration_interval=10;mutation_rate=0.1,9515.0,9515,4.251344
-Island Genetic Memetic,N1000E15000.graph,120,population_size=20;generations=500;migration_interval=10;mutation_rate=0.2,9519.0,9519,5.314567
-Island Genetic Memetic,N1000E15000.graph,121,population_size=20;generations=500;migration_interval=20;mutation_rate=0.01,9515.0,9515,3.867314
-Island Genetic Memetic,N1000E15000.graph,122,population_size=20;generations=500;migration_interval=20;mutation_rate=0.05,9517.0,9517,3.309688
-Island Genetic Memetic,N1000E15000.graph,123,population_size=20;generations=500;migration_interval=20;mutation_rate=0.1,9516.0,9516,3.782547
-Island Genetic Memetic,N1000E15000.graph,124,population_size=20;generations=500;migration_interval=20;mutation_rate=0.2,9520.0,9520,5.429698
-Island Genetic Memetic,N1000E15000.graph,125,population_size=20;generations=500;migration_interval=50;mutation_rate=0.01,9515.0,9515,3.397830
-Island Genetic Memetic,N1000E15000.graph,126,population_size=20;generations=500;migration_interval=50;mutation_rate=0.05,9513.0,9513,3.240399
-Island Genetic Memetic,N1000E15000.graph,127,population_size=20;generations=500;migration_interval=50;mutation_rate=0.1,9520.0,9520,4.283848
-Island Genetic Memetic,N1000E15000.graph,128,population_size=20;generations=500;migration_interval=50;mutation_rate=0.2,9519.0,9519,5.172675
-Island Genetic Memetic,N1000E15000.graph,129,population_size=30;generations=50;migration_interval=5;mutation_rate=0.01,9506.0,9506,0.724167
-Island Genetic Memetic,N1000E15000.graph,130,population_size=30;generations=50;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.646211
-Island Genetic Memetic,N1000E15000.graph,131,population_size=30;generations=50;migration_interval=5;mutation_rate=0.1,9513.0,9513,0.677381
-Island Genetic Memetic,N1000E15000.graph,132,population_size=30;generations=50;migration_interval=5;mutation_rate=0.2,9519.0,9519,0.735995
-Island Genetic Memetic,N1000E15000.graph,133,population_size=30;generations=50;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.549649
-Island Genetic Memetic,N1000E15000.graph,134,population_size=30;generations=50;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.587958
-Island Genetic Memetic,N1000E15000.graph,135,population_size=30;generations=50;migration_interval=10;mutation_rate=0.1,9513.0,9513,0.665224
-Island Genetic Memetic,N1000E15000.graph,136,population_size=30;generations=50;migration_interval=10;mutation_rate=0.2,9519.0,9519,0.862015
-Island Genetic Memetic,N1000E15000.graph,137,population_size=30;generations=50;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.559248
-Island Genetic Memetic,N1000E15000.graph,138,population_size=30;generations=50;migration_interval=20;mutation_rate=0.05,9502.0,9502,0.545344
-Island Genetic Memetic,N1000E15000.graph,139,population_size=30;generations=50;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.593898
-Island Genetic Memetic,N1000E15000.graph,140,population_size=30;generations=50;migration_interval=20;mutation_rate=0.2,9516.0,9516,0.764407
-Island Genetic Memetic,N1000E15000.graph,141,population_size=30;generations=50;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.510430
-Island Genetic Memetic,N1000E15000.graph,142,population_size=30;generations=50;migration_interval=50;mutation_rate=0.05,9502.0,9502,0.507553
-Island Genetic Memetic,N1000E15000.graph,143,population_size=30;generations=50;migration_interval=50;mutation_rate=0.1,9509.0,9509,0.566257
-Island Genetic Memetic,N1000E15000.graph,144,population_size=30;generations=50;migration_interval=50;mutation_rate=0.2,9515.0,9515,0.661534
-Island Genetic Memetic,N1000E15000.graph,145,population_size=30;generations=100;migration_interval=5;mutation_rate=0.01,9506.0,9506,1.085144
-Island Genetic Memetic,N1000E15000.graph,146,population_size=30;generations=100;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.952554
-Island Genetic Memetic,N1000E15000.graph,147,population_size=30;generations=100;migration_interval=5;mutation_rate=0.1,9513.0,9513,1.088708
-Island Genetic Memetic,N1000E15000.graph,148,population_size=30;generations=100;migration_interval=5;mutation_rate=0.2,9519.0,9519,1.374262
-Island Genetic Memetic,N1000E15000.graph,149,population_size=30;generations=100;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.898004
-Island Genetic Memetic,N1000E15000.graph,150,population_size=30;generations=100;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.925947
-Island Genetic Memetic,N1000E15000.graph,151,population_size=30;generations=100;migration_interval=10;mutation_rate=0.1,9515.0,9515,0.999090
-Island Genetic Memetic,N1000E15000.graph,152,population_size=30;generations=100;migration_interval=10;mutation_rate=0.2,9519.0,9519,1.232140
-Island Genetic Memetic,N1000E15000.graph,153,population_size=30;generations=100;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.842377
-Island Genetic Memetic,N1000E15000.graph,154,population_size=30;generations=100;migration_interval=20;mutation_rate=0.05,9508.0,9508,0.765833
-Island Genetic Memetic,N1000E15000.graph,155,population_size=30;generations=100;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.960351
-Island Genetic Memetic,N1000E15000.graph,156,population_size=30;generations=100;migration_interval=20;mutation_rate=0.2,9516.0,9516,1.126728
-Island Genetic Memetic,N1000E15000.graph,157,population_size=30;generations=100;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.691467
-Island Genetic Memetic,N1000E15000.graph,158,population_size=30;generations=100;migration_interval=50;mutation_rate=0.05,9508.0,9508,0.697031
-Island Genetic Memetic,N1000E15000.graph,159,population_size=30;generations=100;migration_interval=50;mutation_rate=0.1,9514.0,9514,0.942439
-Island Genetic Memetic,N1000E15000.graph,160,population_size=30;generations=100;migration_interval=50;mutation_rate=0.2,9515.0,9515,1.022228
-Island Genetic Memetic,N1000E15000.graph,161,population_size=30;generations=250;migration_interval=5;mutation_rate=0.01,9506.0,9506,2.053435
-Island Genetic Memetic,N1000E15000.graph,162,population_size=30;generations=250;migration_interval=5;mutation_rate=0.05,9505.0,9505,1.843675
-Island Genetic Memetic,N1000E15000.graph,163,population_size=30;generations=250;migration_interval=5;mutation_rate=0.1,9513.0,9513,2.174547
-Island Genetic Memetic,N1000E15000.graph,164,population_size=30;generations=250;migration_interval=5;mutation_rate=0.2,9519.0,9519,3.085077
-Island Genetic Memetic,N1000E15000.graph,165,population_size=30;generations=250;migration_interval=10;mutation_rate=0.01,9517.0,9517,2.045273
-Island Genetic Memetic,N1000E15000.graph,166,population_size=30;generations=250;migration_interval=10;mutation_rate=0.05,9512.0,9512,2.001651
-Island Genetic Memetic,N1000E15000.graph,167,population_size=30;generations=250;migration_interval=10;mutation_rate=0.1,9515.0,9515,2.223521
-Island Genetic Memetic,N1000E15000.graph,168,population_size=30;generations=250;migration_interval=10;mutation_rate=0.2,9519.0,9519,2.831714
-Island Genetic Memetic,N1000E15000.graph,169,population_size=30;generations=250;migration_interval=20;mutation_rate=0.01,9515.0,9515,2.122274
-Island Genetic Memetic,N1000E15000.graph,170,population_size=30;generations=250;migration_interval=20;mutation_rate=0.05,9511.0,9511,1.809881
-Island Genetic Memetic,N1000E15000.graph,171,population_size=30;generations=250;migration_interval=20;mutation_rate=0.1,9516.0,9516,2.135823
-Island Genetic Memetic,N1000E15000.graph,172,population_size=30;generations=250;migration_interval=20;mutation_rate=0.2,9520.0,9520,2.768516
-Island Genetic Memetic,N1000E15000.graph,173,population_size=30;generations=250;migration_interval=50;mutation_rate=0.01,9515.0,9515,1.636456
-Island Genetic Memetic,N1000E15000.graph,174,population_size=30;generations=250;migration_interval=50;mutation_rate=0.05,9513.0,9513,1.671629
-Island Genetic Memetic,N1000E15000.graph,175,population_size=30;generations=250;migration_interval=50;mutation_rate=0.1,9515.0,9515,2.288414
-Island Genetic Memetic,N1000E15000.graph,176,population_size=30;generations=250;migration_interval=50;mutation_rate=0.2,9519.0,9519,2.630258
-Island Genetic Memetic,N1000E15000.graph,177,population_size=30;generations=500;migration_interval=5;mutation_rate=0.01,9506.0,9506,3.871968
-Island Genetic Memetic,N1000E15000.graph,178,population_size=30;generations=500;migration_interval=5;mutation_rate=0.05,9505.0,9505,3.471237
-Island Genetic Memetic,N1000E15000.graph,179,population_size=30;generations=500;migration_interval=5;mutation_rate=0.1,9513.0,9513,4.012354
-Island Genetic Memetic,N1000E15000.graph,180,population_size=30;generations=500;migration_interval=5;mutation_rate=0.2,9519.0,9519,5.595259
-Island Genetic Memetic,N1000E15000.graph,181,population_size=30;generations=500;migration_interval=10;mutation_rate=0.01,9518.0,9518,4.002300
-Island Genetic Memetic,N1000E15000.graph,182,population_size=30;generations=500;migration_interval=10;mutation_rate=0.05,9512.0,9512,3.769301
-Island Genetic Memetic,N1000E15000.graph,183,population_size=30;generations=500;migration_interval=10;mutation_rate=0.1,9515.0,9515,4.115273
-Island Genetic Memetic,N1000E15000.graph,184,population_size=30;generations=500;migration_interval=10;mutation_rate=0.2,9519.0,9519,5.716649
-Island Genetic Memetic,N1000E15000.graph,185,population_size=30;generations=500;migration_interval=20;mutation_rate=0.01,9515.0,9515,3.935220
-Island Genetic Memetic,N1000E15000.graph,186,population_size=30;generations=500;migration_interval=20;mutation_rate=0.05,9517.0,9517,3.472857
-Island Genetic Memetic,N1000E15000.graph,187,population_size=30;generations=500;migration_interval=20;mutation_rate=0.1,9516.0,9516,4.066422
-Island Genetic Memetic,N1000E15000.graph,188,population_size=30;generations=500;migration_interval=20;mutation_rate=0.2,9520.0,9520,5.599992
-Island Genetic Memetic,N1000E15000.graph,189,population_size=30;generations=500;migration_interval=50;mutation_rate=0.01,9515.0,9515,3.388217
-Island Genetic Memetic,N1000E15000.graph,190,population_size=30;generations=500;migration_interval=50;mutation_rate=0.05,9513.0,9513,3.311557
-Island Genetic Memetic,N1000E15000.graph,191,population_size=30;generations=500;migration_interval=50;mutation_rate=0.1,9520.0,9520,4.186807
-Island Genetic Memetic,N1000E15000.graph,192,population_size=30;generations=500;migration_interval=50;mutation_rate=0.2,9519.0,9519,5.009199
-Island Genetic Memetic,N1000E15000.graph,193,population_size=50;generations=50;migration_interval=5;mutation_rate=0.01,9506.0,9506,0.578018
-Island Genetic Memetic,N1000E15000.graph,194,population_size=50;generations=50;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.551621
-Island Genetic Memetic,N1000E15000.graph,195,population_size=50;generations=50;migration_interval=5;mutation_rate=0.1,9513.0,9513,0.685597
-Island Genetic Memetic,N1000E15000.graph,196,population_size=50;generations=50;migration_interval=5;mutation_rate=0.2,9519.0,9519,0.897407
-Island Genetic Memetic,N1000E15000.graph,197,population_size=50;generations=50;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.563414
-Island Genetic Memetic,N1000E15000.graph,198,population_size=50;generations=50;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.534741
-Island Genetic Memetic,N1000E15000.graph,199,population_size=50;generations=50;migration_interval=10;mutation_rate=0.1,9513.0,9513,0.559251
-Island Genetic Memetic,N1000E15000.graph,200,population_size=50;generations=50;migration_interval=10;mutation_rate=0.2,9519.0,9519,0.657155
-Island Genetic Memetic,N1000E15000.graph,201,population_size=50;generations=50;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.464582
-Island Genetic Memetic,N1000E15000.graph,202,population_size=50;generations=50;migration_interval=20;mutation_rate=0.05,9502.0,9502,0.478559
-Island Genetic Memetic,N1000E15000.graph,203,population_size=50;generations=50;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.540885
-Island Genetic Memetic,N1000E15000.graph,204,population_size=50;generations=50;migration_interval=20;mutation_rate=0.2,9516.0,9516,0.642750
-Island Genetic Memetic,N1000E15000.graph,205,population_size=50;generations=50;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.416159
-Island Genetic Memetic,N1000E15000.graph,206,population_size=50;generations=50;migration_interval=50;mutation_rate=0.05,9502.0,9502,0.443201
-Island Genetic Memetic,N1000E15000.graph,207,population_size=50;generations=50;migration_interval=50;mutation_rate=0.1,9509.0,9509,0.570233
-Island Genetic Memetic,N1000E15000.graph,208,population_size=50;generations=50;migration_interval=50;mutation_rate=0.2,9515.0,9515,0.584908
-Island Genetic Memetic,N1000E15000.graph,209,population_size=50;generations=100;migration_interval=5;mutation_rate=0.01,9506.0,9506,1.052346
-Island Genetic Memetic,N1000E15000.graph,210,population_size=50;generations=100;migration_interval=5;mutation_rate=0.05,9503.0,9503,0.933291
-Island Genetic Memetic,N1000E15000.graph,211,population_size=50;generations=100;migration_interval=5;mutation_rate=0.1,9513.0,9513,1.075512
-Island Genetic Memetic,N1000E15000.graph,212,population_size=50;generations=100;migration_interval=5;mutation_rate=0.2,9519.0,9519,1.315570
-Island Genetic Memetic,N1000E15000.graph,213,population_size=50;generations=100;migration_interval=10;mutation_rate=0.01,9502.0,9502,0.960321
-Island Genetic Memetic,N1000E15000.graph,214,population_size=50;generations=100;migration_interval=10;mutation_rate=0.05,9512.0,9512,0.914888
-Island Genetic Memetic,N1000E15000.graph,215,population_size=50;generations=100;migration_interval=10;mutation_rate=0.1,9515.0,9515,1.048185
-Island Genetic Memetic,N1000E15000.graph,216,population_size=50;generations=100;migration_interval=10;mutation_rate=0.2,9519.0,9519,1.209446
-Island Genetic Memetic,N1000E15000.graph,217,population_size=50;generations=100;migration_interval=20;mutation_rate=0.01,9503.0,9503,0.867690
-Island Genetic Memetic,N1000E15000.graph,218,population_size=50;generations=100;migration_interval=20;mutation_rate=0.05,9508.0,9508,0.780196
-Island Genetic Memetic,N1000E15000.graph,219,population_size=50;generations=100;migration_interval=20;mutation_rate=0.1,9516.0,9516,0.960507
-Island Genetic Memetic,N1000E15000.graph,220,population_size=50;generations=100;migration_interval=20;mutation_rate=0.2,9516.0,9516,1.079273
-Island Genetic Memetic,N1000E15000.graph,221,population_size=50;generations=100;migration_interval=50;mutation_rate=0.01,9496.0,9496,0.701615
-Island Genetic Memetic,N1000E15000.graph,222,population_size=50;generations=100;migration_interval=50;mutation_rate=0.05,9508.0,9508,0.696074
-Island Genetic Memetic,N1000E15000.graph,223,population_size=50;generations=100;migration_interval=50;mutation_rate=0.1,9514.0,9514,0.929766
-Island Genetic Memetic,N1000E15000.graph,224,population_size=50;generations=100;migration_interval=50;mutation_rate=0.2,9515.0,9515,1.051079
-Island Genetic Memetic,N1000E15000.graph,225,population_size=50;generations=250;migration_interval=5;mutation_rate=0.01,9506.0,9506,2.064595
-Island Genetic Memetic,N1000E15000.graph,226,population_size=50;generations=250;migration_interval=5;mutation_rate=0.05,9505.0,9505,1.862754
-Island Genetic Memetic,N1000E15000.graph,227,population_size=50;generations=250;migration_interval=5;mutation_rate=0.1,9513.0,9513,2.331661
-Island Genetic Memetic,N1000E15000.graph,228,population_size=50;generations=250;migration_interval=5;mutation_rate=0.2,9519.0,9519,3.246127
-Island Genetic Memetic,N1000E15000.graph,229,population_size=50;generations=250;migration_interval=10;mutation_rate=0.01,9517.0,9517,2.058790
-Island Genetic Memetic,N1000E15000.graph,230,population_size=50;generations=250;migration_interval=10;mutation_rate=0.05,9512.0,9512,1.995308
-Island Genetic Memetic,N1000E15000.graph,231,population_size=50;generations=250;migration_interval=10;mutation_rate=0.1,9515.0,9515,2.161704
-Island Genetic Memetic,N1000E15000.graph,232,population_size=50;generations=250;migration_interval=10;mutation_rate=0.2,9519.0,9519,2.761565
-Island Genetic Memetic,N1000E15000.graph,233,population_size=50;generations=250;migration_interval=20;mutation_rate=0.01,9515.0,9515,2.129673
-Island Genetic Memetic,N1000E15000.graph,234,population_size=50;generations=250;migration_interval=20;mutation_rate=0.05,9511.0,9511,2.011254
-Island Genetic Memetic,N1000E15000.graph,235,population_size=50;generations=250;migration_interval=20;mutation_rate=0.1,9516.0,9516,2.107412
-Island Genetic Memetic,N1000E15000.graph,236,population_size=50;generations=250;migration_interval=20;mutation_rate=0.2,9520.0,9520,2.666416
-Island Genetic Memetic,N1000E15000.graph,237,population_size=50;generations=250;migration_interval=50;mutation_rate=0.01,9515.0,9515,1.626305
-Island Genetic Memetic,N1000E15000.graph,238,population_size=50;generations=250;migration_interval=50;mutation_rate=0.05,9513.0,9513,1.616871
-Island Genetic Memetic,N1000E15000.graph,239,population_size=50;generations=250;migration_interval=50;mutation_rate=0.1,9515.0,9515,2.278288
-Island Genetic Memetic,N1000E15000.graph,240,population_size=50;generations=250;migration_interval=50;mutation_rate=0.2,9519.0,9519,2.780762
-Island Genetic Memetic,N1000E15000.graph,241,population_size=50;generations=500;migration_interval=5;mutation_rate=0.01,9506.0,9506,4.460324
-Island Genetic Memetic,N1000E15000.graph,242,population_size=50;generations=500;migration_interval=5;mutation_rate=0.05,9505.0,9505,3.381267
-Island Genetic Memetic,N1000E15000.graph,243,population_size=50;generations=500;migration_interval=5;mutation_rate=0.1,9513.0,9513,4.066473
-Island Genetic Memetic,N1000E15000.graph,244,population_size=50;generations=500;migration_interval=5;mutation_rate=0.2,9519.0,9519,5.612308
-Island Genetic Memetic,N1000E15000.graph,245,population_size=50;generations=500;migration_interval=10;mutation_rate=0.01,9518.0,9518,3.499600
-Island Genetic Memetic,N1000E15000.graph,246,population_size=50;generations=500;migration_interval=10;mutation_rate=0.05,9512.0,9512,3.461657
-Island Genetic Memetic,N1000E15000.graph,247,population_size=50;generations=500;migration_interval=10;mutation_rate=0.1,9515.0,9515,3.911855
-Island Genetic Memetic,N1000E15000.graph,248,population_size=50;generations=500;migration_interval=10;mutation_rate=0.2,9519.0,9519,5.227849
-Island Genetic Memetic,N1000E15000.graph,249,population_size=50;generations=500;migration_interval=20;mutation_rate=0.01,9515.0,9515,3.704714
-Island Genetic Memetic,N1000E15000.graph,250,population_size=50;generations=500;migration_interval=20;mutation_rate=0.05,9517.0,9517,3.366590
-Island Genetic Memetic,N1000E15000.graph,251,population_size=50;generations=500;migration_interval=20;mutation_rate=0.1,9516.0,9516,3.790882
-Island Genetic Memetic,N1000E15000.graph,252,population_size=50;generations=500;migration_interval=20;mutation_rate=0.2,9520.0,9520,5.162820
-Island Genetic Memetic,N1000E15000.graph,253,population_size=50;generations=500;migration_interval=50;mutation_rate=0.01,9515.0,9515,3.077214
-Island Genetic Memetic,N1000E15000.graph,254,population_size=50;generations=500;migration_interval=50;mutation_rate=0.05,9513.0,9513,3.219158
-Island Genetic Memetic,N1000E15000.graph,255,population_size=50;generations=500;migration_interval=50;mutation_rate=0.1,9520.0,9520,4.019231
-Island Genetic Memetic,N1000E15000.graph,256,population_size=50;generations=500;migration_interval=50;mutation_rate=0.2,9519.0,9519,5.202491
-Genetic,N1000E15000.graph,1,population_size=10;generations=25;mutation_rate=0.01,7664.0,7664,0.011823
-Genetic,N1000E15000.graph,2,population_size=10;generations=25;mutation_rate=0.02,7637.0,7637,0.011251
-Genetic,N1000E15000.graph,3,population_size=10;generations=25;mutation_rate=0.05,7642.0,7642,0.011985
-Genetic,N1000E15000.graph,4,population_size=10;generations=25;mutation_rate=0.1,7683.0,7683,0.011264
-Genetic,N1000E15000.graph,5,population_size=10;generations=25;mutation_rate=0.2,7650.0,7650,0.011410
-Genetic,N1000E15000.graph,6,population_size=10;generations=50;mutation_rate=0.01,7782.0,7782,0.018072
-Genetic,N1000E15000.graph,7,population_size=10;generations=50;mutation_rate=0.02,7705.0,7705,0.018277
-Genetic,N1000E15000.graph,8,population_size=10;generations=50;mutation_rate=0.05,7731.0,7731,0.018663
-Genetic,N1000E15000.graph,9,population_size=10;generations=50;mutation_rate=0.1,7683.0,7683,0.019007
-Genetic,N1000E15000.graph,10,population_size=10;generations=50;mutation_rate=0.2,7650.0,7650,0.019233
-Genetic,N1000E15000.graph,11,population_size=10;generations=100;mutation_rate=0.01,7834.0,7834,0.029346
-Genetic,N1000E15000.graph,12,population_size=10;generations=100;mutation_rate=0.02,7777.0,7777,0.032130
-Genetic,N1000E15000.graph,13,population_size=10;generations=100;mutation_rate=0.05,7810.0,7810,0.033668
-Genetic,N1000E15000.graph,14,population_size=10;generations=100;mutation_rate=0.1,7683.0,7683,0.034511
-Genetic,N1000E15000.graph,15,population_size=10;generations=100;mutation_rate=0.2,7705.0,7705,0.034775
-Genetic,N1000E15000.graph,16,population_size=10;generations=250;mutation_rate=0.01,7988.0,7988,0.065174
-Genetic,N1000E15000.graph,17,population_size=10;generations=250;mutation_rate=0.02,7952.0,7952,0.074787
-Genetic,N1000E15000.graph,18,population_size=10;generations=250;mutation_rate=0.05,7848.0,7848,0.079265
-Genetic,N1000E15000.graph,19,population_size=10;generations=250;mutation_rate=0.1,7720.0,7720,0.081303
-Genetic,N1000E15000.graph,20,population_size=10;generations=250;mutation_rate=0.2,7705.0,7705,0.081873
-Genetic,N1000E15000.graph,21,population_size=10;generations=500;mutation_rate=0.01,8130.0,8130,0.120758
-Genetic,N1000E15000.graph,22,population_size=10;generations=500;mutation_rate=0.02,8077.0,8077,0.143839
-Genetic,N1000E15000.graph,23,population_size=10;generations=500;mutation_rate=0.05,7941.0,7941,0.155421
-Genetic,N1000E15000.graph,24,population_size=10;generations=500;mutation_rate=0.1,7780.0,7780,0.159098
-Genetic,N1000E15000.graph,25,population_size=10;generations=500;mutation_rate=0.2,7732.0,7732,0.160479
-Genetic,N1000E15000.graph,26,population_size=20;generations=25;mutation_rate=0.01,7621.0,7621,0.012324
-Genetic,N1000E15000.graph,27,population_size=20;generations=25;mutation_rate=0.02,7633.0,7633,0.012478
-Genetic,N1000E15000.graph,28,population_size=20;generations=25;mutation_rate=0.05,7663.0,7663,0.012720
-Genetic,N1000E15000.graph,29,population_size=20;generations=25;mutation_rate=0.1,7669.0,7669,0.012743
-Genetic,N1000E15000.graph,30,population_size=20;generations=25;mutation_rate=0.2,7623.0,7623,0.012837
-Genetic,N1000E15000.graph,31,population_size=20;generations=50;mutation_rate=0.01,7621.0,7621,0.019787
-Genetic,N1000E15000.graph,32,population_size=20;generations=50;mutation_rate=0.02,7655.0,7655,0.020023
-Genetic,N1000E15000.graph,33,population_size=20;generations=50;mutation_rate=0.05,7674.0,7674,0.020423
-Genetic,N1000E15000.graph,34,population_size=20;generations=50;mutation_rate=0.1,7669.0,7669,0.020566
-Genetic,N1000E15000.graph,35,population_size=20;generations=50;mutation_rate=0.2,7623.0,7623,0.020678
-Genetic,N1000E15000.graph,36,population_size=20;generations=100;mutation_rate=0.01,7725.0,7725,0.034567
-Genetic,N1000E15000.graph,37,population_size=20;generations=100;mutation_rate=0.02,7762.0,7762,0.034857
-Genetic,N1000E15000.graph,38,population_size=20;generations=100;mutation_rate=0.05,7748.0,7748,0.035621
-Genetic,N1000E15000.graph,39,population_size=20;generations=100;mutation_rate=0.1,7708.0,7708,0.036129
-Genetic,N1000E15000.graph,40,population_size=20;generations=100;mutation_rate=0.2,7657.0,7657,0.036330
-Genetic,N1000E15000.graph,41,population_size=20;generations=250;mutation_rate=0.01,7890.0,7890,0.077473
-Genetic,N1000E15000.graph,42,population_size=20;generations=250;mutation_rate=0.02,7955.0,7955,0.079184
-Genetic,N1000E15000.graph,43,population_size=20;generations=250;mutation_rate=0.05,7871.0,7871,0.081383
-Genetic,N1000E15000.graph,44,population_size=20;generations=250;mutation_rate=0.1,7775.0,7775,0.082775
-Genetic,N1000E15000.graph,45,population_size=20;generations=250;mutation_rate=0.2,7704.0,7704,0.083712
-Genetic,N1000E15000.graph,46,population_size=20;generations=500;mutation_rate=0.01,8136.0,8136,0.146530
-Genetic,N1000E15000.graph,47,population_size=20;generations=500;mutation_rate=0.02,8061.0,8061,0.152849
-Genetic,N1000E15000.graph,48,population_size=20;generations=500;mutation_rate=0.05,7920.0,7920,0.157827
-Genetic,N1000E15000.graph,49,population_size=20;generations=500;mutation_rate=0.1,7787.0,7787,0.160422
-Genetic,N1000E15000.graph,50,population_size=20;generations=500;mutation_rate=0.2,7704.0,7704,0.162122
-Genetic,N1000E15000.graph,51,population_size=30;generations=25;mutation_rate=0.01,7645.0,7645,0.013915
-Genetic,N1000E15000.graph,52,population_size=30;generations=25;mutation_rate=0.02,7661.0,7661,0.014010
-Genetic,N1000E15000.graph,53,population_size=30;generations=25;mutation_rate=0.05,7612.0,7612,0.014218
-Genetic,N1000E15000.graph,54,population_size=30;generations=25;mutation_rate=0.1,7633.0,7633,0.014243
-Genetic,N1000E15000.graph,55,population_size=30;generations=25;mutation_rate=0.2,7644.0,7644,0.014290
-Genetic,N1000E15000.graph,56,population_size=30;generations=50;mutation_rate=0.01,7680.0,7680,0.021195
-Genetic,N1000E15000.graph,57,population_size=30;generations=50;mutation_rate=0.02,7669.0,7669,0.021469
-Genetic,N1000E15000.graph,58,population_size=30;generations=50;mutation_rate=0.05,7626.0,7626,0.021810
-Genetic,N1000E15000.graph,59,population_size=30;generations=50;mutation_rate=0.1,7659.0,7659,0.022077
-Genetic,N1000E15000.graph,60,population_size=30;generations=50;mutation_rate=0.2,7644.0,7644,0.022164
-Genetic,N1000E15000.graph,61,population_size=30;generations=100;mutation_rate=0.01,7784.0,7784,0.035954
-Genetic,N1000E15000.graph,62,population_size=30;generations=100;mutation_rate=0.02,7720.0,7720,0.036342
-Genetic,N1000E15000.graph,63,population_size=30;generations=100;mutation_rate=0.05,7737.0,7737,0.037180
-Genetic,N1000E15000.graph,64,population_size=30;generations=100;mutation_rate=0.1,7661.0,7661,0.037639
-Genetic,N1000E15000.graph,65,population_size=30;generations=100;mutation_rate=0.2,7671.0,7671,0.037905
-Genetic,N1000E15000.graph,66,population_size=30;generations=250;mutation_rate=0.01,7924.0,7924,0.079850
-Genetic,N1000E15000.graph,67,population_size=30;generations=250;mutation_rate=0.02,7748.0,7748,0.081359
-Genetic,N1000E15000.graph,68,population_size=30;generations=250;mutation_rate=0.05,7768.0,7768,0.083169
-Genetic,N1000E15000.graph,69,population_size=30;generations=250;mutation_rate=0.1,7704.0,7704,0.084330
-Genetic,N1000E15000.graph,70,population_size=30;generations=250;mutation_rate=0.2,7680.0,7680,0.085090
-Genetic,N1000E15000.graph,71,population_size=30;generations=500;mutation_rate=0.01,8062.0,8062,0.150637
-Genetic,N1000E15000.graph,72,population_size=30;generations=500;mutation_rate=0.02,7899.0,7899,0.155745
-Genetic,N1000E15000.graph,73,population_size=30;generations=500;mutation_rate=0.05,7833.0,7833,0.159803
-Genetic,N1000E15000.graph,74,population_size=30;generations=500;mutation_rate=0.1,7734.0,7734,0.162371
-Genetic,N1000E15000.graph,75,population_size=30;generations=500;mutation_rate=0.2,7680.0,7680,0.163756
-Genetic,N1000E15000.graph,76,population_size=50;generations=25;mutation_rate=0.01,7612.0,7612,0.016970
-Genetic,N1000E15000.graph,77,population_size=50;generations=25;mutation_rate=0.02,7585.0,7585,0.017082
-Genetic,N1000E15000.graph,78,population_size=50;generations=25;mutation_rate=0.05,7618.0,7618,0.017165
-Genetic,N1000E15000.graph,79,population_size=50;generations=25;mutation_rate=0.1,7604.0,7604,0.017286
-Genetic,N1000E15000.graph,80,population_size=50;generations=25;mutation_rate=0.2,7706.0,7706,0.017333
-Genetic,N1000E15000.graph,81,population_size=50;generations=50;mutation_rate=0.01,7659.0,7659,0.024221
-Genetic,N1000E15000.graph,82,population_size=50;generations=50;mutation_rate=0.02,7662.0,7662,0.024538
-Genetic,N1000E15000.graph,83,population_size=50;generations=50;mutation_rate=0.05,7618.0,7618,0.024930
-Genetic,N1000E15000.graph,84,population_size=50;generations=50;mutation_rate=0.1,7619.0,7619,0.025053
-Genetic,N1000E15000.graph,85,population_size=50;generations=50;mutation_rate=0.2,7706.0,7706,0.025303
-Genetic,N1000E15000.graph,86,population_size=50;generations=100;mutation_rate=0.01,7659.0,7659,0.039144
-Genetic,N1000E15000.graph,87,population_size=50;generations=100;mutation_rate=0.02,7688.0,7688,0.039509
-Genetic,N1000E15000.graph,88,population_size=50;generations=100;mutation_rate=0.05,7708.0,7708,0.040258
-Genetic,N1000E15000.graph,89,population_size=50;generations=100;mutation_rate=0.1,7671.0,7671,0.040670
-Genetic,N1000E15000.graph,90,population_size=50;generations=100;mutation_rate=0.2,7706.0,7706,0.040956
-Genetic,N1000E15000.graph,91,population_size=50;generations=250;mutation_rate=0.01,7760.0,7760,0.083465
-Genetic,N1000E15000.graph,92,population_size=50;generations=250;mutation_rate=0.02,7756.0,7756,0.084415
-Genetic,N1000E15000.graph,93,population_size=50;generations=250;mutation_rate=0.05,7719.0,7719,0.086396
-Genetic,N1000E15000.graph,94,population_size=50;generations=250;mutation_rate=0.1,7671.0,7671,0.087423
-Genetic,N1000E15000.graph,95,population_size=50;generations=250;mutation_rate=0.2,7706.0,7706,0.088107
-Genetic,N1000E15000.graph,96,population_size=50;generations=500;mutation_rate=0.01,7917.0,7917,0.157338
-Genetic,N1000E15000.graph,97,population_size=50;generations=500;mutation_rate=0.02,7831.0,7831,0.159483
-Genetic,N1000E15000.graph,98,population_size=50;generations=500;mutation_rate=0.05,7802.0,7802,0.163086
-Genetic,N1000E15000.graph,99,population_size=50;generations=500;mutation_rate=0.1,7711.0,7711,0.165035
-Genetic,N1000E15000.graph,100,population_size=50;generations=500;mutation_rate=0.2,7706.0,7706,0.166819
-Genetic,N1000E15000.graph,101,population_size=100;generations=25;mutation_rate=0.01,7633.0,7633,0.024515
-Genetic,N1000E15000.graph,102,population_size=100;generations=25;mutation_rate=0.02,7633.0,7633,0.024674
-Genetic,N1000E15000.graph,103,population_size=100;generations=25;mutation_rate=0.05,7657.0,7657,0.024887
-Genetic,N1000E15000.graph,104,population_size=100;generations=25;mutation_rate=0.1,7633.0,7633,0.024976
-Genetic,N1000E15000.graph,105,population_size=100;generations=25;mutation_rate=0.2,7633.0,7633,0.025005
-Genetic,N1000E15000.graph,106,population_size=100;generations=50;mutation_rate=0.01,7682.0,7682,0.032005
-Genetic,N1000E15000.graph,107,population_size=100;generations=50;mutation_rate=0.02,7660.0,7660,0.032153
-Genetic,N1000E15000.graph,108,population_size=100;generations=50;mutation_rate=0.05,7657.0,7657,0.032498
-Genetic,N1000E15000.graph,109,population_size=100;generations=50;mutation_rate=0.1,7647.0,7647,0.032712
-Genetic,N1000E15000.graph,110,population_size=100;generations=50;mutation_rate=0.2,7698.0,7698,0.032878
-Genetic,N1000E15000.graph,111,population_size=100;generations=100;mutation_rate=0.01,7682.0,7682,0.046790
-Genetic,N1000E15000.graph,112,population_size=100;generations=100;mutation_rate=0.02,7676.0,7676,0.047160
-Genetic,N1000E15000.graph,113,population_size=100;generations=100;mutation_rate=0.05,7706.0,7706,0.047980
-Genetic,N1000E15000.graph,114,population_size=100;generations=100;mutation_rate=0.1,7647.0,7647,0.048367
-Genetic,N1000E15000.graph,115,population_size=100;generations=100;mutation_rate=0.2,7698.0,7698,0.048720
-Genetic,N1000E15000.graph,116,population_size=100;generations=250;mutation_rate=0.01,7735.0,7735,0.091280
-Genetic,N1000E15000.graph,117,population_size=100;generations=250;mutation_rate=0.02,7738.0,7738,0.092182
-Genetic,N1000E15000.graph,118,population_size=100;generations=250;mutation_rate=0.05,7710.0,7710,0.094108
-Genetic,N1000E15000.graph,119,population_size=100;generations=250;mutation_rate=0.1,7669.0,7669,0.095166
-Genetic,N1000E15000.graph,120,population_size=100;generations=250;mutation_rate=0.2,7698.0,7698,0.095913
-Genetic,N1000E15000.graph,121,population_size=100;generations=500;mutation_rate=0.01,7745.0,7745,0.165641
-Genetic,N1000E15000.graph,122,population_size=100;generations=500;mutation_rate=0.02,7783.0,7783,0.167649
-Genetic,N1000E15000.graph,123,population_size=100;generations=500;mutation_rate=0.05,7740.0,7740,0.170682
-Genetic,N1000E15000.graph,124,population_size=100;generations=500;mutation_rate=0.1,7706.0,7706,0.173317
-Genetic,N1000E15000.graph,125,population_size=100;generations=500;mutation_rate=0.2,7698.0,7698,0.174895
-Genetic Memetic,N1000E15000.graph,1,population_size=10;generations=25;mutation_rate=0.01,9472.0,9472,0.275366
-Genetic Memetic,N1000E15000.graph,2,population_size=10;generations=25;mutation_rate=0.02,9488.0,9488,0.269397
-Genetic Memetic,N1000E15000.graph,3,population_size=10;generations=25;mutation_rate=0.05,9452.0,9452,0.233614
-Genetic Memetic,N1000E15000.graph,4,population_size=10;generations=25;mutation_rate=0.1,9489.0,9489,0.274055
-Genetic Memetic,N1000E15000.graph,5,population_size=10;generations=25;mutation_rate=0.2,9513.0,9513,0.326419
-Genetic Memetic,N1000E15000.graph,6,population_size=10;generations=50;mutation_rate=0.01,9485.0,9485,0.402746
-Genetic Memetic,N1000E15000.graph,7,population_size=10;generations=50;mutation_rate=0.02,9489.0,9489,0.362444
-Genetic Memetic,N1000E15000.graph,8,population_size=10;generations=50;mutation_rate=0.05,9453.0,9453,0.325667
-Genetic Memetic,N1000E15000.graph,9,population_size=10;generations=50;mutation_rate=0.1,9505.0,9505,0.414958
-Genetic Memetic,N1000E15000.graph,10,population_size=10;generations=50;mutation_rate=0.2,9515.0,9515,0.511009
-Genetic Memetic,N1000E15000.graph,11,population_size=10;generations=100;mutation_rate=0.01,9485.0,9485,0.571800
-Genetic Memetic,N1000E15000.graph,12,population_size=10;generations=100;mutation_rate=0.02,9489.0,9489,0.522645
-Genetic Memetic,N1000E15000.graph,13,population_size=10;generations=100;mutation_rate=0.05,9453.0,9453,0.497824
-Genetic Memetic,N1000E15000.graph,14,population_size=10;generations=100;mutation_rate=0.1,9505.0,9505,0.602890
-Genetic Memetic,N1000E15000.graph,15,population_size=10;generations=100;mutation_rate=0.2,9515.0,9515,0.766547
-Genetic Memetic,N1000E15000.graph,16,population_size=10;generations=250;mutation_rate=0.01,9485.0,9485,1.061364
-Genetic Memetic,N1000E15000.graph,17,population_size=10;generations=250;mutation_rate=0.02,9489.0,9489,1.018936
-Genetic Memetic,N1000E15000.graph,18,population_size=10;generations=250;mutation_rate=0.05,9453.0,9453,1.009402
-Genetic Memetic,N1000E15000.graph,19,population_size=10;generations=250;mutation_rate=0.1,9505.0,9505,1.183511
-Genetic Memetic,N1000E15000.graph,20,population_size=10;generations=250;mutation_rate=0.2,9518.0,9518,1.567743
-Genetic Memetic,N1000E15000.graph,21,population_size=10;generations=500;mutation_rate=0.01,9485.0,9485,1.889072
-Genetic Memetic,N1000E15000.graph,22,population_size=10;generations=500;mutation_rate=0.02,9489.0,9489,1.845017
-Genetic Memetic,N1000E15000.graph,23,population_size=10;generations=500;mutation_rate=0.05,9453.0,9453,1.874675
-Genetic Memetic,N1000E15000.graph,24,population_size=10;generations=500;mutation_rate=0.1,9506.0,9506,2.129293
-Genetic Memetic,N1000E15000.graph,25,population_size=10;generations=500;mutation_rate=0.2,9518.0,9518,2.913173
-Genetic Memetic,N1000E15000.graph,26,population_size=20;generations=25;mutation_rate=0.01,9470.0,9470,0.418491
-Genetic Memetic,N1000E15000.graph,27,population_size=20;generations=25;mutation_rate=0.02,9474.0,9474,0.431956
-Genetic Memetic,N1000E15000.graph,28,population_size=20;generations=25;mutation_rate=0.05,9465.0,9465,0.430912
-Genetic Memetic,N1000E15000.graph,29,population_size=20;generations=25;mutation_rate=0.1,9486.0,9486,0.432321
-Genetic Memetic,N1000E15000.graph,30,population_size=20;generations=25;mutation_rate=0.2,9490.0,9490,0.436607
-Genetic Memetic,N1000E15000.graph,31,population_size=20;generations=50;mutation_rate=0.01,9504.0,9504,0.633920
-Genetic Memetic,N1000E15000.graph,32,population_size=20;generations=50;mutation_rate=0.02,9490.0,9490,0.605225
-Genetic Memetic,N1000E15000.graph,33,population_size=20;generations=50;mutation_rate=0.05,9475.0,9475,0.642778
-Genetic Memetic,N1000E15000.graph,34,population_size=20;generations=50;mutation_rate=0.1,9491.0,9491,0.618267
-Genetic Memetic,N1000E15000.graph,35,population_size=20;generations=50;mutation_rate=0.2,9501.0,9501,0.643386
-Genetic Memetic,N1000E15000.graph,36,population_size=20;generations=100;mutation_rate=0.01,9513.0,9513,0.914157
-Genetic Memetic,N1000E15000.graph,37,population_size=20;generations=100;mutation_rate=0.02,9504.0,9504,0.872018
-Genetic Memetic,N1000E15000.graph,38,population_size=20;generations=100;mutation_rate=0.05,9489.0,9489,0.967923
-Genetic Memetic,N1000E15000.graph,39,population_size=20;generations=100;mutation_rate=0.1,9498.0,9498,0.916245
-Genetic Memetic,N1000E15000.graph,40,population_size=20;generations=100;mutation_rate=0.2,9504.0,9504,1.005850
-Genetic Memetic,N1000E15000.graph,41,population_size=20;generations=250;mutation_rate=0.01,9513.0,9513,1.435328
-Genetic Memetic,N1000E15000.graph,42,population_size=20;generations=250;mutation_rate=0.02,9504.0,9504,1.373639
-Genetic Memetic,N1000E15000.graph,43,population_size=20;generations=250;mutation_rate=0.05,9499.0,9499,1.739335
-Genetic Memetic,N1000E15000.graph,44,population_size=20;generations=250;mutation_rate=0.1,9500.0,9500,1.502443
-Genetic Memetic,N1000E15000.graph,45,population_size=20;generations=250;mutation_rate=0.2,9506.0,9506,1.889449
-Genetic Memetic,N1000E15000.graph,46,population_size=20;generations=500;mutation_rate=0.01,9513.0,9513,2.256956
-Genetic Memetic,N1000E15000.graph,47,population_size=20;generations=500;mutation_rate=0.02,9504.0,9504,2.200041
-Genetic Memetic,N1000E15000.graph,48,population_size=20;generations=500;mutation_rate=0.05,9500.0,9500,2.606211
-Genetic Memetic,N1000E15000.graph,49,population_size=20;generations=500;mutation_rate=0.1,9500.0,9500,2.443426
-Genetic Memetic,N1000E15000.graph,50,population_size=20;generations=500;mutation_rate=0.2,9506.0,9506,3.276599
-Genetic Memetic,N1000E15000.graph,51,population_size=30;generations=25;mutation_rate=0.01,9480.0,9480,0.547769
-Genetic Memetic,N1000E15000.graph,52,population_size=30;generations=25;mutation_rate=0.02,9482.0,9482,0.515597
-Genetic Memetic,N1000E15000.graph,53,population_size=30;generations=25;mutation_rate=0.05,9476.0,9476,0.515523
-Genetic Memetic,N1000E15000.graph,54,population_size=30;generations=25;mutation_rate=0.1,9496.0,9496,0.520740
-Genetic Memetic,N1000E15000.graph,55,population_size=30;generations=25;mutation_rate=0.2,9469.0,9469,0.515501
-Genetic Memetic,N1000E15000.graph,56,population_size=30;generations=50;mutation_rate=0.01,9492.0,9492,0.746923
-Genetic Memetic,N1000E15000.graph,57,population_size=30;generations=50;mutation_rate=0.02,9495.0,9495,0.722069
-Genetic Memetic,N1000E15000.graph,58,population_size=30;generations=50;mutation_rate=0.05,9476.0,9476,0.747969
-Genetic Memetic,N1000E15000.graph,59,population_size=30;generations=50;mutation_rate=0.1,9496.0,9496,0.707448
-Genetic Memetic,N1000E15000.graph,60,population_size=30;generations=50;mutation_rate=0.2,9479.0,9479,0.744461
-Genetic Memetic,N1000E15000.graph,61,population_size=30;generations=100;mutation_rate=0.01,9495.0,9495,1.083731
-Genetic Memetic,N1000E15000.graph,62,population_size=30;generations=100;mutation_rate=0.02,9502.0,9502,1.031941
-Genetic Memetic,N1000E15000.graph,63,population_size=30;generations=100;mutation_rate=0.05,9498.0,9498,1.143346
-Genetic Memetic,N1000E15000.graph,64,population_size=30;generations=100;mutation_rate=0.1,9507.0,9507,1.019621
-Genetic Memetic,N1000E15000.graph,65,population_size=30;generations=100;mutation_rate=0.2,9484.0,9484,1.174237
-Genetic Memetic,N1000E15000.graph,66,population_size=30;generations=250;mutation_rate=0.01,9499.0,9499,1.825026
-Genetic Memetic,N1000E15000.graph,67,population_size=30;generations=250;mutation_rate=0.02,9504.0,9504,1.594196
-Genetic Memetic,N1000E15000.graph,68,population_size=30;generations=250;mutation_rate=0.05,9500.0,9500,1.741920
-Genetic Memetic,N1000E15000.graph,69,population_size=30;generations=250;mutation_rate=0.1,9507.0,9507,1.634175
-Genetic Memetic,N1000E15000.graph,70,population_size=30;generations=250;mutation_rate=0.2,9513.0,9513,2.303950
-Genetic Memetic,N1000E15000.graph,71,population_size=30;generations=500;mutation_rate=0.01,9499.0,9499,2.641781
-Genetic Memetic,N1000E15000.graph,72,population_size=30;generations=500;mutation_rate=0.02,9504.0,9504,2.418090
-Genetic Memetic,N1000E15000.graph,73,population_size=30;generations=500;mutation_rate=0.05,9500.0,9500,2.585976
-Genetic Memetic,N1000E15000.graph,74,population_size=30;generations=500;mutation_rate=0.1,9507.0,9507,2.611025
-Genetic Memetic,N1000E15000.graph,75,population_size=30;generations=500;mutation_rate=0.2,9517.0,9517,3.834199
-Genetic Memetic,N1000E15000.graph,76,population_size=50;generations=25;mutation_rate=0.01,9475.0,9475,0.712617
-Genetic Memetic,N1000E15000.graph,77,population_size=50;generations=25;mutation_rate=0.02,9504.0,9504,0.697261
-Genetic Memetic,N1000E15000.graph,78,population_size=50;generations=25;mutation_rate=0.05,9500.0,9500,0.711339
-Genetic Memetic,N1000E15000.graph,79,population_size=50;generations=25;mutation_rate=0.1,9475.0,9475,0.718723
-Genetic Memetic,N1000E15000.graph,80,population_size=50;generations=25;mutation_rate=0.2,9488.0,9488,0.720929
-Genetic Memetic,N1000E15000.graph,81,population_size=50;generations=50;mutation_rate=0.01,9475.0,9475,0.928171
-Genetic Memetic,N1000E15000.graph,82,population_size=50;generations=50;mutation_rate=0.02,9504.0,9504,0.905180
-Genetic Memetic,N1000E15000.graph,83,population_size=50;generations=50;mutation_rate=0.05,9500.0,9500,0.916405
-Genetic Memetic,N1000E15000.graph,84,population_size=50;generations=50;mutation_rate=0.1,9495.0,9495,0.924483
-Genetic Memetic,N1000E15000.graph,85,population_size=50;generations=50;mutation_rate=0.2,9488.0,9488,0.950199
-Genetic Memetic,N1000E15000.graph,86,population_size=50;generations=100;mutation_rate=0.01,9495.0,9495,1.325838
-Genetic Memetic,N1000E15000.graph,87,population_size=50;generations=100;mutation_rate=0.02,9505.0,9505,1.318246
-Genetic Memetic,N1000E15000.graph,88,population_size=50;generations=100;mutation_rate=0.05,9515.0,9515,1.348908
-Genetic Memetic,N1000E15000.graph,89,population_size=50;generations=100;mutation_rate=0.1,9509.0,9509,1.337478
-Genetic Memetic,N1000E15000.graph,90,population_size=50;generations=100;mutation_rate=0.2,9506.0,9506,1.394924
-Genetic Memetic,N1000E15000.graph,91,population_size=50;generations=250;mutation_rate=0.01,9505.0,9505,2.227186
-Genetic Memetic,N1000E15000.graph,92,population_size=50;generations=250;mutation_rate=0.02,9518.0,9518,2.266098
-Genetic Memetic,N1000E15000.graph,93,population_size=50;generations=250;mutation_rate=0.05,9515.0,9515,2.177177
-Genetic Memetic,N1000E15000.graph,94,population_size=50;generations=250;mutation_rate=0.1,9516.0,9516,2.240275
-Genetic Memetic,N1000E15000.graph,95,population_size=50;generations=250;mutation_rate=0.2,9507.0,9507,2.503320
-Genetic Memetic,N1000E15000.graph,96,population_size=50;generations=500;mutation_rate=0.01,9506.0,9506,3.263794
-Genetic Memetic,N1000E15000.graph,97,population_size=50;generations=500;mutation_rate=0.02,9518.0,9518,3.091133
-Genetic Memetic,N1000E15000.graph,98,population_size=50;generations=500;mutation_rate=0.05,9515.0,9515,3.109589
-Genetic Memetic,N1000E15000.graph,99,population_size=50;generations=500;mutation_rate=0.1,9516.0,9516,3.310487
-Genetic Memetic,N1000E15000.graph,100,population_size=50;generations=500;mutation_rate=0.2,9507.0,9507,4.069330
-Genetic Memetic,N1000E15000.graph,101,population_size=100;generations=25;mutation_rate=0.01,9508.0,9508,1.211588
-Genetic Memetic,N1000E15000.graph,102,population_size=100;generations=25;mutation_rate=0.02,9482.0,9482,1.195387
-Genetic Memetic,N1000E15000.graph,103,population_size=100;generations=25;mutation_rate=0.05,9485.0,9485,1.214932
-Genetic Memetic,N1000E15000.graph,104,population_size=100;generations=25;mutation_rate=0.1,9490.0,9490,1.224622
-Genetic Memetic,N1000E15000.graph,105,population_size=100;generations=25;mutation_rate=0.2,9482.0,9482,1.253608
-Genetic Memetic,N1000E15000.graph,106,population_size=100;generations=50;mutation_rate=0.01,9508.0,9508,1.429377
-Genetic Memetic,N1000E15000.graph,107,population_size=100;generations=50;mutation_rate=0.02,9485.0,9485,1.436595
-Genetic Memetic,N1000E15000.graph,108,population_size=100;generations=50;mutation_rate=0.05,9485.0,9485,1.469153
-Genetic Memetic,N1000E15000.graph,109,population_size=100;generations=50;mutation_rate=0.1,9493.0,9493,1.453939
-Genetic Memetic,N1000E15000.graph,110,population_size=100;generations=50;mutation_rate=0.2,9482.0,9482,1.473639
-Genetic Memetic,N1000E15000.graph,111,population_size=100;generations=100;mutation_rate=0.01,9508.0,9508,1.862361
-Genetic Memetic,N1000E15000.graph,112,population_size=100;generations=100;mutation_rate=0.02,9489.0,9489,1.874490
-Genetic Memetic,N1000E15000.graph,113,population_size=100;generations=100;mutation_rate=0.05,9498.0,9498,1.902486
-Genetic Memetic,N1000E15000.graph,114,population_size=100;generations=100;mutation_rate=0.1,9498.0,9498,1.890483
-Genetic Memetic,N1000E15000.graph,115,population_size=100;generations=100;mutation_rate=0.2,9485.0,9485,1.942153
-Genetic Memetic,N1000E15000.graph,116,population_size=100;generations=250;mutation_rate=0.01,9511.0,9511,3.050449
-Genetic Memetic,N1000E15000.graph,117,population_size=100;generations=250;mutation_rate=0.02,9507.0,9507,3.101697
-Genetic Memetic,N1000E15000.graph,118,population_size=100;generations=250;mutation_rate=0.05,9501.0,9501,3.209971
-Genetic Memetic,N1000E15000.graph,119,population_size=100;generations=250;mutation_rate=0.1,9515.0,9515,3.151937
-Genetic Memetic,N1000E15000.graph,120,population_size=100;generations=250;mutation_rate=0.2,9496.0,9496,3.289961
-Genetic Memetic,N1000E15000.graph,121,population_size=100;generations=500;mutation_rate=0.01,9516.0,9516,4.672635
-Genetic Memetic,N1000E15000.graph,122,population_size=100;generations=500;mutation_rate=0.02,9513.0,9513,5.029748
-Genetic Memetic,N1000E15000.graph,123,population_size=100;generations=500;mutation_rate=0.05,9505.0,9505,4.990782
-Genetic Memetic,N1000E15000.graph,124,population_size=100;generations=500;mutation_rate=0.1,9521.0,9521,4.738276
-Genetic Memetic,N1000E15000.graph,125,population_size=100;generations=500;mutation_rate=0.2,9506.0,9506,5.329289
 Simulated Annealing,N1000E15000.graph,1,max_iterations=5000;cooling_rate=0.9;initial_temp=1,9101.0,9101,0.002615
 Simulated Annealing,N1000E15000.graph,2,max_iterations=5000;cooling_rate=0.9;initial_temp=5,8520.0,8520,0.002754
 Simulated Annealing,N1000E15000.graph,3,max_iterations=5000;cooling_rate=0.9;initial_temp=10,8152.0,8152,0.002993
@@ -1437,4 +931,597 @@ GRASP+PR,N1000E15000.graph,141,max_iterations=1000;alpha=0.9;elite_size=12,9505.
 GRASP+PR,N1000E15000.graph,142,max_iterations=1000;alpha=1.0;elite_size=4,9496.0,9496,1.019627
 GRASP+PR,N1000E15000.graph,143,max_iterations=1000;alpha=1.0;elite_size=8,9499.0,9499,1.053469
 GRASP+PR,N1000E15000.graph,144,max_iterations=1000;alpha=1.0;elite_size=12,9510.0,9510,1.042295
-
+Genetic,N1000E15000.graph,1,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,8469.0,8469,0.583012
+Genetic,N1000E15000.graph,2,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,8554.0,8554,0.668750
+Genetic,N1000E15000.graph,3,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,8575.0,8575,0.490936
+Genetic,N1000E15000.graph,4,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,8593.0,8593,0.514773
+Genetic,N1000E15000.graph,5,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,8535.0,8535,0.397535
+Genetic,N1000E15000.graph,6,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,8642.0,8642,0.450943
+Genetic,N1000E15000.graph,7,population_size=50;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8358.0,8358,0.756315
+Genetic,N1000E15000.graph,8,population_size=50;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8424.0,8424,0.760469
+Genetic,N1000E15000.graph,9,population_size=50;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8529.0,8529,0.712857
+Genetic,N1000E15000.graph,10,population_size=50;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8552.0,8552,0.728380
+Genetic,N1000E15000.graph,11,population_size=50;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,8596.0,8596,0.645607
+Genetic,N1000E15000.graph,12,population_size=50;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,8626.0,8626,0.665879
+Genetic,N1000E15000.graph,13,population_size=50;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8040.0,8040,0.780815
+Genetic,N1000E15000.graph,14,population_size=50;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8015.0,8015,0.787275
+Genetic,N1000E15000.graph,15,population_size=50;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8176.0,8176,0.775034
+Genetic,N1000E15000.graph,16,population_size=50;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8094.0,8094,0.781742
+Genetic,N1000E15000.graph,17,population_size=50;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8167.0,8167,0.764852
+Genetic,N1000E15000.graph,18,population_size=50;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8253.0,8253,0.772146
+Genetic,N1000E15000.graph,19,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9018.0,9018,1.950043
+Genetic,N1000E15000.graph,20,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9032.0,9032,2.034050
+Genetic,N1000E15000.graph,21,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9141.0,9141,1.680320
+Genetic,N1000E15000.graph,22,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9169.0,9169,1.732712
+Genetic,N1000E15000.graph,23,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9140.0,9140,1.515005
+Genetic,N1000E15000.graph,24,population_size=50;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9116.0,9116,1.563610
+Genetic,N1000E15000.graph,25,population_size=50;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8671.0,8671,3.448003
+Genetic,N1000E15000.graph,26,population_size=50;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8712.0,8712,3.532562
+Genetic,N1000E15000.graph,27,population_size=50;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8803.0,8803,2.972265
+Genetic,N1000E15000.graph,28,population_size=50;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8897.0,8897,3.162601
+Genetic,N1000E15000.graph,29,population_size=50;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,8906.0,8906,2.477073
+Genetic,N1000E15000.graph,30,population_size=50;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,8990.0,8990,2.646648
+Genetic,N1000E15000.graph,31,population_size=50;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8200.0,8200,3.844316
+Genetic,N1000E15000.graph,32,population_size=50;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8101.0,8101,3.877376
+Genetic,N1000E15000.graph,33,population_size=50;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8244.0,8244,3.801348
+Genetic,N1000E15000.graph,34,population_size=50;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8210.0,8210,3.845305
+Genetic,N1000E15000.graph,35,population_size=50;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8265.0,8265,3.739266
+Genetic,N1000E15000.graph,36,population_size=50;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8323.0,8323,3.772723
+Genetic,N1000E15000.graph,37,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9226.0,9226,6.421079
+Genetic,N1000E15000.graph,38,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9278.0,9278,6.594937
+Genetic,N1000E15000.graph,39,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9269.0,9269,5.804779
+Genetic,N1000E15000.graph,40,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9301.0,9301,5.902472
+Genetic,N1000E15000.graph,41,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9310.0,9310,5.548869
+Genetic,N1000E15000.graph,42,population_size=50;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9202.0,9202,5.642684
+Genetic,N1000E15000.graph,43,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8811.0,8811,13.115496
+Genetic,N1000E15000.graph,44,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8781.0,8781,13.463377
+Genetic,N1000E15000.graph,45,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8878.0,8878,11.036180
+Genetic,N1000E15000.graph,46,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8974.0,8974,11.462893
+Genetic,N1000E15000.graph,47,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,9036.0,9036,8.837565
+Genetic,N1000E15000.graph,48,population_size=50;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,9076.0,9076,9.300560
+Genetic,N1000E15000.graph,49,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8251.0,8251,15.306885
+Genetic,N1000E15000.graph,50,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8179.0,8179,15.453712
+Genetic,N1000E15000.graph,51,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8296.0,8296,15.082521
+Genetic,N1000E15000.graph,52,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8270.0,8270,15.268600
+Genetic,N1000E15000.graph,53,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8349.0,8349,14.779547
+Genetic,N1000E15000.graph,54,population_size=50;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8408.0,8408,15.010870
+Genetic,N1000E15000.graph,55,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,8606.0,8606,1.476080
+Genetic,N1000E15000.graph,56,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,8622.0,8622,1.534315
+Genetic,N1000E15000.graph,57,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,8698.0,8698,1.254129
+Genetic,N1000E15000.graph,58,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,8831.0,8831,1.299125
+Genetic,N1000E15000.graph,59,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,8726.0,8726,1.007184
+Genetic,N1000E15000.graph,60,population_size=100;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,8848.0,8848,1.046529
+Genetic,N1000E15000.graph,61,population_size=100;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8349.0,8349,1.556590
+Genetic,N1000E15000.graph,62,population_size=100;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8451.0,8451,1.572334
+Genetic,N1000E15000.graph,63,population_size=100;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8634.0,8634,1.516550
+Genetic,N1000E15000.graph,64,population_size=100;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8687.0,8687,1.524214
+Genetic,N1000E15000.graph,65,population_size=100;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,8716.0,8716,1.417321
+Genetic,N1000E15000.graph,66,population_size=100;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,8775.0,8775,1.462077
+Genetic,N1000E15000.graph,67,population_size=100;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,7921.0,7921,1.571384
+Genetic,N1000E15000.graph,68,population_size=100;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,7912.0,7912,1.580105
+Genetic,N1000E15000.graph,69,population_size=100;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8112.0,8112,1.577536
+Genetic,N1000E15000.graph,70,population_size=100;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8138.0,8138,1.580404
+Genetic,N1000E15000.graph,71,population_size=100;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8187.0,8187,1.549622
+Genetic,N1000E15000.graph,72,population_size=100;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8282.0,8282,1.565379
+Genetic,N1000E15000.graph,73,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9138.0,9138,4.556401
+Genetic,N1000E15000.graph,74,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9146.0,9146,4.671701
+Genetic,N1000E15000.graph,75,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9184.0,9184,3.736731
+Genetic,N1000E15000.graph,76,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9216.0,9216,3.775262
+Genetic,N1000E15000.graph,77,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9212.0,9212,3.291194
+Genetic,N1000E15000.graph,78,population_size=100;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9249.0,9249,3.347360
+Genetic,N1000E15000.graph,79,population_size=100;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8728.0,8728,7.381930
+Genetic,N1000E15000.graph,80,population_size=100;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8768.0,8768,7.446975
+Genetic,N1000E15000.graph,81,population_size=100;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8933.0,8933,6.737395
+Genetic,N1000E15000.graph,82,population_size=100;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8959.0,8959,6.873233
+Genetic,N1000E15000.graph,83,population_size=100;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,8948.0,8948,5.602351
+Genetic,N1000E15000.graph,84,population_size=100;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,9072.0,9072,5.960842
+Genetic,N1000E15000.graph,85,population_size=100;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8107.0,8107,7.791404
+Genetic,N1000E15000.graph,86,population_size=100;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8027.0,8027,7.823918
+Genetic,N1000E15000.graph,87,population_size=100;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8180.0,8180,7.750702
+Genetic,N1000E15000.graph,88,population_size=100;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8241.0,8241,7.795311
+Genetic,N1000E15000.graph,89,population_size=100;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8305.0,8305,7.640036
+Genetic,N1000E15000.graph,90,population_size=100;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8354.0,8354,7.686244
+Genetic,N1000E15000.graph,91,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9248.0,9248,13.808561
+Genetic,N1000E15000.graph,92,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9286.0,9286,14.096961
+Genetic,N1000E15000.graph,93,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9283.0,9283,12.149434
+Genetic,N1000E15000.graph,94,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9344.0,9344,12.337232
+Genetic,N1000E15000.graph,95,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9283.0,9283,11.439901
+Genetic,N1000E15000.graph,96,population_size=100;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9317.0,9317,11.606609
+Genetic,N1000E15000.graph,97,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8863.0,8863,28.190105
+Genetic,N1000E15000.graph,98,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8843.0,8843,28.893515
+Genetic,N1000E15000.graph,99,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,9039.0,9039,24.378138
+Genetic,N1000E15000.graph,100,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,9033.0,9033,25.730613
+Genetic,N1000E15000.graph,101,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,9044.0,9044,19.839401
+Genetic,N1000E15000.graph,102,population_size=100;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,9133.0,9133,20.772910
+Genetic,N1000E15000.graph,103,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8237.0,8237,31.162676
+Genetic,N1000E15000.graph,104,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8137.0,8137,31.319231
+Genetic,N1000E15000.graph,105,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8254.0,8254,30.852134
+Genetic,N1000E15000.graph,106,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8259.0,8259,31.097637
+Genetic,N1000E15000.graph,107,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8344.0,8344,30.347613
+Genetic,N1000E15000.graph,108,population_size=100;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8412.0,8412,30.634308
+Genetic,N1000E15000.graph,109,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,8729.0,8729,3.054445
+Genetic,N1000E15000.graph,110,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,8610.0,8610,3.155891
+Genetic,N1000E15000.graph,111,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,8788.0,8788,2.784238
+Genetic,N1000E15000.graph,112,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,8857.0,8857,2.901463
+Genetic,N1000E15000.graph,113,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,8871.0,8871,2.116050
+Genetic,N1000E15000.graph,114,population_size=200;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,8959.0,8959,2.379730
+Genetic,N1000E15000.graph,115,population_size=200;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8414.0,8414,3.145887
+Genetic,N1000E15000.graph,116,population_size=200;generations=100;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8362.0,8362,3.173175
+Genetic,N1000E15000.graph,117,population_size=200;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,8604.0,8604,3.113078
+Genetic,N1000E15000.graph,118,population_size=200;generations=100;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,8733.0,8733,3.142585
+Genetic,N1000E15000.graph,119,population_size=200;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,8784.0,8784,2.929327
+Genetic,N1000E15000.graph,120,population_size=200;generations=100;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,8870.0,8870,3.035067
+Genetic,N1000E15000.graph,121,population_size=200;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,7979.0,7979,3.183111
+Genetic,N1000E15000.graph,122,population_size=200;generations=100;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,7888.0,7888,3.187752
+Genetic,N1000E15000.graph,123,population_size=200;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8074.0,8074,3.160019
+Genetic,N1000E15000.graph,124,population_size=200;generations=100;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8033.0,8033,3.188549
+Genetic,N1000E15000.graph,125,population_size=200;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8193.0,8193,3.150503
+Genetic,N1000E15000.graph,126,population_size=200;generations=100;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8217.0,8217,3.168498
+Genetic,N1000E15000.graph,127,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9218.0,9218,9.680209
+Genetic,N1000E15000.graph,128,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9233.0,9233,10.171527
+Genetic,N1000E15000.graph,129,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9172.0,9172,7.921961
+Genetic,N1000E15000.graph,130,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9205.0,9205,8.037716
+Genetic,N1000E15000.graph,131,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9252.0,9252,6.714962
+Genetic,N1000E15000.graph,132,population_size=200;generations=500;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9255.0,9255,7.004898
+Genetic,N1000E15000.graph,133,population_size=200;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8742.0,8742,14.976547
+Genetic,N1000E15000.graph,134,population_size=200;generations=500;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8872.0,8872,15.203681
+Genetic,N1000E15000.graph,135,population_size=200;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,9025.0,9025,14.288899
+Genetic,N1000E15000.graph,136,population_size=200;generations=500;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,9039.0,9039,14.176514
+Genetic,N1000E15000.graph,137,population_size=200;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,9044.0,9044,12.554552
+Genetic,N1000E15000.graph,138,population_size=200;generations=500;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,9113.0,9113,12.897551
+Genetic,N1000E15000.graph,139,population_size=200;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8139.0,8139,15.729150
+Genetic,N1000E15000.graph,140,population_size=200;generations=500;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8042.0,8042,15.787648
+Genetic,N1000E15000.graph,141,population_size=200;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8251.0,8251,15.633537
+Genetic,N1000E15000.graph,142,population_size=200;generations=500;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8185.0,8185,15.813846
+Genetic,N1000E15000.graph,143,population_size=200;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8343.0,8343,15.466642
+Genetic,N1000E15000.graph,144,population_size=200;generations=500;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8359.0,8359,15.617965
+Genetic,N1000E15000.graph,145,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9310.0,9310,28.761572
+Genetic,N1000E15000.graph,146,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9320.0,9320,29.737741
+Genetic,N1000E15000.graph,147,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9276.0,9276,25.021488
+Genetic,N1000E15000.graph,148,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9256.0,9256,25.305952
+Genetic,N1000E15000.graph,149,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9362.0,9362,23.220680
+Genetic,N1000E15000.graph,150,population_size=200;generations=2000;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9359.0,9359,23.644610
+Genetic,N1000E15000.graph,151,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.7,8830.0,8830,58.632869
+Genetic,N1000E15000.graph,152,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=2;crossover_prob=0.9,8946.0,8946,59.163624
+Genetic,N1000E15000.graph,153,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.7,9106.0,9106,53.284796
+Genetic,N1000E15000.graph,154,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=3;crossover_prob=0.9,9084.0,9084,54.633133
+Genetic,N1000E15000.graph,155,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.7,9082.0,9082,44.264960
+Genetic,N1000E15000.graph,156,population_size=200;generations=2000;mutation_rate=0.005;tournament_k=5;crossover_prob=0.9,9139.0,9139,46.769136
+Genetic,N1000E15000.graph,157,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.7,8181.0,8181,62.770134
+Genetic,N1000E15000.graph,158,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=2;crossover_prob=0.9,8148.0,8148,62.996544
+Genetic,N1000E15000.graph,159,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.7,8268.0,8268,61.960334
+Genetic,N1000E15000.graph,160,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=3;crossover_prob=0.9,8255.0,8255,62.401594
+Genetic,N1000E15000.graph,161,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.7,8396.0,8396,61.256127
+Genetic,N1000E15000.graph,162,population_size=200;generations=2000;mutation_rate=0.02;tournament_k=5;crossover_prob=0.9,8421.0,8421,62.038886
+Genetic Memetic,N1000E15000.graph,1,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,0.918064
+Genetic Memetic,N1000E15000.graph,2,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9502.0,9502,1.090401
+Genetic Memetic,N1000E15000.graph,3,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9482.0,9482,0.800977
+Genetic Memetic,N1000E15000.graph,4,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9491.0,9491,0.858632
+Genetic Memetic,N1000E15000.graph,5,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9487.0,9487,0.778775
+Genetic Memetic,N1000E15000.graph,6,population_size=10;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9467.0,9467,0.793302
+Genetic Memetic,N1000E15000.graph,7,population_size=10;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9497.0,9497,0.965707
+Genetic Memetic,N1000E15000.graph,8,population_size=10;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9512.0,9512,1.081395
+Genetic Memetic,N1000E15000.graph,9,population_size=10;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9490.0,9490,0.925473
+Genetic Memetic,N1000E15000.graph,10,population_size=10;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9497.0,9497,1.039560
+Genetic Memetic,N1000E15000.graph,11,population_size=10;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9491.0,9491,0.880611
+Genetic Memetic,N1000E15000.graph,12,population_size=10;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9474.0,9474,0.891427
+Genetic Memetic,N1000E15000.graph,13,population_size=10;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9495.0,9495,0.971480
+Genetic Memetic,N1000E15000.graph,14,population_size=10;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9501.0,9501,1.148365
+Genetic Memetic,N1000E15000.graph,15,population_size=10;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9481.0,9481,0.924224
+Genetic Memetic,N1000E15000.graph,16,population_size=10;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9489.0,9489,1.014803
+Genetic Memetic,N1000E15000.graph,17,population_size=10;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9492.0,9492,0.893965
+Genetic Memetic,N1000E15000.graph,18,population_size=10;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9492.0,9492,0.876932
+Genetic Memetic,N1000E15000.graph,19,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,1.474889
+Genetic Memetic,N1000E15000.graph,20,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9503.0,9503,1.663148
+Genetic Memetic,N1000E15000.graph,21,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9482.0,9482,1.358644
+Genetic Memetic,N1000E15000.graph,22,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9491.0,9491,1.423968
+Genetic Memetic,N1000E15000.graph,23,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9487.0,9487,1.345641
+Genetic Memetic,N1000E15000.graph,24,population_size=10;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9467.0,9467,1.354905
+Genetic Memetic,N1000E15000.graph,25,population_size=10;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9497.0,9497,1.652064
+Genetic Memetic,N1000E15000.graph,26,population_size=10;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9513.0,9513,1.770232
+Genetic Memetic,N1000E15000.graph,27,population_size=10;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9490.0,9490,1.605502
+Genetic Memetic,N1000E15000.graph,28,population_size=10;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9497.0,9497,1.749386
+Genetic Memetic,N1000E15000.graph,29,population_size=10;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9491.0,9491,1.576090
+Genetic Memetic,N1000E15000.graph,30,population_size=10;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9474.0,9474,1.580504
+Genetic Memetic,N1000E15000.graph,31,population_size=10;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9495.0,9495,1.666799
+Genetic Memetic,N1000E15000.graph,32,population_size=10;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9501.0,9501,1.838715
+Genetic Memetic,N1000E15000.graph,33,population_size=10;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9481.0,9481,1.610136
+Genetic Memetic,N1000E15000.graph,34,population_size=10;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9489.0,9489,1.708107
+Genetic Memetic,N1000E15000.graph,35,population_size=10;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9493.0,9493,1.593250
+Genetic Memetic,N1000E15000.graph,36,population_size=10;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9494.0,9494,1.580327
+Genetic Memetic,N1000E15000.graph,37,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,2.615823
+Genetic Memetic,N1000E15000.graph,38,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9503.0,9503,2.824352
+Genetic Memetic,N1000E15000.graph,39,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9482.0,9482,2.513711
+Genetic Memetic,N1000E15000.graph,40,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9491.0,9491,2.551069
+Genetic Memetic,N1000E15000.graph,41,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9487.0,9487,2.469922
+Genetic Memetic,N1000E15000.graph,42,population_size=10;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9472.0,9472,2.513718
+Genetic Memetic,N1000E15000.graph,43,population_size=10;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9497.0,9497,3.030593
+Genetic Memetic,N1000E15000.graph,44,population_size=10;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9513.0,9513,3.145923
+Genetic Memetic,N1000E15000.graph,45,population_size=10;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9490.0,9490,2.979969
+Genetic Memetic,N1000E15000.graph,46,population_size=10;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9497.0,9497,3.100413
+Genetic Memetic,N1000E15000.graph,47,population_size=10;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9491.0,9491,2.937351
+Genetic Memetic,N1000E15000.graph,48,population_size=10;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9474.0,9474,2.955158
+Genetic Memetic,N1000E15000.graph,49,population_size=10;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9495.0,9495,3.050351
+Genetic Memetic,N1000E15000.graph,50,population_size=10;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9501.0,9501,3.216384
+Genetic Memetic,N1000E15000.graph,51,population_size=10;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9481.0,9481,2.985339
+Genetic Memetic,N1000E15000.graph,52,population_size=10;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9489.0,9489,3.081698
+Genetic Memetic,N1000E15000.graph,53,population_size=10;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9495.0,9495,2.967705
+Genetic Memetic,N1000E15000.graph,54,population_size=10;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9494.0,9494,2.953531
+Genetic Memetic,N1000E15000.graph,55,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,2.005240
+Genetic Memetic,N1000E15000.graph,56,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,2.412921
+Genetic Memetic,N1000E15000.graph,57,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9512.0,9512,1.982225
+Genetic Memetic,N1000E15000.graph,58,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9519.0,9519,1.942640
+Genetic Memetic,N1000E15000.graph,59,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9488.0,9488,1.692840
+Genetic Memetic,N1000E15000.graph,60,population_size=20;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9517.0,9517,2.134308
+Genetic Memetic,N1000E15000.graph,61,population_size=20;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9519.0,9519,2.276259
+Genetic Memetic,N1000E15000.graph,62,population_size=20;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9513.0,9513,2.818056
+Genetic Memetic,N1000E15000.graph,63,population_size=20;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9516.0,9516,2.083976
+Genetic Memetic,N1000E15000.graph,64,population_size=20;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9511.0,9511,2.126207
+Genetic Memetic,N1000E15000.graph,65,population_size=20;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9479.0,9479,1.924117
+Genetic Memetic,N1000E15000.graph,66,population_size=20;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9515.0,9515,2.075707
+Genetic Memetic,N1000E15000.graph,67,population_size=20;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,2.144742
+Genetic Memetic,N1000E15000.graph,68,population_size=20;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9511.0,9511,2.259648
+Genetic Memetic,N1000E15000.graph,69,population_size=20;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9516.0,9516,2.065721
+Genetic Memetic,N1000E15000.graph,70,population_size=20;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9506.0,9506,2.195850
+Genetic Memetic,N1000E15000.graph,71,population_size=20;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9508.0,9508,2.011796
+Genetic Memetic,N1000E15000.graph,72,population_size=20;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9503.0,9503,1.986522
+Genetic Memetic,N1000E15000.graph,73,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,3.203102
+Genetic Memetic,N1000E15000.graph,74,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,3.613588
+Genetic Memetic,N1000E15000.graph,75,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9512.0,9512,3.184077
+Genetic Memetic,N1000E15000.graph,76,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9519.0,9519,3.167803
+Genetic Memetic,N1000E15000.graph,77,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9488.0,9488,2.910271
+Genetic Memetic,N1000E15000.graph,78,population_size=20;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9517.0,9517,3.306290
+Genetic Memetic,N1000E15000.graph,79,population_size=20;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9519.0,9519,3.718803
+Genetic Memetic,N1000E15000.graph,80,population_size=20;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9513.0,9513,4.232447
+Genetic Memetic,N1000E15000.graph,81,population_size=20;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9516.0,9516,3.539200
+Genetic Memetic,N1000E15000.graph,82,population_size=20;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9511.0,9511,3.585652
+Genetic Memetic,N1000E15000.graph,83,population_size=20;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9479.0,9479,3.391313
+Genetic Memetic,N1000E15000.graph,84,population_size=20;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9515.0,9515,3.549401
+Genetic Memetic,N1000E15000.graph,85,population_size=20;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,3.633209
+Genetic Memetic,N1000E15000.graph,86,population_size=20;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9511.0,9511,3.713771
+Genetic Memetic,N1000E15000.graph,87,population_size=20;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9516.0,9516,3.533779
+Genetic Memetic,N1000E15000.graph,88,population_size=20;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9506.0,9506,3.653824
+Genetic Memetic,N1000E15000.graph,89,population_size=20;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9508.0,9508,3.461360
+Genetic Memetic,N1000E15000.graph,90,population_size=20;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9503.0,9503,3.445587
+Genetic Memetic,N1000E15000.graph,91,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9507.0,9507,5.647226
+Genetic Memetic,N1000E15000.graph,92,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,6.006445
+Genetic Memetic,N1000E15000.graph,93,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9512.0,9512,5.588782
+Genetic Memetic,N1000E15000.graph,94,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9519.0,9519,5.579480
+Genetic Memetic,N1000E15000.graph,95,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9488.0,9488,5.351451
+Genetic Memetic,N1000E15000.graph,96,population_size=20;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9517.0,9517,5.667655
+Genetic Memetic,N1000E15000.graph,97,population_size=20;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9519.0,9519,6.607414
+Genetic Memetic,N1000E15000.graph,98,population_size=20;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9513.0,9513,7.130757
+Genetic Memetic,N1000E15000.graph,99,population_size=20;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9516.0,9516,6.427115
+Genetic Memetic,N1000E15000.graph,100,population_size=20;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9511.0,9511,6.473426
+Genetic Memetic,N1000E15000.graph,101,population_size=20;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9479.0,9479,6.276247
+Genetic Memetic,N1000E15000.graph,102,population_size=20;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9515.0,9515,6.423532
+Genetic Memetic,N1000E15000.graph,103,population_size=20;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,6.534683
+Genetic Memetic,N1000E15000.graph,104,population_size=20;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9511.0,9511,6.632687
+Genetic Memetic,N1000E15000.graph,105,population_size=20;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9516.0,9516,6.448969
+Genetic Memetic,N1000E15000.graph,106,population_size=20;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9506.0,9506,6.570272
+Genetic Memetic,N1000E15000.graph,107,population_size=20;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9508.0,9508,6.367489
+Genetic Memetic,N1000E15000.graph,108,population_size=20;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9503.0,9503,6.360348
+Genetic Memetic,N1000E15000.graph,109,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9521.0,9521,5.699310
+Genetic Memetic,N1000E15000.graph,110,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,6.335171
+Genetic Memetic,N1000E15000.graph,111,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9521.0,9521,4.650042
+Genetic Memetic,N1000E15000.graph,112,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9516.0,9516,5.471706
+Genetic Memetic,N1000E15000.graph,113,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9519.0,9519,4.662515
+Genetic Memetic,N1000E15000.graph,114,population_size=50;generations=25;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9512.0,9512,4.782739
+Genetic Memetic,N1000E15000.graph,115,population_size=50;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9516.0,9516,6.193827
+Genetic Memetic,N1000E15000.graph,116,population_size=50;generations=25;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9521.0,9521,6.366470
+Genetic Memetic,N1000E15000.graph,117,population_size=50;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9521.0,9521,5.256210
+Genetic Memetic,N1000E15000.graph,118,population_size=50;generations=25;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9521.0,9521,5.567482
+Genetic Memetic,N1000E15000.graph,119,population_size=50;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9521.0,9521,5.276117
+Genetic Memetic,N1000E15000.graph,120,population_size=50;generations=25;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9521.0,9521,5.247109
+Genetic Memetic,N1000E15000.graph,121,population_size=50;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,6.742517
+Genetic Memetic,N1000E15000.graph,122,population_size=50;generations=25;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9519.0,9519,7.101333
+Genetic Memetic,N1000E15000.graph,123,population_size=50;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9521.0,9521,5.460994
+Genetic Memetic,N1000E15000.graph,124,population_size=50;generations=25;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9517.0,9517,5.424140
+Genetic Memetic,N1000E15000.graph,125,population_size=50;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9521.0,9521,4.951180
+Genetic Memetic,N1000E15000.graph,126,population_size=50;generations=25;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9521.0,9521,5.245359
+Genetic Memetic,N1000E15000.graph,127,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9521.0,9521,8.823111
+Genetic Memetic,N1000E15000.graph,128,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,9.581120
+Genetic Memetic,N1000E15000.graph,129,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9521.0,9521,7.734338
+Genetic Memetic,N1000E15000.graph,130,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9516.0,9516,8.530621
+Genetic Memetic,N1000E15000.graph,131,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9519.0,9519,7.743671
+Genetic Memetic,N1000E15000.graph,132,population_size=50;generations=50;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9512.0,9512,7.851060
+Genetic Memetic,N1000E15000.graph,133,population_size=50;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9516.0,9516,10.018192
+Genetic Memetic,N1000E15000.graph,134,population_size=50;generations=50;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9521.0,9521,10.105200
+Genetic Memetic,N1000E15000.graph,135,population_size=50;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9521.0,9521,8.990583
+Genetic Memetic,N1000E15000.graph,136,population_size=50;generations=50;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9521.0,9521,9.303150
+Genetic Memetic,N1000E15000.graph,137,population_size=50;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9521.0,9521,9.012737
+Genetic Memetic,N1000E15000.graph,138,population_size=50;generations=50;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9521.0,9521,8.981972
+Genetic Memetic,N1000E15000.graph,139,population_size=50;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,10.508009
+Genetic Memetic,N1000E15000.graph,140,population_size=50;generations=50;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9519.0,9519,10.866132
+Genetic Memetic,N1000E15000.graph,141,population_size=50;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9521.0,9521,9.208958
+Genetic Memetic,N1000E15000.graph,142,population_size=50;generations=50;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9517.0,9517,9.186441
+Genetic Memetic,N1000E15000.graph,143,population_size=50;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9521.0,9521,8.713910
+Genetic Memetic,N1000E15000.graph,144,population_size=50;generations=50;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9521.0,9521,9.007117
+Genetic Memetic,N1000E15000.graph,145,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.7,9521.0,9521,14.959833
+Genetic Memetic,N1000E15000.graph,146,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=2;crossover_prob=0.9,9518.0,9518,15.713431
+Genetic Memetic,N1000E15000.graph,147,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.7,9521.0,9521,13.903863
+Genetic Memetic,N1000E15000.graph,148,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=3;crossover_prob=0.9,9516.0,9516,14.646801
+Genetic Memetic,N1000E15000.graph,149,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.7,9519.0,9519,13.882346
+Genetic Memetic,N1000E15000.graph,150,population_size=50;generations=100;mutation_rate=-1.0;tournament_k=5;crossover_prob=0.9,9512.0,9512,14.012053
+Genetic Memetic,N1000E15000.graph,151,population_size=50;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.7,9516.0,9516,17.613402
+Genetic Memetic,N1000E15000.graph,152,population_size=50;generations=100;mutation_rate=0.01;tournament_k=2;crossover_prob=0.9,9521.0,9521,17.627446
+Genetic Memetic,N1000E15000.graph,153,population_size=50;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.7,9521.0,9521,16.502712
+Genetic Memetic,N1000E15000.graph,154,population_size=50;generations=100;mutation_rate=0.01;tournament_k=3;crossover_prob=0.9,9521.0,9521,16.848846
+Genetic Memetic,N1000E15000.graph,155,population_size=50;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.7,9521.0,9521,16.549097
+Genetic Memetic,N1000E15000.graph,156,population_size=50;generations=100;mutation_rate=0.01;tournament_k=5;crossover_prob=0.9,9521.0,9521,16.463939
+Genetic Memetic,N1000E15000.graph,157,population_size=50;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.7,9516.0,9516,18.056073
+Genetic Memetic,N1000E15000.graph,158,population_size=50;generations=100;mutation_rate=0.03;tournament_k=2;crossover_prob=0.9,9519.0,9519,18.468935
+Genetic Memetic,N1000E15000.graph,159,population_size=50;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.7,9521.0,9521,16.769081
+Genetic Memetic,N1000E15000.graph,160,population_size=50;generations=100;mutation_rate=0.03;tournament_k=3;crossover_prob=0.9,9517.0,9517,16.744898
+Genetic Memetic,N1000E15000.graph,161,population_size=50;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.7,9521.0,9521,16.197377
+Genetic Memetic,N1000E15000.graph,162,population_size=50;generations=100;mutation_rate=0.03;tournament_k=5;crossover_prob=0.9,9521.0,9521,16.496920
+Island Genetic Memetic,N1000E15000.graph,1,population_size=30;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9515.0,9515,0.472814
+Island Genetic Memetic,N1000E15000.graph,2,population_size=30;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.407040
+Island Genetic Memetic,N1000E15000.graph,3,population_size=30;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.419189
+Island Genetic Memetic,N1000E15000.graph,4,population_size=30;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.418499
+Island Genetic Memetic,N1000E15000.graph,5,population_size=30;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=2,9516.0,9516,0.439603
+Island Genetic Memetic,N1000E15000.graph,6,population_size=30;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,0.401417
+Island Genetic Memetic,N1000E15000.graph,7,population_size=30;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.381151
+Island Genetic Memetic,N1000E15000.graph,8,population_size=30;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.272654
+Island Genetic Memetic,N1000E15000.graph,9,population_size=30;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.378887
+Island Genetic Memetic,N1000E15000.graph,10,population_size=30;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=5,9512.0,9512,0.337627
+Island Genetic Memetic,N1000E15000.graph,11,population_size=30;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=2,9518.0,9518,0.384629
+Island Genetic Memetic,N1000E15000.graph,12,population_size=30;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.331011
+Island Genetic Memetic,N1000E15000.graph,13,population_size=30;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.310281
+Island Genetic Memetic,N1000E15000.graph,14,population_size=30;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.256364
+Island Genetic Memetic,N1000E15000.graph,15,population_size=30;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.361472
+Island Genetic Memetic,N1000E15000.graph,16,population_size=30;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=5,9495.0,9495,0.275223
+Island Genetic Memetic,N1000E15000.graph,17,population_size=30;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=2,9503.0,9503,0.330714
+Island Genetic Memetic,N1000E15000.graph,18,population_size=30;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.290303
+Island Genetic Memetic,N1000E15000.graph,19,population_size=30;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,0.768327
+Island Genetic Memetic,N1000E15000.graph,20,population_size=30;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.759129
+Island Genetic Memetic,N1000E15000.graph,21,population_size=30;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.861472
+Island Genetic Memetic,N1000E15000.graph,22,population_size=30;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.763754
+Island Genetic Memetic,N1000E15000.graph,23,population_size=30;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=2,9517.0,9517,0.840375
+Island Genetic Memetic,N1000E15000.graph,24,population_size=30;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,0.752867
+Island Genetic Memetic,N1000E15000.graph,25,population_size=30;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9516.0,9516,0.775521
+Island Genetic Memetic,N1000E15000.graph,26,population_size=30;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.559264
+Island Genetic Memetic,N1000E15000.graph,27,population_size=30;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.750995
+Island Genetic Memetic,N1000E15000.graph,28,population_size=30;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=5,9515.0,9515,0.657252
+Island Genetic Memetic,N1000E15000.graph,29,population_size=30;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,0.737030
+Island Genetic Memetic,N1000E15000.graph,30,population_size=30;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.635668
+Island Genetic Memetic,N1000E15000.graph,31,population_size=30;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.652742
+Island Genetic Memetic,N1000E15000.graph,32,population_size=30;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9515.0,9515,0.538942
+Island Genetic Memetic,N1000E15000.graph,33,population_size=30;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.703733
+Island Genetic Memetic,N1000E15000.graph,34,population_size=30;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.574311
+Island Genetic Memetic,N1000E15000.graph,35,population_size=30;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=2,9516.0,9516,0.716893
+Island Genetic Memetic,N1000E15000.graph,36,population_size=30;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=5,9517.0,9517,0.635125
+Island Genetic Memetic,N1000E15000.graph,37,population_size=30;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.458608
+Island Genetic Memetic,N1000E15000.graph,38,population_size=30;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9516.0,9516,1.270455
+Island Genetic Memetic,N1000E15000.graph,39,population_size=30;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.446999
+Island Genetic Memetic,N1000E15000.graph,40,population_size=30;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,1.200150
+Island Genetic Memetic,N1000E15000.graph,41,population_size=30;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=2,9517.0,9517,1.347396
+Island Genetic Memetic,N1000E15000.graph,42,population_size=30;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=5,9522.0,9522,1.318140
+Island Genetic Memetic,N1000E15000.graph,43,population_size=30;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9518.0,9518,1.326074
+Island Genetic Memetic,N1000E15000.graph,44,population_size=30;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9517.0,9517,1.005570
+Island Genetic Memetic,N1000E15000.graph,45,population_size=30;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.275215
+Island Genetic Memetic,N1000E15000.graph,46,population_size=30;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=5,9521.0,9521,1.121401
+Island Genetic Memetic,N1000E15000.graph,47,population_size=30;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,1.299207
+Island Genetic Memetic,N1000E15000.graph,48,population_size=30;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=5,9506.0,9506,1.137316
+Island Genetic Memetic,N1000E15000.graph,49,population_size=30;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,1.099183
+Island Genetic Memetic,N1000E15000.graph,50,population_size=30;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.948272
+Island Genetic Memetic,N1000E15000.graph,51,population_size=30;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.209378
+Island Genetic Memetic,N1000E15000.graph,52,population_size=30;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=5,9514.0,9514,0.980522
+Island Genetic Memetic,N1000E15000.graph,53,population_size=30;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=2,9516.0,9516,1.287629
+Island Genetic Memetic,N1000E15000.graph,54,population_size=30;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=5,9517.0,9517,0.991418
+Island Genetic Memetic,N1000E15000.graph,55,population_size=60;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9515.0,9515,0.428244
+Island Genetic Memetic,N1000E15000.graph,56,population_size=60;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.376953
+Island Genetic Memetic,N1000E15000.graph,57,population_size=60;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.407899
+Island Genetic Memetic,N1000E15000.graph,58,population_size=60;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.406985
+Island Genetic Memetic,N1000E15000.graph,59,population_size=60;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=2,9516.0,9516,0.403357
+Island Genetic Memetic,N1000E15000.graph,60,population_size=60;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,0.389139
+Island Genetic Memetic,N1000E15000.graph,61,population_size=60;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.379243
+Island Genetic Memetic,N1000E15000.graph,62,population_size=60;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.278535
+Island Genetic Memetic,N1000E15000.graph,63,population_size=60;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.373981
+Island Genetic Memetic,N1000E15000.graph,64,population_size=60;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=5,9512.0,9512,0.349772
+Island Genetic Memetic,N1000E15000.graph,65,population_size=60;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=2,9518.0,9518,0.381521
+Island Genetic Memetic,N1000E15000.graph,66,population_size=60;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.321888
+Island Genetic Memetic,N1000E15000.graph,67,population_size=60;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.313746
+Island Genetic Memetic,N1000E15000.graph,68,population_size=60;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9505.0,9505,0.262346
+Island Genetic Memetic,N1000E15000.graph,69,population_size=60;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.312730
+Island Genetic Memetic,N1000E15000.graph,70,population_size=60;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=5,9495.0,9495,0.273119
+Island Genetic Memetic,N1000E15000.graph,71,population_size=60;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=2,9503.0,9503,0.335272
+Island Genetic Memetic,N1000E15000.graph,72,population_size=60;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.295711
+Island Genetic Memetic,N1000E15000.graph,73,population_size=60;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,0.776000
+Island Genetic Memetic,N1000E15000.graph,74,population_size=60;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.760826
+Island Genetic Memetic,N1000E15000.graph,75,population_size=60;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.837468
+Island Genetic Memetic,N1000E15000.graph,76,population_size=60;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.777476
+Island Genetic Memetic,N1000E15000.graph,77,population_size=60;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=2,9517.0,9517,0.837200
+Island Genetic Memetic,N1000E15000.graph,78,population_size=60;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,0.776178
+Island Genetic Memetic,N1000E15000.graph,79,population_size=60;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9516.0,9516,0.772428
+Island Genetic Memetic,N1000E15000.graph,80,population_size=60;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.573035
+Island Genetic Memetic,N1000E15000.graph,81,population_size=60;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.753934
+Island Genetic Memetic,N1000E15000.graph,82,population_size=60;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=5,9515.0,9515,0.673065
+Island Genetic Memetic,N1000E15000.graph,83,population_size=60;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,0.733692
+Island Genetic Memetic,N1000E15000.graph,84,population_size=60;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=5,9502.0,9502,0.621439
+Island Genetic Memetic,N1000E15000.graph,85,population_size=60;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,0.650319
+Island Genetic Memetic,N1000E15000.graph,86,population_size=60;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9515.0,9515,0.529124
+Island Genetic Memetic,N1000E15000.graph,87,population_size=60;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,0.685594
+Island Genetic Memetic,N1000E15000.graph,88,population_size=60;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=5,9510.0,9510,0.552317
+Island Genetic Memetic,N1000E15000.graph,89,population_size=60;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=2,9516.0,9516,0.726932
+Island Genetic Memetic,N1000E15000.graph,90,population_size=60;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=5,9517.0,9517,0.585300
+Island Genetic Memetic,N1000E15000.graph,91,population_size=60;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.323312
+Island Genetic Memetic,N1000E15000.graph,92,population_size=60;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9516.0,9516,1.220809
+Island Genetic Memetic,N1000E15000.graph,93,population_size=60;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.289466
+Island Genetic Memetic,N1000E15000.graph,94,population_size=60;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=5,9510.0,9510,1.190127
+Island Genetic Memetic,N1000E15000.graph,95,population_size=60;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=2,9517.0,9517,1.348501
+Island Genetic Memetic,N1000E15000.graph,96,population_size=60;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=5,9522.0,9522,1.246842
+Island Genetic Memetic,N1000E15000.graph,97,population_size=60;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9518.0,9518,1.276003
+Island Genetic Memetic,N1000E15000.graph,98,population_size=60;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9517.0,9517,0.972255
+Island Genetic Memetic,N1000E15000.graph,99,population_size=60;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.274272
+Island Genetic Memetic,N1000E15000.graph,100,population_size=60;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=5,9521.0,9521,1.131574
+Island Genetic Memetic,N1000E15000.graph,101,population_size=60;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,1.270839
+Island Genetic Memetic,N1000E15000.graph,102,population_size=60;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=5,9506.0,9506,1.142857
+Island Genetic Memetic,N1000E15000.graph,103,population_size=60;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9513.0,9513,1.101637
+Island Genetic Memetic,N1000E15000.graph,104,population_size=60;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9516.0,9516,0.924772
+Island Genetic Memetic,N1000E15000.graph,105,population_size=60;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,1.155848
+Island Genetic Memetic,N1000E15000.graph,106,population_size=60;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=5,9514.0,9514,0.984531
+Island Genetic Memetic,N1000E15000.graph,107,population_size=60;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=2,9516.0,9516,1.227065
+Island Genetic Memetic,N1000E15000.graph,108,population_size=60;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=5,9517.0,9517,0.993703
+Island Genetic Memetic,N1000E15000.graph,109,population_size=120;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,0.748910
+Island Genetic Memetic,N1000E15000.graph,110,population_size=120;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9515.0,9515,0.742026
+Island Genetic Memetic,N1000E15000.graph,111,population_size=120;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=2,9517.0,9517,0.757248
+Island Genetic Memetic,N1000E15000.graph,112,population_size=120;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=5,9519.0,9519,0.751460
+Island Genetic Memetic,N1000E15000.graph,113,population_size=120;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=2,9518.0,9518,0.798987
+Island Genetic Memetic,N1000E15000.graph,114,population_size=120;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=5,9517.0,9517,0.738600
+Island Genetic Memetic,N1000E15000.graph,115,population_size=120;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9516.0,9516,0.725168
+Island Genetic Memetic,N1000E15000.graph,116,population_size=120;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9520.0,9520,0.643255
+Island Genetic Memetic,N1000E15000.graph,117,population_size=120;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,0.727936
+Island Genetic Memetic,N1000E15000.graph,118,population_size=120;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=5,9518.0,9518,0.653891
+Island Genetic Memetic,N1000E15000.graph,119,population_size=120;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=2,9517.0,9517,0.718951
+Island Genetic Memetic,N1000E15000.graph,120,population_size=120;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=5,9513.0,9513,0.625923
+Island Genetic Memetic,N1000E15000.graph,121,population_size=120;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9515.0,9515,0.666843
+Island Genetic Memetic,N1000E15000.graph,122,population_size=120;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9512.0,9512,0.559495
+Island Genetic Memetic,N1000E15000.graph,123,population_size=120;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=2,9517.0,9517,0.653137
+Island Genetic Memetic,N1000E15000.graph,124,population_size=120;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=5,9516.0,9516,0.564138
+Island Genetic Memetic,N1000E15000.graph,125,population_size=120;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=2,9517.0,9517,0.698013
+Island Genetic Memetic,N1000E15000.graph,126,population_size=120;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=5,9513.0,9513,0.564445
+Island Genetic Memetic,N1000E15000.graph,127,population_size=120;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.461841
+Island Genetic Memetic,N1000E15000.graph,128,population_size=120;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9517.0,9517,1.550662
+Island Genetic Memetic,N1000E15000.graph,129,population_size=120;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=2,9522.0,9522,1.505406
+Island Genetic Memetic,N1000E15000.graph,130,population_size=120;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=5,9519.0,9519,1.466869
+Island Genetic Memetic,N1000E15000.graph,131,population_size=120;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=2,9520.0,9520,1.572454
+Island Genetic Memetic,N1000E15000.graph,132,population_size=120;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,1.529614
+Island Genetic Memetic,N1000E15000.graph,133,population_size=120;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.394988
+Island Genetic Memetic,N1000E15000.graph,134,population_size=120;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9523.0,9523,1.259320
+Island Genetic Memetic,N1000E15000.graph,135,population_size=120;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,1.432989
+Island Genetic Memetic,N1000E15000.graph,136,population_size=120;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=5,9518.0,9518,1.256072
+Island Genetic Memetic,N1000E15000.graph,137,population_size=120;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=2,9519.0,9519,1.472053
+Island Genetic Memetic,N1000E15000.graph,138,population_size=120;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=5,9516.0,9516,1.274531
+Island Genetic Memetic,N1000E15000.graph,139,population_size=120;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9518.0,9518,1.331724
+Island Genetic Memetic,N1000E15000.graph,140,population_size=120;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9512.0,9512,1.116366
+Island Genetic Memetic,N1000E15000.graph,141,population_size=120;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=2,9517.0,9517,1.327689
+Island Genetic Memetic,N1000E15000.graph,142,population_size=120;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=5,9517.0,9517,1.209635
+Island Genetic Memetic,N1000E15000.graph,143,population_size=120;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=2,9520.0,9520,1.407474
+Island Genetic Memetic,N1000E15000.graph,144,population_size=120;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=5,9515.0,9515,1.177376
+Island Genetic Memetic,N1000E15000.graph,145,population_size=120;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.478185
+Island Genetic Memetic,N1000E15000.graph,146,population_size=120;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9517.0,9517,2.669740
+Island Genetic Memetic,N1000E15000.graph,147,population_size=120;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=2,9522.0,9522,2.741612
+Island Genetic Memetic,N1000E15000.graph,148,population_size=120;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=5,9519.0,9519,2.452483
+Island Genetic Memetic,N1000E15000.graph,149,population_size=120;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=2,9520.0,9520,2.714385
+Island Genetic Memetic,N1000E15000.graph,150,population_size=120;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,3.044577
+Island Genetic Memetic,N1000E15000.graph,151,population_size=120;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.654632
+Island Genetic Memetic,N1000E15000.graph,152,population_size=120;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9523.0,9523,2.256915
+Island Genetic Memetic,N1000E15000.graph,153,population_size=120;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=2,9521.0,9521,2.677847
+Island Genetic Memetic,N1000E15000.graph,154,population_size=120;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=5,9518.0,9518,2.306784
+Island Genetic Memetic,N1000E15000.graph,155,population_size=120;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=2,9519.0,9519,2.627958
+Island Genetic Memetic,N1000E15000.graph,156,population_size=120;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=5,9517.0,9517,2.452978
+Island Genetic Memetic,N1000E15000.graph,157,population_size=120;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.281479
+Island Genetic Memetic,N1000E15000.graph,158,population_size=120;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9518.0,9518,1.943550
+Island Genetic Memetic,N1000E15000.graph,159,population_size=120;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=2,9518.0,9518,2.348795
+Island Genetic Memetic,N1000E15000.graph,160,population_size=120;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=5,9518.0,9518,2.081575
+Island Genetic Memetic,N1000E15000.graph,161,population_size=120;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=2,9520.0,9520,2.550476
+Island Genetic Memetic,N1000E15000.graph,162,population_size=120;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=5,9518.0,9518,2.115700
+Island Genetic Memetic,N1000E15000.graph,163,population_size=160;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.169307
+Island Genetic Memetic,N1000E15000.graph,164,population_size=160;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9514.0,9514,1.092668
+Island Genetic Memetic,N1000E15000.graph,165,population_size=160;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=2,9517.0,9517,1.148939
+Island Genetic Memetic,N1000E15000.graph,166,population_size=160;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,1.122796
+Island Genetic Memetic,N1000E15000.graph,167,population_size=160;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=2,9517.0,9517,1.211318
+Island Genetic Memetic,N1000E15000.graph,168,population_size=160;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=5,9516.0,9516,1.184416
+Island Genetic Memetic,N1000E15000.graph,169,population_size=160;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9519.0,9519,1.103546
+Island Genetic Memetic,N1000E15000.graph,170,population_size=160;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9512.0,9512,1.020368
+Island Genetic Memetic,N1000E15000.graph,171,population_size=160;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,1.126656
+Island Genetic Memetic,N1000E15000.graph,172,population_size=160;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=5,9515.0,9515,1.023353
+Island Genetic Memetic,N1000E15000.graph,173,population_size=160;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=2,9517.0,9517,1.156763
+Island Genetic Memetic,N1000E15000.graph,174,population_size=160;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=5,9514.0,9514,1.000169
+Island Genetic Memetic,N1000E15000.graph,175,population_size=160;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9516.0,9516,0.996135
+Island Genetic Memetic,N1000E15000.graph,176,population_size=160;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9510.0,9510,0.911713
+Island Genetic Memetic,N1000E15000.graph,177,population_size=160;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=2,9519.0,9519,1.111993
+Island Genetic Memetic,N1000E15000.graph,178,population_size=160;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=5,9515.0,9515,0.877449
+Island Genetic Memetic,N1000E15000.graph,179,population_size=160;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=2,9515.0,9515,1.060886
+Island Genetic Memetic,N1000E15000.graph,180,population_size=160;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=5,9514.0,9514,0.882098
+Island Genetic Memetic,N1000E15000.graph,181,population_size=160;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.214902
+Island Genetic Memetic,N1000E15000.graph,182,population_size=160;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9514.0,9514,2.200759
+Island Genetic Memetic,N1000E15000.graph,183,population_size=160;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=2,9519.0,9519,2.246241
+Island Genetic Memetic,N1000E15000.graph,184,population_size=160;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,2.331695
+Island Genetic Memetic,N1000E15000.graph,185,population_size=160;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=2,9521.0,9521,2.418280
+Island Genetic Memetic,N1000E15000.graph,186,population_size=160;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=5,9518.0,9518,2.441144
+Island Genetic Memetic,N1000E15000.graph,187,population_size=160;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.115964
+Island Genetic Memetic,N1000E15000.graph,188,population_size=160;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9512.0,9512,2.070303
+Island Genetic Memetic,N1000E15000.graph,189,population_size=160;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,2.225259
+Island Genetic Memetic,N1000E15000.graph,190,population_size=160;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=5,9516.0,9516,2.003405
+Island Genetic Memetic,N1000E15000.graph,191,population_size=160;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=2,9519.0,9519,2.309129
+Island Genetic Memetic,N1000E15000.graph,192,population_size=160;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=5,9518.0,9518,1.922368
+Island Genetic Memetic,N1000E15000.graph,193,population_size=160;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9517.0,9517,1.932855
+Island Genetic Memetic,N1000E15000.graph,194,population_size=160;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9510.0,9510,1.730352
+Island Genetic Memetic,N1000E15000.graph,195,population_size=160;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=2,9519.0,9519,2.105380
+Island Genetic Memetic,N1000E15000.graph,196,population_size=160;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=5,9515.0,9515,1.784027
+Island Genetic Memetic,N1000E15000.graph,197,population_size=160;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=2,9519.0,9519,2.149899
+Island Genetic Memetic,N1000E15000.graph,198,population_size=160;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=5,9516.0,9516,1.791644
+Island Genetic Memetic,N1000E15000.graph,199,population_size=160;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,3.615580
+Island Genetic Memetic,N1000E15000.graph,200,population_size=160;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9514.0,9514,3.637776
+Island Genetic Memetic,N1000E15000.graph,201,population_size=160;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=2,9519.0,9519,3.770839
+Island Genetic Memetic,N1000E15000.graph,202,population_size=160;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,3.748142
+Island Genetic Memetic,N1000E15000.graph,203,population_size=160;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=2,9521.0,9521,3.999101
+Island Genetic Memetic,N1000E15000.graph,204,population_size=160;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=5,9519.0,9519,4.332030
+Island Genetic Memetic,N1000E15000.graph,205,population_size=160;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9519.0,9519,3.952378
+Island Genetic Memetic,N1000E15000.graph,206,population_size=160;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9512.0,9512,3.448201
+Island Genetic Memetic,N1000E15000.graph,207,population_size=160;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,3.936027
+Island Genetic Memetic,N1000E15000.graph,208,population_size=160;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=5,9516.0,9516,3.943300
+Island Genetic Memetic,N1000E15000.graph,209,population_size=160;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=2,9521.0,9521,3.760952
+Island Genetic Memetic,N1000E15000.graph,210,population_size=160;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=5,9521.0,9521,3.669348
+Island Genetic Memetic,N1000E15000.graph,211,population_size=160;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9518.0,9518,3.538011
+Island Genetic Memetic,N1000E15000.graph,212,population_size=160;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9511.0,9511,2.901664
+Island Genetic Memetic,N1000E15000.graph,213,population_size=160;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=2,9519.0,9519,3.813712
+Island Genetic Memetic,N1000E15000.graph,214,population_size=160;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=5,9515.0,9515,3.067693
+Island Genetic Memetic,N1000E15000.graph,215,population_size=160;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=2,9519.0,9519,3.772504
+Island Genetic Memetic,N1000E15000.graph,216,population_size=160;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=5,9519.0,9519,3.188909
+Island Genetic Memetic,N1000E15000.graph,217,population_size=320;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9519.0,9519,2.395018
+Island Genetic Memetic,N1000E15000.graph,218,population_size=320;generations=10;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9521.0,9521,2.203428
+Island Genetic Memetic,N1000E15000.graph,219,population_size=320;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=2,9519.0,9519,2.380398
+Island Genetic Memetic,N1000E15000.graph,220,population_size=320;generations=10;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,2.283196
+Island Genetic Memetic,N1000E15000.graph,221,population_size=320;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=2,9519.0,9519,2.483896
+Island Genetic Memetic,N1000E15000.graph,222,population_size=320;generations=10;migration_interval=2;mutation_rate=0.05;tournament_k=5,9521.0,9521,2.348566
+Island Genetic Memetic,N1000E15000.graph,223,population_size=320;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9521.0,9521,2.277726
+Island Genetic Memetic,N1000E15000.graph,224,population_size=320;generations=10;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9522.0,9522,2.103954
+Island Genetic Memetic,N1000E15000.graph,225,population_size=320;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=2,9516.0,9516,2.387378
+Island Genetic Memetic,N1000E15000.graph,226,population_size=320;generations=10;migration_interval=5;mutation_rate=0.01;tournament_k=5,9522.0,9522,2.243794
+Island Genetic Memetic,N1000E15000.graph,227,population_size=320;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=2,9521.0,9521,2.458278
+Island Genetic Memetic,N1000E15000.graph,228,population_size=320;generations=10;migration_interval=5;mutation_rate=0.05;tournament_k=5,9521.0,9521,2.243251
+Island Genetic Memetic,N1000E15000.graph,229,population_size=320;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9521.0,9521,2.152491
+Island Genetic Memetic,N1000E15000.graph,230,population_size=320;generations=10;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9517.0,9517,1.981447
+Island Genetic Memetic,N1000E15000.graph,231,population_size=320;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=2,9516.0,9516,2.354306
+Island Genetic Memetic,N1000E15000.graph,232,population_size=320;generations=10;migration_interval=10;mutation_rate=0.01;tournament_k=5,9522.0,9522,2.088394
+Island Genetic Memetic,N1000E15000.graph,233,population_size=320;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=2,9521.0,9521,2.340117
+Island Genetic Memetic,N1000E15000.graph,234,population_size=320;generations=10;migration_interval=10;mutation_rate=0.05;tournament_k=5,9521.0,9521,2.008073
+Island Genetic Memetic,N1000E15000.graph,235,population_size=320;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9520.0,9520,4.799377
+Island Genetic Memetic,N1000E15000.graph,236,population_size=320;generations=25;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9521.0,9521,4.282764
+Island Genetic Memetic,N1000E15000.graph,237,population_size=320;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=2,9521.0,9521,4.771227
+Island Genetic Memetic,N1000E15000.graph,238,population_size=320;generations=25;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,4.388532
+Island Genetic Memetic,N1000E15000.graph,239,population_size=320;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=2,9521.0,9521,5.036712
+Island Genetic Memetic,N1000E15000.graph,240,population_size=320;generations=25;migration_interval=2;mutation_rate=0.05;tournament_k=5,9521.0,9521,4.417132
+Island Genetic Memetic,N1000E15000.graph,241,population_size=320;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9522.0,9522,4.486428
+Island Genetic Memetic,N1000E15000.graph,242,population_size=320;generations=25;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9522.0,9522,4.006273
+Island Genetic Memetic,N1000E15000.graph,243,population_size=320;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=2,9519.0,9519,4.722260
+Island Genetic Memetic,N1000E15000.graph,244,population_size=320;generations=25;migration_interval=5;mutation_rate=0.01;tournament_k=5,9522.0,9522,4.375389
+Island Genetic Memetic,N1000E15000.graph,245,population_size=320;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,4.655497
+Island Genetic Memetic,N1000E15000.graph,246,population_size=320;generations=25;migration_interval=5;mutation_rate=0.05;tournament_k=5,9522.0,9522,4.371610
+Island Genetic Memetic,N1000E15000.graph,247,population_size=320;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9521.0,9521,4.169911
+Island Genetic Memetic,N1000E15000.graph,248,population_size=320;generations=25;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9519.0,9519,3.924253
+Island Genetic Memetic,N1000E15000.graph,249,population_size=320;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=2,9520.0,9520,4.734078
+Island Genetic Memetic,N1000E15000.graph,250,population_size=320;generations=25;migration_interval=10;mutation_rate=0.01;tournament_k=5,9522.0,9522,3.887289
+Island Genetic Memetic,N1000E15000.graph,251,population_size=320;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=2,9521.0,9521,4.645810
+Island Genetic Memetic,N1000E15000.graph,252,population_size=320;generations=25;migration_interval=10;mutation_rate=0.05;tournament_k=5,9521.0,9521,4.039304
+Island Genetic Memetic,N1000E15000.graph,253,population_size=320;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=2,9523.0,9523,8.745820
+Island Genetic Memetic,N1000E15000.graph,254,population_size=320;generations=50;migration_interval=2;mutation_rate=-1.0;tournament_k=5,9521.0,9521,6.528141
+Island Genetic Memetic,N1000E15000.graph,255,population_size=320;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=2,9521.0,9521,8.070048
+Island Genetic Memetic,N1000E15000.graph,256,population_size=320;generations=50;migration_interval=2;mutation_rate=0.01;tournament_k=5,9522.0,9522,6.843673
+Island Genetic Memetic,N1000E15000.graph,257,population_size=320;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=2,9522.0,9522,8.709699
+Island Genetic Memetic,N1000E15000.graph,258,population_size=320;generations=50;migration_interval=2;mutation_rate=0.05;tournament_k=5,9521.0,9521,6.828445
+Island Genetic Memetic,N1000E15000.graph,259,population_size=320;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=2,9522.0,9522,7.944133
+Island Genetic Memetic,N1000E15000.graph,260,population_size=320;generations=50;migration_interval=5;mutation_rate=-1.0;tournament_k=5,9522.0,9522,6.923314
+Island Genetic Memetic,N1000E15000.graph,261,population_size=320;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=2,9520.0,9520,8.303648
+Island Genetic Memetic,N1000E15000.graph,262,population_size=320;generations=50;migration_interval=5;mutation_rate=0.01;tournament_k=5,9522.0,9522,7.394274
+Island Genetic Memetic,N1000E15000.graph,263,population_size=320;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=2,9522.0,9522,8.403160
+Island Genetic Memetic,N1000E15000.graph,264,population_size=320;generations=50;migration_interval=5;mutation_rate=0.05;tournament_k=5,9522.0,9522,7.317961
+Island Genetic Memetic,N1000E15000.graph,265,population_size=320;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=2,9523.0,9523,7.553207
+Island Genetic Memetic,N1000E15000.graph,266,population_size=320;generations=50;migration_interval=10;mutation_rate=-1.0;tournament_k=5,9520.0,9520,6.659175
+Island Genetic Memetic,N1000E15000.graph,267,population_size=320;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=2,9521.0,9521,8.033000
+Island Genetic Memetic,N1000E15000.graph,268,population_size=320;generations=50;migration_interval=10;mutation_rate=0.01;tournament_k=5,9522.0,9522,6.600110
+Island Genetic Memetic,N1000E15000.graph,269,population_size=320;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=2,9523.0,9523,8.156350
+Island Genetic Memetic,N1000E15000.graph,270,population_size=320;generations=50;migration_interval=10;mutation_rate=0.05;tournament_k=5,9523.0,9523,6.810320

@@ -1,7 +1,6 @@
 import sys
 import glob
 import os
-import subprocess
 from itertools import product
 
 from implementation.util.python.Graph import Graph
@@ -10,9 +9,11 @@ import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics
 
 # ===================================================================================================
 GRID = {
-    "population_size": [10, 20, 30, 50, 100],
-    "generations": [25, 50, 100, 250, 500],
-    "mutation_rate": [0.01, 0.02, 0.05, 0.1, 0.2]
+    "population_size": [10, 20, 50],
+    "generations": [25, 50, 100],
+    "mutation_rate": [-1.0, 0.01, 0.03],    # -1.0 => 1/n
+    "tournament_k": [2, 3, 5],
+    "crossover_prob": [0.7, 0.9]
 }
 TOP_AMOUNT = 10
 SEED = 42

@@ -111,7 +111,7 @@ extern "C" {
     }
 
     // ==========================================
-    // EVOLUTIONARY & MEMETIC ALGORITHMS (UPDATED)
+    // EVOLUTIONARY & MEMETIC ALGORITHMS
     // ==========================================
     CResult run_genetic_algorithm(
         const char* filename,
@@ -119,6 +119,10 @@ extern "C" {
         int population_size,
         int generations,
         double mutation_rate,
+        double crossover_prob,
+        int tournament_k,
+        int elite_count,
+        int no_improve_limit,
         const int8_t* initial_partition
     ) {
         Graph graph(filename);
@@ -131,7 +135,16 @@ extern "C" {
             init_ptr = &init_part;
         }
 
-        auto res = genetic_algorithm(graph, seed, population_size, generations, mutation_rate, init_ptr);
+        EvoParams params;
+        params.population_size = population_size;
+        params.generations = generations;
+        params.mutation_rate = mutation_rate;
+        params.crossover_prob = crossover_prob;
+        params.tournament_k = tournament_k;
+        params.elite_count = elite_count;
+        params.no_improve_limit = no_improve_limit;
+
+        auto res = genetic_algorithm(graph, seed, params, init_ptr);
         return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
     }
 
@@ -141,6 +154,10 @@ extern "C" {
         int population_size,
         int generations,
         double mutation_rate,
+        double crossover_prob,
+        int tournament_k,
+        int elite_count,
+        int no_improve_limit,
         const int8_t* initial_partition
     ) {
         Graph graph(filename);
@@ -153,7 +170,16 @@ extern "C" {
             init_ptr = &init_part;
         }
 
-        auto res = genetic_ls_algorithm(graph, seed, population_size, generations, mutation_rate, init_ptr);
+        EvoParams params;
+        params.population_size = population_size;
+        params.generations = generations;
+        params.mutation_rate = mutation_rate;
+        params.crossover_prob = crossover_prob;
+        params.tournament_k = tournament_k;
+        params.elite_count = elite_count;
+        params.no_improve_limit = no_improve_limit;
+
+        auto res = genetic_ls_algorithm(graph, seed, params, init_ptr);
         return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
     }
 
@@ -164,6 +190,10 @@ extern "C" {
         int generations,
         int migration_interval,
         double mutation_rate,
+        double crossover_prob,
+        int tournament_k,
+        int elite_count,
+        int num_islands,
         const int8_t* initial_partition
     ) {
         Graph graph(filename);
@@ -176,7 +206,17 @@ extern "C" {
             init_ptr = &init_part;
         }
 
-        auto res = island_ls_algorithm(graph, seed, population_size, generations, migration_interval, mutation_rate, init_ptr);
+        // no_improve_limit zostaje 0: w modelu wyspowym nie jest obsługiwany
+        EvoParams params;
+        params.population_size = population_size;
+        params.generations = generations;
+        params.mutation_rate = mutation_rate;
+        params.crossover_prob = crossover_prob;
+        params.tournament_k = tournament_k;
+        params.elite_count = elite_count;
+        params.num_islands = num_islands;
+
+        auto res = island_ls_algorithm(graph, seed, params, migration_interval, init_ptr);
         return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
     }
 
@@ -220,10 +260,10 @@ extern "C" {
     }
 
     CResult run_grasp_pr(
-        const char* filename, 
-        uint64_t seed, 
+        const char* filename,
+        uint64_t seed,
         int max_iterations,
-        double alpha, 
+        double alpha,
         int elite_size
     ) {
         Graph graph(filename);

@@ -11,10 +11,12 @@ import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics
 
 # ===================================================================================================
 GRID = {
-    "population_size": [10, 20, 30, 50],
-    "generations": [50, 100, 250, 500],
-    "migration_interval": [5, 10, 20, 50],
-    "mutation_rate": [0.01, 0.05, 0.1, 0.2]
+    "population_size": [30, 60, 120, 160, 320],
+    "generations": [10, 25, 50],
+    "migration_interval": [2, 5, 10],
+    "mutation_rate": [-1.0, 0.01, 0.05],    # -1.0 => 1/n
+    "tournament_k": [2, 5]
+    # "num_islands": [-1, 2, 5, 10]
 }
 TOP_AMOUNT = 10
 SEED = 42

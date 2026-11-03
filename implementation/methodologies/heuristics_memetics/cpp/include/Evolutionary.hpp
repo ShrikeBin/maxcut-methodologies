@@ -12,25 +12,37 @@ struct EvolutionaryResult {
     int cut_edge_count;
 };
 
-// 1. Pure Genetic Algorithm (No local search refinement)
+struct EvoParams {
+    int    population_size  = 30;
+    int    generations      = 100;
+    double mutation_rate    = -1.0;  // < 0  =>  1/n
+    double crossover_prob   = 0.9;
+    int    tournament_k     = 3;
+    int    elite_count      = 1;
+    int    no_improve_limit = 0;     // 0 = turned off - doesnt work in islands
+    int    num_islands      = -1;    // < 1 => max omp parallel - and doesnt work for non island alg obviously
+};
+
 EvolutionaryResult genetic_algorithm(
-    const Graph& graph, uint64_t seed = 42,
-    int population_size = 30, int generations = 100, double mutation_rate = 0.05,
+    const Graph& graph,
+    uint64_t seed,
+    const EvoParams& params,
     const std::vector<int8_t>* initial_partition = nullptr
 );
 
-// 2. Memetic Algorithm (GA + Kernighan-Lin refinement per child)
 EvolutionaryResult genetic_ls_algorithm(
-    const Graph& graph, uint64_t seed = 42,
-    int population_size = 30, int generations = 100, double mutation_rate = 0.05,
+    const Graph& graph,
+    uint64_t seed,
+    const EvoParams& params,
     const std::vector<int8_t>* initial_partition = nullptr
 );
 
-// 3. Island Model Memetic Algorithm (Parallel isolated populations with periodic migration)
+// Island amout = max omp threads
 EvolutionaryResult island_ls_algorithm(
-    const Graph& graph, uint64_t seed = 42,
-    int population_size = 30, int generations = 100, 
-    int migration_interval = 10, double mutation_rate = 0.05,
+    const Graph& graph,
+    uint64_t seed,
+    const EvoParams& params,
+    int migration_interval,
     const std::vector<int8_t>* initial_partition = nullptr
 );
 
