@@ -152,6 +152,7 @@ g_string, v_count, e_count, model_name = generate_random_graph(
     directed=DIRECTED, 
     weighted=WEIGHTED
 )
+density = (2 * e_count) / (v_count * (v_count - 1))
 
 # File and directory handling
 dir_path = f"exampleGraphs/N{VERTICES}"
@@ -161,4 +162,4 @@ filename = f"{dir_path}/N{VERTICES}_{model_name.upper()}_E{e_count}{'WG' if WEIG
 with open(filename, "w", encoding="utf-8") as file:
     file.write(g_string)
 
-print(f"Graph ({model_name}) generated and saved to: {filename}")
+print(f"Graph ({model_name}) with density (D = {density}) generated and saved to: {filename}")

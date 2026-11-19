@@ -131,68 +131,68 @@ if __name__ == "__main__":
                     print(p_str)
                     return res
 
-                if RUN_BASIC:
-                    # --- Simple Randoms (C++) ---
-                    run_and_track("Randomized 0.5", cpplibax.randomized_half, graph, TRIALS=2000)
-                    run_and_track("Randomized Greedy Edges", cpplibax.randomized_greedy_edges, graph, TRIALS=1000)
-                    run_and_track("Randomized Greedy Vertices", cpplibax.randomized_greedy_vertices, graph, TRIALS=1000)
+                # if RUN_BASIC:
+                #     # --- Simple Randoms (C++) ---
+                #     run_and_track("Randomized 0.5", cpplibax.randomized_half, graph, TRIALS=2000)
+                #     run_and_track("Randomized Greedy Edges", cpplibax.randomized_greedy_edges, graph, TRIALS=1000)
+                #     run_and_track("Randomized Greedy Vertices", cpplibax.randomized_greedy_vertices, graph, TRIALS=1000)
 
-                    # --- Heuristics (C++) ---
-                    run_and_track("Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP)
-                    run_and_track("Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3)
-                    run_and_track("Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN)
-                    run_and_track("Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, max_iterations=500000, cooling_rate=0.995, initial_temp=5)
+                #     # --- Heuristics (C++) ---
+                #     run_and_track("Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP)
+                #     run_and_track("Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3)
+                #     run_and_track("Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN)
+                #     run_and_track("Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, max_iterations=500000, cooling_rate=0.995, initial_temp=5)
 
-                    # --- Advanced Metaheuristics (C++) ---
-                    run_and_track("Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY)
-                    run_and_track("Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM)
-                    run_and_track("Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, k_max=2, max_iterations=100)
-                    run_and_track("GRASP Search", cpplibhm.grasp_search, graph, seed=42, max_iterations=1000, alpha=0.3)
+                #     # --- Advanced Metaheuristics (C++) ---
+                #     run_and_track("Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY)
+                #     run_and_track("Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM)
+                #     run_and_track("Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, k_max=2, max_iterations=100)
+                #     run_and_track("GRASP Search", cpplibhm.grasp_search, graph, seed=42, max_iterations=1000, alpha=0.3)
 
-                    # --- Evolutionary & Memetic Algorithms (C++) ---
-                    run_and_track("Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7)
-                    run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7)
-                    run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5)
+                #     # --- Evolutionary & Memetic Algorithms (C++) ---
+                #     run_and_track("Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7)
+                #     run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7)
+                #     run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5)
                 
-                if RUN_WARM:
-                    # --- Approximation (SDP) ---
-                    gw_params = Parameters(
-                        name="Goemans-Williamson (SDP)", 
-                        RANDOM_SLICE_TRIALS=200, 
-                        SOLVE_VERBOSE=GOEMANS_VERBOSE
-                    )
-                    print(gw_params)
+                # if RUN_WARM:
+                #     # --- Approximation (SDP) ---
+                #     gw_params = Parameters(
+                #         name="Goemans-Williamson (SDP)", 
+                #         RANDOM_SLICE_TRIALS=200, 
+                #         SOLVE_VERBOSE=GOEMANS_VERBOSE
+                #     )
+                #     print(gw_params)
 
-                    warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=200, SOLVE_VERBOSE=GOEMANS_VERBOSE)
-                    gw_time = warmResult.execution_time
+                #     warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=200, SOLVE_VERBOSE=GOEMANS_VERBOSE)
+                #     gw_time = warmResult.execution_time
 
-                    gw_p_str = warmResult.clear_partition()
-                    results_tracker.append({
-                        "tag": "Goemans-Williamson (SDP)",
-                        "weight": warmResult.cut_weight,
-                        "time": gw_time,
-                        "edges": warmResult.cut_edge_count,
-                        "print_str": gw_p_str
-                    })
-                    print(gw_p_str)
+                #     gw_p_str = warmResult.clear_partition()
+                #     results_tracker.append({
+                #         "tag": "Goemans-Williamson (SDP)",
+                #         "weight": warmResult.cut_weight,
+                #         "time": gw_time,
+                #         "edges": warmResult.cut_edge_count,
+                #         "print_str": gw_p_str
+                #     })
+                #     print(gw_p_str)
 
-                    # --- Warm-Started Heuristics (C++) [Includes GW prep time] --- 
-                    run_and_track("Warm Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP, initial_result=warmResult, prep_time=gw_time)
-                    run_and_track("Warm Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3, initial_result=warmResult, prep_time=gw_time)
-                    run_and_track("Warm Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN, initial_result=warmResult, prep_time=gw_time)
-                    run_and_track("Warm Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, initial_result=warmResult, max_iterations=500000, cooling_rate=0.995, initial_temp=5, prep_time=gw_time)
+                #     # --- Warm-Started Heuristics (C++) [Includes GW prep time] --- 
+                #     run_and_track("Warm Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP, initial_result=warmResult, prep_time=gw_time)
+                #     run_and_track("Warm Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3, initial_result=warmResult, prep_time=gw_time)
+                #     run_and_track("Warm Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN, initial_result=warmResult, prep_time=gw_time)
+                #     run_and_track("Warm Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, initial_result=warmResult, max_iterations=500000, cooling_rate=0.995, initial_temp=5, prep_time=gw_time)
 
-                    # --- Warm-Started Advanced Metaheuristics (C++) ---
-                    run_and_track("Warm Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY, prep_time=gw_time)
-                    run_and_track("Warm Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM, prep_time=gw_time)
-                    run_and_track("Warm Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, initial_result=warmResult, k_max=2, max_iterations=100, prep_time=gw_time)
+                #     # --- Warm-Started Advanced Metaheuristics (C++) ---
+                #     run_and_track("Warm Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY, prep_time=gw_time)
+                #     run_and_track("Warm Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM, prep_time=gw_time)
+                #     run_and_track("Warm Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, initial_result=warmResult, k_max=2, max_iterations=100, prep_time=gw_time)
 
-                    # --- Warm-Started Evolutionary & Memetic Algorithms ---
-                    run_and_track("Warm Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, initial_result=warmResult, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7, prep_time=gw_time)
-                    run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7, prep_time=gw_time)
-                    run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5, prep_time=gw_time)
+                #     # --- Warm-Started Evolutionary & Memetic Algorithms ---
+                #     run_and_track("Warm Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, initial_result=warmResult, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7, prep_time=gw_time)
+                #     run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7, prep_time=gw_time)
+                #     run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5, prep_time=gw_time)
                 
-                # --- Exact MIP (with gap checkpoints) ---
+                # # --- Exact MIP (with gap checkpoints) ---
                 if RUN_MIP:
                     def mip_checkpoint(res, gap):
                         pct = f"{gap * 100:.4f}%"

@@ -17,12 +17,12 @@
 
 - `Graph generation`
   - apply different models of random graph generation for testing
-    - [ ] Erdős–Rényi Model
+    - [x] Erdős–Rényi Model
       - [x] uniform
-      - [ ] binomial
-    - [ ] Barabási–Albert Model
-    - [ ] Watts–Strogatz Model
-    - [ ] Stochastic Block Model
+      - [x] binomial
+    - [x] Barabási–Albert Model
+    - [x] Watts–Strogatz Model
+    - [x] Stochastic Block Model
 
 ## Writing actual text
 - `Qubo`:

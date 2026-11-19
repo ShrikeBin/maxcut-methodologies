@@ -11,7 +11,7 @@ import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics
 # ===================================================================================================
 GRID = {
     "k_max": [2, 3, 4, 6, 8, 12],
-    "max_iterations": [100, 250, 500, 1000, 2500, 5000]
+    "max_iterations": [100, 250, 500, 1000]
 }
 TOP_AMOUNT = 10
 SEED = 42
