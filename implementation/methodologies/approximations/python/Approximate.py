@@ -47,6 +47,9 @@ def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bo
         
         # Solve
         M.solve()
+
+        # SDP relaxation optimal objective value (Max-Cut upper bound)
+        sdp_upper_bound = float(M.primalObjValue())
         
         # Extract Solution Matrix
         X_val = np.array(X.level()).reshape((n, n))
@@ -79,7 +82,7 @@ def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bo
         partition=best_partition, 
         cut_weight=best_weight,
         cut_edge_count=best_edge_count,
-        type=f"Goemans-Williamson ({RANDOM_SLICE_TRIALS} Slices)",
+        type=f"Goemans-Williamson [{sdp_upper_bound:.4f}] ({RANDOM_SLICE_TRIALS} Slices)",
         execution_time=elapsed_time
     )
 

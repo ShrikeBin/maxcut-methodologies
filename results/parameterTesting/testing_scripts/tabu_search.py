@@ -1,6 +1,7 @@
 import sys
 import glob
 import os
+import subprocess
 from itertools import product
 
 from implementation.util.python.Graph import Graph
@@ -9,20 +10,17 @@ import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics
 
 # ===================================================================================================
 GRID = {
-    "max_iterations": [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000],
-    "cooling_rate": [0.90, 0.95, 0.98, 0.99, 0.995, 0.999, 0.9995, 0.9999],
-    "initial_temp": [1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000]
+    "max_iterations": [1000, 2500, 5000, 10_000, 25_000, 50_000, 100_000],
+    "tabu_tenure": [5, 10, 15, 25, 50, 100],
+    "mode": [cpplibhm.TabuMode.SHORT_TERM_ONLY, cpplibhm.TabuMode.SHORT_AND_LONG_TERM]
 }
-SEED = 42
 TOP_AMOUNT = 10
-METHOD = "Simulated Annealing"
-CSV_PATH = "all_results.csv"
+SEED = 42
 # ===================================================================================================
-
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python test_annealing.py <path_or_glob_pattern>")
+        print("Usage: python test_tabu_search.py <path_or_glob_pattern>")
         sys.exit(1)
 
     args = sys.argv[1:]
@@ -54,12 +52,11 @@ if __name__ == "__main__":
     keys = GRID.keys()
     values = GRID.values()
     combinations = [dict(zip(keys, combination)) for combination in product(*values)]
-
     print(f"Total configurations per graph: {len(combinations)}\n")
 
     for file_path in graph_files:
         print("==================================================")
-        print(f"TESTING SIMULATED ANNEALING ON: {file_path}")
+        print(f"TESTING TABU SEARCH ON: {file_path}")
         print("==================================================\n")
 
         try:
@@ -78,7 +75,7 @@ if __name__ == "__main__":
                 param_box = Parameters(name=tag, **config)
                 print(param_box)
 
-                res = cpplibhm.simulated_annealing(graph, seed=SEED, **config)
+                res = cpplibhm.tabu_search(graph, seed=SEED, **config)
                 elapsed = res.execution_time
 
                 p_str = res.clear_partition()
@@ -97,11 +94,11 @@ if __name__ == "__main__":
             # ==========================================
             # GRID SEARCH
             # ==========================================
-            print(f"\n{MAGENTA}*** GRID SEARCH: Simulated Annealing ***{RST}\n")
+            print(f"\n{MAGENTA}*** GRID SEARCH: Tabu Search ***{RST}\n")
             results_tracker = []
 
             for idx, config in enumerate(combinations, 1):
-                tag = f"Simulated Annealing [Config #{idx}/{len(combinations)}]"
+                tag = f"Tabu Search [Config #{idx}/{len(combinations)}]"
                 results_tracker.append(run_config(tag, config))
 
             # ==========================================
@@ -127,10 +124,12 @@ if __name__ == "__main__":
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
                 print("\n".join(box_lines))
 
-            print_leaderboard("TOP SIMULATED ANNEALING CONFIGURATIONS", results_tracker)
+            print_leaderboard("TOP TABU SEARCH CONFIGURATIONS", results_tracker)
             print()
-
+            
             import csv
+            CSV_PATH = "all_results.csv"
+            METHOD = "TabuSearch" 
             write_header = not os.path.exists(CSV_PATH) or os.path.getsize(CSV_PATH) == 0
             with open(CSV_PATH, "a", newline="") as f:
                 w = csv.writer(f)

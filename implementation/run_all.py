@@ -50,7 +50,7 @@ TOP_AMOUNT = 99
 RUN_BASIC = True
 
 RUN_WARM = True
-GOEMANS_VERBOSE = False
+GOEMANS_VERBOSE = True
 
 RUN_MIP = True
 MIP_TIME_LIMIT = 1800
@@ -154,27 +154,27 @@ if __name__ == "__main__":
                 #     run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7)
                 #     run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5)
                 
-                # if RUN_WARM:
-                #     # --- Approximation (SDP) ---
-                #     gw_params = Parameters(
-                #         name="Goemans-Williamson (SDP)", 
-                #         RANDOM_SLICE_TRIALS=200, 
-                #         SOLVE_VERBOSE=GOEMANS_VERBOSE
-                #     )
-                #     print(gw_params)
+                if RUN_WARM:
+                    # --- Approximation (SDP) ---
+                    gw_params = Parameters(
+                        name="Goemans-Williamson (SDP)", 
+                        RANDOM_SLICE_TRIALS=200, 
+                        SOLVE_VERBOSE=GOEMANS_VERBOSE
+                    )
+                    print(gw_params)
 
-                #     warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=200, SOLVE_VERBOSE=GOEMANS_VERBOSE)
-                #     gw_time = warmResult.execution_time
+                    warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=200, SOLVE_VERBOSE=GOEMANS_VERBOSE)
+                    gw_time = warmResult.execution_time
 
-                #     gw_p_str = warmResult.clear_partition()
-                #     results_tracker.append({
-                #         "tag": "Goemans-Williamson (SDP)",
-                #         "weight": warmResult.cut_weight,
-                #         "time": gw_time,
-                #         "edges": warmResult.cut_edge_count,
-                #         "print_str": gw_p_str
-                #     })
-                #     print(gw_p_str)
+                    gw_p_str = warmResult.clear_partition()
+                    results_tracker.append({
+                        "tag": "Goemans-Williamson (SDP)",
+                        "weight": warmResult.cut_weight,
+                        "time": gw_time,
+                        "edges": warmResult.cut_edge_count,
+                        "print_str": gw_p_str
+                    })
+                    print(gw_p_str)
 
                 #     # --- Warm-Started Heuristics (C++) [Includes GW prep time] --- 
                 #     run_and_track("Warm Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP, initial_result=warmResult, prep_time=gw_time)
@@ -192,34 +192,34 @@ if __name__ == "__main__":
                 #     run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7, prep_time=gw_time)
                 #     run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5, prep_time=gw_time)
                 
-                # # --- Exact MIP (with gap checkpoints) ---
-                if RUN_MIP:
-                    def mip_checkpoint(res, gap):
-                        pct = f"{gap * 100:.4f}%"
-                        p_str = res.clear_partition()
+                # # # --- Exact MIP (with gap checkpoints) ---
+                # if RUN_MIP:
+                #     def mip_checkpoint(res, gap):
+                #         pct = f"{gap * 100:.4f}%"
+                #         p_str = res.clear_partition()
 
-                        global best_result
-                        if res.cut_weight > best_result.cut_weight:
-                            best_result = res
+                #         global best_result
+                #         if res.cut_weight > best_result.cut_weight:
+                #             best_result = res
 
-                        results_tracker.append({
-                            "tag": f"Exact MIP [checkpoint gap<={pct} ({res.cut_weight:.4f} : OPT : {res.cut_weight*(gap+1):.4f})]",
-                            "weight": res.cut_weight,
-                            "time": res.execution_time,
-                            "edges": res.cut_edge_count,
-                            "print_str": p_str
-                        })
-                        print(p_str)
+                #         results_tracker.append({
+                #             "tag": f"Exact MIP [checkpoint gap<={pct} ({res.cut_weight:.4f} : OPT : {res.cut_weight*(gap+1):.4f})]",
+                #             "weight": res.cut_weight,
+                #             "time": res.execution_time,
+                #             "edges": res.cut_edge_count,
+                #             "print_str": p_str
+                #         })
+                #         print(p_str)
 
-                    run_and_track(
-                        "Exact MIP [final]",
-                        mip.solve_with_partial_results,
-                        graph,
-                        SOLVE_VERBOSE=MIP_VERBOSE,
-                        time_limit=MIP_TIME_LIMIT,
-                        gap_checkpoints=MIP_CALLBACK,
-                        on_checkpoint=mip_checkpoint,
-                    )
+                #     run_and_track(
+                #         "Exact MIP [final]",
+                #         mip.solve_with_partial_results,
+                #         graph,
+                #         SOLVE_VERBOSE=MIP_VERBOSE,
+                #         time_limit=MIP_TIME_LIMIT,
+                #         gap_checkpoints=MIP_CALLBACK,
+                #         on_checkpoint=mip_checkpoint,
+                #     )
 
                 # === FANCY PRINTING ===
                 print()

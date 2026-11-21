@@ -160,7 +160,10 @@ def generate_random_graph(
 
 
 # --- Configuration ---
+GEN_ID = 4
 DENSITY_PLAN = {
+    # 10_000: [0.010, 0.025],
+    # 5000:   [0.010, 0.025],
     1000: [0.010, 0.025],
     500:  [0.02, 0.05, 0.10],
     100:  [0.10, 0.25, 0.50, 0.75],
@@ -258,7 +261,7 @@ for n, densities in DENSITY_PLAN.items():
 
             # density in the name keeps files distinguishable and avoids overwrites
             filename = (f"{dir_path}/N{n}_{model_name.upper()}_D{int(round(dens * 1000)):03d}"
-                        f"_E{e_count}{'WG' if WEIGHTED else ''}.graph")
+                        f"_E{e_count}{'WG' if WEIGHTED else ''}_{GEN_ID}.graph")
             with open(filename, "w", encoding="utf-8") as file:
                 file.write(g_string)
 

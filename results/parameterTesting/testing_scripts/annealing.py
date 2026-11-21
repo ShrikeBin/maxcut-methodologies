@@ -1,30 +1,28 @@
 import sys
 import glob
 import os
-import subprocess
 from itertools import product
 
 from implementation.util.python.Graph import Graph
 from implementation.util.python.Parameters import Parameters
 import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics_memetics as cpplibhm
 
-
 # ===================================================================================================
 GRID = {
-    "population_size": [30, 60, 120, 160, 320],
-    "generations": [10, 25, 50],
-    "migration_interval": [2, 5, 10],
-    "mutation_rate": [-1.0, 0.01, 0.05],    # -1.0 => 1/n
-    "tournament_k": [2, 5]
-    # "num_islands": [-1, 2, 5, 10]
+    "max_iterations": [5000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 5_000_000],
+    "cooling_rate": [0.90, 0.95, 0.98, 0.99, 0.995, 0.999, 0.9995, 0.9999],
+    "initial_temp": [1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000]
 }
-TOP_AMOUNT = 10
 SEED = 42
+TOP_AMOUNT = 10
+METHOD = "Simulated Annealing"
+CSV_PATH = "all_results.csv"
 # ===================================================================================================
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python test_island_genetic.py <path_or_glob_pattern>")
+        print("Usage: python test_annealing.py <path_or_glob_pattern>")
         sys.exit(1)
 
     args = sys.argv[1:]
@@ -56,11 +54,12 @@ if __name__ == "__main__":
     keys = GRID.keys()
     values = GRID.values()
     combinations = [dict(zip(keys, combination)) for combination in product(*values)]
+
     print(f"Total configurations per graph: {len(combinations)}\n")
 
     for file_path in graph_files:
         print("==================================================")
-        print(f"TESTING ISLAND GENETIC ALGORITHM + LS (MEMETIC) ON: {file_path}")
+        print(f"TESTING SIMULATED ANNEALING ON: {file_path}")
         print("==================================================\n")
 
         try:
@@ -79,7 +78,7 @@ if __name__ == "__main__":
                 param_box = Parameters(name=tag, **config)
                 print(param_box)
 
-                res = cpplibhm.island_ls_algorithm(graph, seed=SEED, **config)
+                res = cpplibhm.simulated_annealing(graph, seed=SEED, **config)
                 elapsed = res.execution_time
 
                 p_str = res.clear_partition()
@@ -98,11 +97,11 @@ if __name__ == "__main__":
             # ==========================================
             # GRID SEARCH
             # ==========================================
-            print(f"\n{MAGENTA}*** GRID SEARCH: Island Genetic Algorithm + LS (Memetic) ***{RST}\n")
+            print(f"\n{MAGENTA}*** GRID SEARCH: Simulated Annealing ***{RST}\n")
             results_tracker = []
 
             for idx, config in enumerate(combinations, 1):
-                tag = f"Island Genetic Algorithm + LS (Memetic) [Config #{idx}/{len(combinations)}]"
+                tag = f"Simulated Annealing [Config #{idx}/{len(combinations)}]"
                 results_tracker.append(run_config(tag, config))
 
             # ==========================================
@@ -128,12 +127,10 @@ if __name__ == "__main__":
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
                 print("\n".join(box_lines))
 
-            print_leaderboard("TOP ISLAND GENETIC ALGORITHM + LS (MEMETIC) CONFIGURATIONS", results_tracker)
+            print_leaderboard("TOP SIMULATED ANNEALING CONFIGURATIONS", results_tracker)
             print()
 
             import csv
-            CSV_PATH = "all_results.csv"
-            METHOD = "Island Genetic Memetic" 
             write_header = not os.path.exists(CSV_PATH) or os.path.getsize(CSV_PATH) == 0
             with open(CSV_PATH, "a", newline="") as f:
                 w = csv.writer(f)

@@ -4,6 +4,16 @@ implementation/methodologies/heuristics_memetics/cpp/build
 implementation/methodologies/heuristics_memetics/cpp/lib
 implementation/methodologies/approximations/cpp/build
 implementation/methodologies/approximations/cpp/lib
+implementation/data/exampleGraphs/N100
+implementation/data/exampleGraphs/N250
+implementation/data/exampleGraphs/N300
+implementation/data/exampleGraphs/N500
+implementation/data/exampleGraphs/N800
+implementation/data/exampleGraphs/N1000
+implementation/data/testGraphs/
+sources_notes/pdf/*.pdf
+results/parameterTesting/PARAM_TEST_DATA
+results/parameterTesting/*.csv
 .licenses
 .gurobi_key
 .ibm_quantum_key

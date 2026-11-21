@@ -8,19 +8,31 @@ from implementation.util.python.Graph import Graph
 from implementation.util.python.Parameters import Parameters
 import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics_memetics as cpplibhm
 
+
 # ===================================================================================================
 GRID = {
-    "max_iterations": [1000, 2500, 5000, 10000, 25000],
-    "tabu_tenure": [5, 10, 15, 25, 50, 100],
-    "mode": [cpplibhm.TabuMode.SHORT_TERM_ONLY, cpplibhm.TabuMode.SHORT_AND_LONG_TERM]
+    "population_size": [30, 60, 120, 160, 320],
+    "generations": [10, 25, 50],
+    "migration_interval": [2, 5, 10],
+    "mutation_rate": [-1.0, 0.01, 0.05],    # -1.0 => 1/n
+    "tournament_k": [2, 5]
+    # "num_islands": [-1, 2, 5, 10]
 }
+# GRID = {
+#     "population_size": [120],
+#     "generations": [25, 50],
+#     "migration_interval": [5, 10],
+#     "mutation_rate": [-1.0],    # -1.0 => 1/n
+#     "tournament_k": [2, 5]
+#     # "num_islands": [-1, 2, 5, 10]
+# }
 TOP_AMOUNT = 10
 SEED = 42
 # ===================================================================================================
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python test_tabu_search.py <path_or_glob_pattern>")
+        print("Usage: python test_island_genetic.py <path_or_glob_pattern>")
         sys.exit(1)
 
     args = sys.argv[1:]
@@ -56,7 +68,7 @@ if __name__ == "__main__":
 
     for file_path in graph_files:
         print("==================================================")
-        print(f"TESTING TABU SEARCH ON: {file_path}")
+        print(f"TESTING ISLAND GENETIC ALGORITHM + LS (MEMETIC) ON: {file_path}")
         print("==================================================\n")
 
         try:
@@ -75,7 +87,7 @@ if __name__ == "__main__":
                 param_box = Parameters(name=tag, **config)
                 print(param_box)
 
-                res = cpplibhm.tabu_search(graph, seed=SEED, **config)
+                res = cpplibhm.island_ls_algorithm(graph, seed=SEED, **config)
                 elapsed = res.execution_time
 
                 p_str = res.clear_partition()
@@ -94,11 +106,11 @@ if __name__ == "__main__":
             # ==========================================
             # GRID SEARCH
             # ==========================================
-            print(f"\n{MAGENTA}*** GRID SEARCH: Tabu Search ***{RST}\n")
+            print(f"\n{MAGENTA}*** GRID SEARCH: Island Genetic Algorithm + LS (Memetic) ***{RST}\n")
             results_tracker = []
 
             for idx, config in enumerate(combinations, 1):
-                tag = f"Tabu Search [Config #{idx}/{len(combinations)}]"
+                tag = f"Island Genetic Algorithm + LS (Memetic) [Config #{idx}/{len(combinations)}]"
                 results_tracker.append(run_config(tag, config))
 
             # ==========================================
@@ -124,12 +136,12 @@ if __name__ == "__main__":
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
                 print("\n".join(box_lines))
 
-            print_leaderboard("TOP TABU SEARCH CONFIGURATIONS", results_tracker)
+            print_leaderboard("TOP ISLAND GENETIC ALGORITHM + LS (MEMETIC) CONFIGURATIONS", results_tracker)
             print()
-            
+
             import csv
             CSV_PATH = "all_results.csv"
-            METHOD = "TabuSearch" 
+            METHOD = "Island Genetic Memetic" 
             write_header = not os.path.exists(CSV_PATH) or os.path.getsize(CSV_PATH) == 0
             with open(CSV_PATH, "a", newline="") as f:
                 w = csv.writer(f)
