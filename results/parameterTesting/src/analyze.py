@@ -9,8 +9,8 @@ import seaborn as sns
 
 SORT_COLS = ["weight", "cut_edges"]
 CONFIG_KEYS = ["method", "config_idx", "config"]
-TOP_ALGOS = 5         # how many algorithms to present
-TOP_PER_TYPE = 5      # how many configs shown per algorithm (also K in the algo score)
+TOP_ALGOS = 99         # how many algorithms to present
+TOP_PER_TYPE = 10      # how many configs shown per algorithm (also K in the algo score)
 
 
 # Methods whose "mode" is really a different algorithm. Key = substring of the

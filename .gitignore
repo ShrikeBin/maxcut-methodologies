@@ -10,9 +10,10 @@ implementation/data/exampleGraphs/N300
 implementation/data/exampleGraphs/N500
 implementation/data/exampleGraphs/N800
 implementation/data/exampleGraphs/N1000
-implementation/data/testGraphs/
+implementation/data/benchmarkGraphs/
 sources_notes/pdf/*.pdf
-results/parameterTesting/PARAM_TEST_DATA
+results/parameterTesting/*data*
+results/parameterTesting/src/*.csv
 results/parameterTesting/*.csv
 results/parameterTesting/results
 .licenses

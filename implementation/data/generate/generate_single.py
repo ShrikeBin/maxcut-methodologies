@@ -121,9 +121,9 @@ def generate_random_graph(
 #   4 = Watts–Strogatz (Small-World)
 #   5 = Stochastic Block Model (Communities)
 
-MODEL_CHOICE = 4       
-VERTICES = 1000
-EDGES = 15_000         
+MODEL_CHOICE = 1       
+VERTICES = 60
+EDGES = 120        
 P = 0.005              
 BARABASI_M = 5         
 WATTS_K = 10            

@@ -13,6 +13,7 @@ LS_K_VALUES = [2, 3] # [2, 3, 4, 5] # a bit too optimistic
 
 TOP_AMOUNT = 10
 SEED = 42
+TRIALS = 10 # M: runs per config (local search is fast + sensitive to its random start); trial t uses SEED + t
 # ===================================================================================================
 
 if __name__ == "__main__":
@@ -49,7 +50,7 @@ if __name__ == "__main__":
     combinations = [{"mode": cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP}]
     combinations += [{"mode": cpplibhm.LocalSearchMode.K_FLIP, "k": k} for k in LS_K_VALUES]
     combinations += [{"mode": cpplibhm.LocalSearchMode.KERNIGHAN_LIN}]
-    print(f"Total configurations per graph: {len(combinations)}\n")
+    print(f"Total configurations per graph: {len(combinations)} x {TRIALS} trials\n")
 
     for file_path in graph_files:
         print("==================================================")
@@ -68,11 +69,11 @@ if __name__ == "__main__":
             RST = "\033[0m"
 
             # Helper execution function
-            def run_config(tag, config):
+            def run_config(tag, config, seed):
                 param_box = Parameters(name=tag, **config)
                 print(param_box)
 
-                res = cpplibhm.local_search(graph, seed=SEED, **config)
+                res = cpplibhm.local_search(graph, seed=seed, **config)
                 elapsed = res.execution_time
 
                 p_str = res.clear_partition()
@@ -92,11 +93,23 @@ if __name__ == "__main__":
             # GRID SEARCH
             # ==========================================
             print(f"\n{MAGENTA}*** GRID SEARCH: Local Search ***{RST}\n")
-            results_tracker = []
+            results_tracker = []  # one entry per trial
+            summary_tracker = []  # one entry per config (averaged over trials)
 
             for idx, config in enumerate(combinations, 1):
-                tag = f"Local Search [Config #{idx}/{len(combinations)}]"
-                results_tracker.append(run_config(tag, config))
+                trials = []
+                for t in range(1, TRIALS + 1):
+                    tag = f"Local Search [Config #{idx}/{len(combinations)} | Trial {t}/{TRIALS}]"
+                    r = run_config(tag, config, SEED + t)
+                    r["idx"] = idx
+                    r["trial"] = t
+                    trials.append(r)
+                results_tracker.extend(trials)
+                summary_tracker.append({
+                    "config": config,
+                    "weight": sum(r["weight"] for r in trials) / TRIALS,
+                    "time": sum(r["time"] for r in trials) / TRIALS,
+                })
 
             # ==========================================
             # LEADERBOARD & SUMMARY
@@ -115,13 +128,13 @@ if __name__ == "__main__":
                 ]
                 for i, item in enumerate(top_x, 1):
                     cfg_str = ", ".join([f"{k}={v}" for k, v in item['config'].items()])
-                    box_lines.append(f" {MAGENTA}#{i}{RST} -> Weight: {GREEN}{item['weight']}{RST} | Time: {CYAN}{item['time']:.4f}s{RST}")
+                    box_lines.append(f" {MAGENTA}#{i}{RST} -> Weight: {GREEN}{item['weight']:.2f}{RST} | Time: {CYAN}{item['time']:.4f}s{RST}")
                     box_lines.append(f"      Config: {YELLOW}{cfg_str}{RST}")
                     box_lines.append("\n")
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
                 print("\n".join(box_lines))
 
-            print_leaderboard("TOP LOCAL SEARCH CONFIGURATIONS", results_tracker)
+            print_leaderboard(f"TOP LOCAL SEARCH CONFIGS (MEAN OF {TRIALS})", summary_tracker)
             print()
             
             import csv
@@ -132,9 +145,10 @@ if __name__ == "__main__":
                 w = csv.writer(f)
                 if write_header:
                     w.writerow(["method", "graph", "config_idx", "config", "weight", "cut_edges", "time_s"])
-                for i, r in enumerate(results_tracker, 1):
+                pad = len(str(TRIALS))  # zero-pad trial so 1.01 .. 1.10 stay distinct even if read as floats
+                for r in results_tracker:
                     cfg = ";".join(f"{k}={v}" for k, v in r["config"].items())
-                    w.writerow([METHOD, os.path.basename(file_path), i, cfg, r["weight"], r["edges"], f"{r['time']:.6f}"])
+                    w.writerow([METHOD, os.path.basename(file_path), f"{r['idx']}.{r['trial']:0{pad}d}", cfg, r["weight"], r["edges"], f"{r['time']:.6f}"])
             print(f"[+] Appended {len(results_tracker)} rows to {CSV_PATH}")
 
         except Exception as e:

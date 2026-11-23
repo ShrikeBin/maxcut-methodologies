@@ -7,7 +7,7 @@ from implementation.util.python.Result import Result
 import mosek.fusion as mf
 import sys
 
-def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bool) -> Result:
+def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bool, TOP_SLICES: int = 1) -> list[Result]:
     """
     The Goemans-Williamson 0.878-approximation algorithm for Max-Cut.
     Relaxation into a Semidefinite Program (SDP), followed by random hyperplane rounding.
@@ -64,27 +64,27 @@ def goemans_williamson(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bo
     R /= np.linalg.norm(R, axis=0, keepdims=True)
     S = (V @ R) >= 0
     
-    best_partition = {}
-    best_weight = -1.0
-    best_edge_count = 0
-
+    candidates = []
     for t in range(RANDOM_SLICE_TRIALS):
         current_partition = {i + 1: int(S[i, t]) for i in range(n)}
         weight, edge_count = graph.get_cut_info(current_partition)
-        if weight > best_weight:
-            best_weight = weight
-            best_edge_count = edge_count
-            best_partition = current_partition
+        candidates.append((weight, edge_count, current_partition))
 
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    top_k = max(1, min(int(TOP_SLICES), len(candidates)))
     elapsed_time = time.perf_counter() - start_time
-    
-    return Result(
-        partition=best_partition, 
-        cut_weight=best_weight,
-        cut_edge_count=best_edge_count,
-        type=f"Goemans-Williamson [{sdp_upper_bound:.4f}] ({RANDOM_SLICE_TRIALS} Slices)",
-        execution_time=elapsed_time
-    )
+
+    label = f"Goemans-Williamson [{sdp_upper_bound:.4f}] ({RANDOM_SLICE_TRIALS} Slices)"
+    return [
+        Result(
+            partition=part,
+            cut_weight=w,
+            cut_edge_count=ec,
+            type=label,
+            execution_time=elapsed_time,
+        )
+        for w, ec, part in candidates[:top_k]
+    ]
 
 def _goemans_williamson_OLD(graph: Graph, RANDOM_SLICE_TRIALS: int, SOLVE_VERBOSE: bool) -> Result:
     """
