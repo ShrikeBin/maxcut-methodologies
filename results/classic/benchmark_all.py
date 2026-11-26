@@ -61,11 +61,11 @@ CONFIGS = {
         {"max_iterations": 5000000, "cooling_rate": 0.9995, "initial_temp": 5},
     ],
     "VNS": [
-        {"k_max": 8, "max_iterations": 1000},
-        {"k_max": 12, "max_iterations": 1000},
+        {"k_max": 8, "max_iterations": 700},
+        {"k_max": 12, "max_iterations": 700},
     ],
     "GRASP": [
-        {"max_iterations": 750, "alpha": 0.5},
+        {"max_iterations": 500, "alpha": 0.5},
         {"max_iterations": 1250, "alpha": 0.2},
         {"max_iterations": 1250, "alpha": 0.5},
         {"max_iterations": 1250, "alpha": 0.9},
@@ -77,10 +77,9 @@ CONFIGS = {
         {"max_iterations": 1250, "alpha": 0.3, "elite_size": 16},
     ],
     "Genetic": [
-        {"population_size": 100, "generations": 2000, "mutation_rate": 0.005, "tournament_k": 3, "crossover_prob": 0.9},
-        {"population_size": 100, "generations": 2000, "mutation_rate": 0.005, "tournament_k": 5, "crossover_prob": 0.7},
-        {"population_size": 200, "generations": 2000, "mutation_rate": 0.005, "tournament_k": 2, "crossover_prob": 0.7},
-        {"population_size": 200, "generations": 2000, "mutation_rate": -1.0, "tournament_k": 2, "crossover_prob": 0.9},
+        {"population_size": 100, "generations": 1500, "mutation_rate": 0.005, "tournament_k": 3, "crossover_prob": 0.9},
+        {"population_size": 200, "generations": 1500, "mutation_rate": 0.005, "tournament_k": 2, "crossover_prob": 0.7},
+        {"population_size": 200, "generations": 1500, "mutation_rate": -1.0, "tournament_k": 2, "crossover_prob": 0.9},
     ],
     "Genetic Memetic": [
         {"population_size": 50, "generations": 25, "mutation_rate": 0.01, "tournament_k": 2, "crossover_prob": 0.7},
@@ -110,20 +109,20 @@ TRIALS_PER_ALGO = {
     "LocalSearch": 25,
     "TabuSearch": 25,
     "Simulated Annealing": 15,
-    "VNS": 10,
-    "GRASP": 15,
-    "GRASP+PR": 10,
-    "Genetic": 8,
-    "Genetic Memetic": 6,
-    "Island Genetic Memetic": 6,
+    "VNS": 5,
+    "GRASP": 10,
+    "GRASP+PR": 5,
+    "Genetic": 5,
+    "Genetic Memetic": 5,
+    "Island Genetic Memetic": 5,
 
     "Warm LocalSearch": 25,
     "Warm TabuSearch": 25,
     "Warm Simulated Annealing": 15,
-    "Warm VNS": 10,
-    "Warm Genetic": 8,
-    "Warm Genetic Memetic": 6,
-    "Warm Island Genetic Memetic": 6,
+    "Warm VNS": 5,
+    "Warm Genetic": 5,
+    "Warm Genetic Memetic": 5,
+    "Warm Island Genetic Memetic": 5,
 }
 
 # ===================================================================================================
@@ -190,7 +189,7 @@ def build_algorithms(include_warm=False):
 
 
 def get_warm_starts(graph, num_slices=200, top_slices=1, verbose=False):
-  """Calls goemans_williamson and returns (list_of_Result, gw_prep_seconds)."""
+  """Calls goemans_williamson once per graph and returns (list_of_Result, gw_prep_seconds)."""
   gw_out = goemans_williamson(
       graph,
       RANDOM_SLICE_TRIALS=num_slices,
@@ -324,6 +323,11 @@ def main():
     n_trials = args.trials if algo_trials is None else algo_trials
     algos.append((name, func, n_trials, cfgs, is_warm))
 
+  max_warm_trials = max(
+      (trials_for(c, n_trials) for _, _, n_trials, cfgs, is_warm in algos if is_warm for c in cfgs),
+      default=0,
+  )
+
   per_graph = sum(
       sum(trials_for(c, n_trials) for c in cfgs)
       for _, _, n_trials, cfgs, _ in algos
@@ -358,17 +362,20 @@ def main():
       rel = os.path.relpath(os.path.abspath(gpath), root)
       gname = os.path.basename(gpath)
       graph = None
+      warm_starts = None
       gw_prep_s = 0.0
+      gw_failed = False
       g_pbar = None
       log = print
 
       try:
         for method, func, algo_trials, cfgs, is_warm in algos:
+          if is_warm and gw_failed:
+            continue
           for idx, cfg in enumerate(cfgs, 1):
             cs = cfg_str(cfg)
             call_cfg = algo_kwargs(cfg)
             n_trials = trials_for(cfg, algo_trials)
-            warm_starts = None
 
             for t in range(1, n_trials + 1):
               if (rel, method, cs, t) in done:
@@ -394,10 +401,11 @@ def main():
                   warm_starts, gw_prep_s = get_warm_starts(
                       graph,
                       num_slices=args.gw_slices,
-                      top_slices=n_trials,
+                      top_slices=max_warm_trials,
                       verbose=args.gw_verbose,
                   )
                 except Exception as e:
+                  gw_failed = True
                   errors += 1
                   err_f.write(f"{rel}\t{method}\t{cs}\ttrial={t}\tGW_PREP_ERR: {e!r}\n{traceback.format_exc()}\n")
                   err_f.flush()
@@ -408,7 +416,8 @@ def main():
               try:
                 t0 = time.perf_counter()
                 if is_warm:
-                  init_res = warm_starts[min(t - 1, len(warm_starts) - 1)]
+                  config_pool = warm_starts[:n_trials]
+                  init_res = config_pool[min(t - 1, len(config_pool) - 1)]
                   res = func(graph, seed=seed, initial_result=init_res, **call_cfg)
                 else:
                   res = func(graph, seed=seed, **call_cfg)
@@ -439,11 +448,13 @@ def main():
               rem = max(0, total - finished)
               g_eta = format_eta(((time.perf_counter() - t_start) / new_runs) * rem) if new_runs > 0 else "?"
               if g_pbar is not None:
-                g_pbar.set_postfix_str(f"{method} #{idx} t{t}/{n_trials} | ({res.execution_time:.4f}s) | gETA={g_eta}")
+                g_pbar.set_postfix_str(f"{method} #{idx} t{t}/{n_trials} | {res.execution_time:.4f}s | gETA={g_eta}")
                 g_pbar.update(1)
               elif new_runs % 25 == 0 or t == n_trials:
                 log(f"  [{g_idx}/{num_graphs}] {method} #{idx}/{len(cfgs)} t{t}/{n_trials} -> "
                     f"{res.cut_weight} ({res.execution_time:.4f}s) | gETA={g_eta} | {gname}")
+            if is_warm and gw_failed:
+              break
       finally:
         if g_pbar is not None:
           g_pbar.close()

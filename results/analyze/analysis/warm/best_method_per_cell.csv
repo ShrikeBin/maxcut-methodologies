@@ -1,0 +1,63 @@
+gtype,N,density,method,mean_gap,hit_rate,time,graphs
+barabasi_albert,50,0.25,Warm Genetic Memetic,0.0,1.0,0.062735475,4
+barabasi_albert,50,0.5,Warm Genetic Memetic,0.0,1.0,0.0809897125,4
+barabasi_albert,100,0.1,Warm Genetic Memetic,0.0,1.0,0.21160866250000002,4
+barabasi_albert,100,0.25,Warm Genetic Memetic,0.0,1.0,0.2492348125,4
+barabasi_albert,100,0.5,Warm Genetic Memetic,0.0,1.0,0.2845846125,4
+barabasi_albert,500,0.02,Warm Island Genetic Memetic,0.015384281348889042,0.825,3.04316505,4
+barabasi_albert,500,0.05,Warm Island Genetic Memetic,0.0018605862192703625,0.95,3.241227325,4
+barabasi_albert,500,0.1,Warm Island Genetic Memetic,0.0018705874979273816,0.9375,3.7221145125,4
+barabasi_albert,1000,0.01,Warm Island Genetic Memetic,0.16105106558780188,0.08750000000000001,12.756717275,4
+barabasi_albert,1000,0.025,Warm Island Genetic Memetic,0.04252133067463283,0.23750000000000002,13.7298329125,4
+binomial,50,0.1,Warm Genetic,0.0,1.0,0.3163743333333333,4
+binomial,50,0.25,Warm Genetic Memetic,0.0,1.0,0.0750646625,4
+binomial,50,0.5,Warm Genetic Memetic,0.0,1.0,0.086280275,4
+binomial,50,0.75,Warm Genetic Memetic,0.0,1.0,0.1070132375,4
+binomial,100,0.1,Warm Genetic Memetic,0.0,1.0,0.2219693875,4
+binomial,100,0.25,Warm Genetic Memetic,0.0,1.0,0.2373526,4
+binomial,100,0.5,Warm Genetic Memetic,0.0,1.0,0.3462427375,4
+binomial,100,0.75,Warm Genetic Memetic,0.0,1.0,0.47763572499999996,4
+binomial,500,0.02,Warm Island Genetic Memetic,0.030696029805439173,0.7,2.9780699625,4
+binomial,500,0.05,Warm Island Genetic Memetic,0.014568446902688877,0.675,3.3214121875,4
+binomial,500,0.1,Warm Island Genetic Memetic,0.0015134274989668948,0.95,3.730894625,4
+binomial,1000,0.01,Warm Island Genetic Memetic,0.14241634975374387,0.125,12.7093755,4
+binomial,1000,0.025,Warm Island Genetic Memetic,0.05056890361164111,0.1625,13.891529525,4
+stochastic_block,50,0.1,Warm Genetic Memetic,0.0,1.0,0.0544348625,4
+stochastic_block,50,0.25,Warm Genetic Memetic,0.0,1.0,0.07767732499999999,4
+stochastic_block,50,0.5,Warm Genetic Memetic,0.0,1.0,0.0929649125,4
+stochastic_block,50,0.75,Warm Genetic Memetic,0.0,1.0,0.11349023750000001,4
+stochastic_block,100,0.1,Warm Genetic Memetic,0.0,1.0,0.1895969375,4
+stochastic_block,100,0.25,Warm Island Genetic Memetic,0.0,1.0,0.2065754625,4
+stochastic_block,100,0.5,Warm Genetic Memetic,0.0,1.0,0.328675925,4
+stochastic_block,100,0.75,Warm Genetic Memetic,0.0,1.0,0.42325585,4
+stochastic_block,500,0.02,Warm Island Genetic Memetic,0.02569436218449323,0.6625,2.9628986875,4
+stochastic_block,500,0.05,Warm Island Genetic Memetic,0.009073765138576016,0.8375,3.28965605,4
+stochastic_block,500,0.1,Warm Island Genetic Memetic,0.012285875965071285,0.775,3.6460249124999997,4
+stochastic_block,1000,0.01,Warm Island Genetic Memetic,0.12836107562779778,0.0875,12.6238279375,4
+stochastic_block,1000,0.025,Warm Island Genetic Memetic,0.04480473942709779,0.1625,13.6201092375,4
+uniform,50,0.1,Warm Genetic Memetic,0.0,1.0,0.0618829125,4
+uniform,50,0.25,Warm Genetic Memetic,0.0,1.0,0.08245256249999999,4
+uniform,50,0.5,Warm Genetic Memetic,0.0,1.0,0.08779405,4
+uniform,50,0.75,Warm Genetic Memetic,0.0,1.0,0.105933325,4
+uniform,100,0.1,Warm Genetic Memetic,0.0,1.0,0.205347175,4
+uniform,100,0.25,Warm Genetic Memetic,0.0,1.0,0.2548807625,4
+uniform,100,0.5,Warm Genetic Memetic,0.0,1.0,0.35008525,4
+uniform,100,0.75,Warm Island Genetic Memetic,0.0,1.0,0.333473925,4
+uniform,500,0.02,Warm Island Genetic Memetic,0.019868666517844802,0.8625,2.9100516125,4
+uniform,500,0.05,Warm Island Genetic Memetic,0.010230425294053587,0.8375,3.3408971750000003,4
+uniform,500,0.1,Warm Island Genetic Memetic,0.0029969817080407104,0.9375,3.7473390999999996,4
+uniform,1000,0.01,Warm Island Genetic Memetic,0.10165770835780072,0.0125,12.6669037125,4
+uniform,1000,0.025,Warm Island Genetic Memetic,0.03195652242803053,0.2,13.6528067625,4
+watts_strogatz,50,0.1,Warm Genetic Memetic,0.0,1.0,0.051311499999999996,4
+watts_strogatz,50,0.25,Warm Genetic,0.0,1.0,0.45412521666666666,4
+watts_strogatz,50,0.5,Warm Genetic Memetic,0.0,1.0,0.0970522875,4
+watts_strogatz,50,0.75,Warm Genetic Memetic,0.0,1.0,0.125475175,4
+watts_strogatz,100,0.1,Warm Genetic Memetic,0.0,1.0,0.19356608749999998,4
+watts_strogatz,100,0.25,Warm Genetic Memetic,0.0,1.0,0.2293266875,4
+watts_strogatz,100,0.5,Warm Genetic Memetic,0.0,1.0,0.3164553375,4
+watts_strogatz,100,0.75,Warm Genetic Memetic,0.0,1.0,0.485845925,4
+watts_strogatz,500,0.02,Warm Island Genetic Memetic,0.01737315021754089,0.7875,2.8115443,4
+watts_strogatz,500,0.05,Warm Island Genetic Memetic,0.0023712737127371273,0.9125,3.0469339625,4
+watts_strogatz,500,0.1,Warm Island Genetic Memetic,0.0,1.0,3.33222885,4
+watts_strogatz,1000,0.01,Warm Island Genetic Memetic,0.09451004117570112,0.1125,12.475308237499998,4
+watts_strogatz,1000,0.025,Warm Island Genetic Memetic,0.02006835219176127,0.28750000000000003,12.9201197125,4
