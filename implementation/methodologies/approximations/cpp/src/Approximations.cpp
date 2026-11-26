@@ -3,6 +3,62 @@
 #include <random>
 #include <algorithm>
 #include <limits>
+#include <cmath>
+
+static double percentile_sorted(const std::vector<double>& s, double p) {
+    // linear interpolation between closest ranks, p in [0, 100]
+    if (s.size() == 1) return s[0];
+    double pos = (p / 100.0) * (s.size() - 1);
+    size_t lo = static_cast<size_t>(std::floor(pos));
+    size_t hi = static_cast<size_t>(std::ceil(pos));
+    double frac = pos - lo;
+    return s[lo] + (s[hi] - s[lo]) * frac;
+}
+
+TrialStats randomized_half_stats(const Graph& graph, int trials, uint64_t seed) {
+    TrialStats st{};
+    st.trials = trials;
+    if (trials <= 0) return st;
+
+    // total edge weight via adjacency (each undirected edge is counted twice)
+    double w2 = 0.0;
+    for (const auto& nbrs : graph.adjacency())
+        for (const auto& p : nbrs) w2 += p.second;
+    st.total_weight = w2 / 2.0;
+    st.expected_random = st.total_weight / 2.0;
+
+    CutState state(graph);
+    std::mt19937_64 rng(seed);
+
+    std::vector<double> samples;
+    samples.reserve(trials);
+
+    // Welford's algorithm for numerically stable mean/variance
+    double mean = 0.0, m2 = 0.0;
+    for (int t = 0; t < trials; ++t) {
+        state.randomize(rng());
+        double w = state.cut_weight();
+        samples.push_back(w);
+
+        double delta = w - mean;
+        mean += delta / (t + 1);
+        m2 += delta * (w - mean);
+    }
+
+    std::sort(samples.begin(), samples.end());
+
+    st.best   = samples.back();
+    st.worst  = samples.front();
+    st.mean   = mean;
+    st.stddev = trials > 1 ? std::sqrt(m2 / (trials - 1)) : 0.0;
+    st.median = percentile_sorted(samples, 50.0);
+
+    const double ps[9] = {1, 5, 10, 25, 50, 75, 90, 95, 99};
+    for (int i = 0; i < 9; ++i)
+        st.percentiles[i] = percentile_sorted(samples, ps[i]);
+
+    return st;
+}
 
 ApproxResult randomized_half(const Graph& graph, int trials, uint64_t seed) {
     CutState state(graph);

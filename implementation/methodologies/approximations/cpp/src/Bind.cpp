@@ -53,3 +53,30 @@ extern "C" {
         return make_c_result(n, res.cut_weight, res.cut_edge_count, res.partition);
     }
 }
+
+extern "C" {
+    struct CTrialStats {
+        int    trials;
+        double total_weight;
+        double expected_random;
+        double best, worst, mean, stddev, median;
+        double percentiles[9];
+    };
+
+    CTrialStats run_randomized_half_stats(const char* filename, int trials, uint64_t seed) {
+        Graph graph(filename);
+        TrialStats s = randomized_half_stats(graph, trials, seed);
+
+        CTrialStats c{};
+        c.trials = s.trials;
+        c.total_weight = s.total_weight;
+        c.expected_random = s.expected_random;
+        c.best = s.best;
+        c.worst = s.worst;
+        c.mean = s.mean;
+        c.stddev = s.stddev;
+        c.median = s.median;
+        for (int i = 0; i < 9; ++i) c.percentiles[i] = s.percentiles[i];
+        return c;
+    }
+}

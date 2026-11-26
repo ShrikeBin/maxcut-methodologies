@@ -31,6 +31,19 @@ class _CResult(ctypes.Structure):
         ("partition", ctypes.POINTER(ctypes.c_int8))
     ]
 
+class _CTrialStats(ctypes.Structure):
+    _fields_ = [
+        ("trials", ctypes.c_int),
+        ("total_weight", ctypes.c_double),
+        ("expected_random", ctypes.c_double),
+        ("best", ctypes.c_double),
+        ("worst", ctypes.c_double),
+        ("mean", ctypes.c_double),
+        ("stddev", ctypes.c_double),
+        ("median", ctypes.c_double),
+        ("percentiles", ctypes.c_double * 9),
+    ]
+
 
 # 3. Configure Function Signatures
 
@@ -52,6 +65,13 @@ _lib.run_randomized_greedy_vertices.argtypes = [
     ctypes.c_char_p, ctypes.c_int, ctypes.c_uint64
 ]
 _lib.run_randomized_greedy_vertices.restype = _CResult
+
+_lib.run_randomized_half_stats.argtypes = [
+    ctypes.c_char_p, ctypes.c_int, ctypes.c_uint64
+]
+_lib.run_randomized_half_stats.restype = _CTrialStats
+
+_PERCENTILE_KEYS = [1, 5, 10, 25, 50, 75, 90, 95, 99]
 
 
 # 4. Helpers
@@ -125,3 +145,29 @@ def randomized_greedy_vertices(graph: Graph, TRIALS: int = 100, seed: int = 42) 
     tag = f"Randomized Greedy Vertices (Best out of {TRIALS})"
 
     return _unpack_c_result(c_res, n, tag, elapsed_time)
+
+
+# =====================================================================================
+
+def randomized_half_stats(graph: Graph, TRIALS: int = 1000, seed: int = 42) -> dict:
+    start = time.perf_counter()
+    r = _lib.run_randomized_half_stats(_get_c_filename(graph), TRIALS, seed)
+    elapsed = time.perf_counter() - start
+
+    W = r.total_weight
+    return {
+        "trials": r.trials,
+        "total_weight": W,
+        "expected_random": r.expected_random,
+        "best": r.best,
+        "worst": r.worst,
+        "mean": r.mean,
+        "stddev": r.stddev,
+        "median": r.median,
+        "percentiles": {p: r.percentiles[i] for i, p in enumerate(_PERCENTILE_KEYS)},
+        # ratios against total edge weight (a valid upper bound on max-cut)
+        "best_ratio": r.best / W if W else 0.0,
+        "worst_ratio": r.worst / W if W else 0.0,
+        "mean_ratio": r.mean / W if W else 0.0,
+        "execution_time": elapsed,
+    }
