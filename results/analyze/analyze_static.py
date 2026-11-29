@@ -6,6 +6,8 @@ Simplified analysis of benchmark_all.py results.
 
 Metrics (per graph x method; first averaged over repetitions, then over configurations with equal weight):
   gap      = 100 * (ref - weight) / ref   [%]   ref = proven optimum, otherwise max(MIP lower bound, best weight seen)
+  gap_ub   = 100 * (ub - weight) / ub     [%]   ub = optimum if proven, otherwise the upper bound from the bounds
+             files (min of the SDP bound and the best MIP upper bound) -> worst-case distance from the true optimum
   hit_rate = fraction of runs with weight >= ref
   std_gap  = standard deviation of gap across repetitions [pp]
   time     = run time [s] (Warm variants include the Goemans-Williamson preparation)
@@ -24,6 +26,7 @@ Config strings are parsed as `name=value` pairs, e.g. "k=2,mode=1,T0=0.5".
   --split-mode [ALGO ...]        split by `mode` (readable labels in CONFIG_LABELS); no names = algorithms in CONFIG_LABELS
   --split-param "ALGO:P1,P2"     split ALGO by the listed parameters (jointly); other parameters stay averaged
   --split-param "ALGO:*"         split ALGO by ALL its parameters (every distinct config = separate method)
+  --split-param                  (no arguments) the same for EVERY algorithm
   --split-param "ALGO:T0" "ALGO2:k"   several algorithms at once; give a parameter in a separate run for one-at-a-time
 Splitting applies to rankings, Friedman/Nemenyi and warm vs cold alike (Warm X is paired with X per split).
 Dropping configs:
@@ -125,6 +128,8 @@ def load_results(paths, split_modes=None, exclude=None, split_params=None):
     df["gtype"] = df["key"].map(lambda k: parsed[k][1])
     df["density"] = df["key"].map(lambda k: parsed[k][2] / 1000)   # D in the name = target density in per-mille
 
+    if split_params is not None and len(split_params) == 0:      # bare --split-param: every algorithm, all parameters
+        split_params = [f"{a}:*" for a in sorted(df["algo"].unique())]
     specs = parse_split_specs(split_modes, split_params)
     if specs:
         params = df["config"].map(config_params)
@@ -182,6 +187,8 @@ def attach_reference(df, b):
     df["proven"] = proven
     df["ref"] = np.where(proven, df["low"], np.fmax(df["low"].fillna(-np.inf), seen))
     df["gap"] = 100 * (df["ref"] - df["weight"]) / df["ref"]
+    df["ub"] = np.where(proven, df["low"], df["up"])
+    df["gap_ub"] = 100 * (df["ub"] - df["weight"]) / df["ub"]
     df["hit"] = (df["weight"] >= df["ref"] - 1e-9).astype(float)
     return df
 
@@ -192,18 +199,31 @@ KEYS = ["graph", "gtype", "N", "density", "method", "base_method", "is_warm"]
 
 def per_graph_method(df):
     cfg = df.groupby(KEYS + ["config"], dropna=False).agg(
-        gap=("gap", "mean"), std_gap=("gap", "std"), hit=("hit", "mean"), time=("time", "mean")).reset_index()
+        gap=("gap", "mean"), gap_ub=("gap_ub", "mean"), std_gap=("gap", "std"), hit=("hit", "mean"),
+        time=("time", "mean")).reset_index()
     gm = cfg.groupby(KEYS, dropna=False).agg(
-        gap=("gap", "mean"), std_gap=("std_gap", "mean"), hit_rate=("hit", "mean"), time=("time", "mean")).reset_index()
+        gap=("gap", "mean"), gap_ub=("gap_ub", "mean"), std_gap=("std_gap", "mean"), hit_rate=("hit", "mean"),
+        time=("time", "mean")).reset_index()
     gm["rank"] = gm.groupby("graph")["gap"].rank(method="average")
     return gm
 
 
 def summarize(gm, by):
-    s = gm.groupby(by).agg(graphs=("graph", "nunique"), mean_gap=("gap", "mean"), std_gap=("std_gap", "mean"),
+    s = gm.groupby(by).agg(graphs=("graph", "nunique"), mean_gap=("gap", "mean"), mean_gap_ub=("gap_ub", "mean"),
+                           std_gap=("std_gap", "mean"),
                            hit_rate=("hit_rate", "mean"), mean_rank=("rank", "mean"),
                            mean_time=("time", "mean"), median_time=("time", "median")).reset_index()
     return s.sort_values([c for c in by if c != "method"] + ["mean_gap"]).reset_index(drop=True)
+
+
+def bound_tightness(df):
+    """Per graph type: how many graphs have a proven optimum and how far the upper bound is above the reference
+    (100 * (ub - ref) / ub; 0 for proven optima). Tells how much the gap_ub of any method can be trusted."""
+    g = df.drop_duplicates("graph").copy()
+    g["bound_gap_pct"] = 100 * (g["ub"] - g["ref"]) / g["ub"]
+    return g.groupby("gtype").agg(graphs=("graph", "size"), proven=("proven", "sum"),
+                                  mean_bound_gap_pct=("bound_gap_pct", "mean"),
+                                  max_bound_gap_pct=("bound_gap_pct", "max")).reset_index()
 
 
 # ------------------------------------------------------------------ tests
@@ -331,7 +351,7 @@ def main():
                     help="split by `mode` (no names: algorithms in CONFIG_LABELS)")
     ap.add_argument("--split-param", nargs="*", default=None, metavar="ALGO:PARAMS",
                     help='split ALGO by parameters, e.g. "Simulated Annealing:T0" or "TabuSearch:mode,tenure" '
-                         'or "Genetic:*" (all parameters)')
+                         'or "Genetic:*" (all parameters); with no arguments: every algorithm by all parameters')
     ap.add_argument("--exclude", nargs="*", default=None, metavar="ALGO:REGEX",
                     help='drop configs of ALGO whose config string matches REGEX, e.g. "Simulated Annealing:T0=0.1"')
     args = ap.parse_args()
@@ -348,6 +368,13 @@ def main():
           f"{df.method.nunique()} methods")
     if (~g.proven).any():
         print(f"[!] {int((~g.proven).sum())} graph(s) without proven optimum -> reference = best known")
+    bad = df[df["weight"] > df["ub"] + 1e-6]
+    if len(bad):
+        print(f"[!] {bad.graph.nunique()} graph(s) have runs ABOVE the upper bound / proven optimum -> "
+              f"check bounds vs graphs: {sorted(bad.graph.unique())[:5]}")
+    bt = bound_tightness(df)
+    bt.to_csv(os.path.join(args.out_dir, "bound_tightness.csv"), index=False)
+    show("Bound tightness by graph type (bound_gap = 100*(ub-ref)/ub)", bt)
 
     for label, mask in [("cold", ~df.is_warm), ("warm", df.is_warm)]:
         if df[mask].empty:

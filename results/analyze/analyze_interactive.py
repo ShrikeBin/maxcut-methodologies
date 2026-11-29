@@ -3,11 +3,10 @@ Simplified interactive explorer for benchmark_all.py results (builds on analyze_
 
   pip install streamlit plotly scipy
   streamlit run analyze_interactive_simple.py -- bench.csv bench_warm.csv --bounds-root <root>
-  streamlit run analyze_interactive_simple.py -- bench.csv --split-param "Simulated Annealing:T0" --exclude "Genetic:k=1"
 
 Tabs: Overview | Single graph | Method vs method | Warm vs cold | Statistical tests | Raw data
-Sidebar: split algorithms by any config parameter (or by all of them), exclude configs, filter graphs / methods.
-All of it applies to every tab, including the statistical tests.
+Sidebar (nothing is split or excluded by default): split algorithms by any config parameter (or by all of them),
+exclude configs, filter graphs / methods. All of it applies to every tab, including the statistical tests.
 """
 import argparse
 import sys
@@ -18,7 +17,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-import analyze_results as ar
+import analyze_static as ar
 
 st.set_page_config(page_title="Max-Cut results explorer", layout="wide")
 
@@ -27,9 +26,6 @@ def cli():
     ap = argparse.ArgumentParser()
     ap.add_argument("results", nargs="*")
     ap.add_argument("--bounds-root", default=".")
-    ap.add_argument("--split-mode", nargs="*", default=None, metavar="ALGO")
-    ap.add_argument("--split-param", nargs="*", default=None, metavar="ALGO:PARAMS")
-    ap.add_argument("--exclude", nargs="*", default=None, metavar="ALGO:REGEX")
     return ap.parse_known_args(sys.argv[1:])[0]
 
 
@@ -38,7 +34,7 @@ args = cli()
 
 @st.cache_data(show_spinner="Loading results and bounds...")
 def load(paths, root, split_params, exclude):
-    df = ar.attach_reference(ar.load_results(list(paths), None, list(exclude), list(split_params)),
+    df = ar.attach_reference(ar.load_results(list(paths), None, list(exclude) or None, list(split_params) or None),
                              ar.load_bounds(root))
     df["config"] = df["config"].astype(str)
     return df
@@ -83,10 +79,9 @@ with st.sidebar.expander("Split algorithms by parameter"):
     st.caption("By default all configurations of an algorithm are averaged into ONE method. Pick parameters to make "
                "every value (or combination) a separate method; the other parameters stay averaged. "
                "'(all parameters)' = every distinct config becomes its own method. Affects rankings and tests.")
-    init = ar.parse_split_specs(args.split_mode, args.split_param)
     chosen = []
     for algo, keys in params_by_algo.items():
-        sel = st.multiselect(algo, ["*"] + keys, default=[k for k in init.get(algo, []) if k in ["*"] + keys],
+        sel = st.multiselect(algo, ["*"] + keys, default=[],
                              format_func=lambda k: "(all parameters)" if k == "*" else k, key=f"split_{algo}")
         if sel:
             chosen.append(f"{algo}:{','.join(sel)}")
@@ -94,7 +89,7 @@ with st.sidebar.expander("Split algorithms by parameter"):
 with st.sidebar.expander("Exclude configurations"):
     st.caption("One `ALGORITHM:REGEX` per line; configs of that algorithm whose config string matches the regex are "
                "dropped from everything (document it in the thesis).")
-    excl_txt = st.text_area("Exclusions", "\n".join(args.exclude or []), placeholder="Simulated Annealing:T0=0.1")
+    excl_txt = st.text_area("Exclusions", "", placeholder="Simulated Annealing:T0=0.1")
     excl = [l.strip() for l in excl_txt.splitlines() if ":" in l]
 
 df = load(tuple(paths), root, tuple(chosen), tuple(excl))
@@ -121,6 +116,9 @@ if fdf.empty:
     st.warning("No runs match the filters.")
     st.stop()
 gm = ar.per_graph_method(fdf)
+n_bad = fdf.loc[fdf["weight"] > fdf["ub"] + 1e-6, "graph"].nunique()
+if n_bad:
+    st.sidebar.warning(f"{n_bad} graph(s) have runs ABOVE the upper bound / proven optimum - check bounds vs graphs.")
 st.sidebar.caption(f"{len(fdf)} runs | {fdf.graph.nunique()} graphs | {fdf.method.nunique()} methods")
 st.sidebar.caption("Gap is measured against the reference computed from all non-excluded runs (before filtering). "
                    "Ranks are computed among the currently selected methods only.")
@@ -134,14 +132,17 @@ with tab_ov:
     order = overall.method.tolist()
     st.subheader("Leaderboard")
     st.dataframe(overall.set_index("method").style.format(precision=3)
-                 .background_gradient(subset=["mean_gap", "mean_rank", "mean_time"], cmap="RdYlGn_r")
+                 .background_gradient(subset=["mean_gap", "mean_gap_ub", "mean_rank", "mean_time"], cmap="RdYlGn_r")
                  .background_gradient(subset=["hit_rate"], cmap="RdYlGn"), width="stretch")
 
     c1, c2 = st.columns(2)
     with c1:
         st.subheader("Gap distribution over graphs")
-        fig = px.box(gm, x="gap", y="method", points="all", hover_name="graph", hover_data=["N", "density", "gtype"],
-                     category_orders={"method": order}, labels={"gap": "gap to reference (%)"})
+        gcol = st.radio("Measured against", ["gap", "gap_ub"], horizontal=True,
+                        format_func=lambda c: "reference (optimum / best known)" if c == "gap" else "upper bound")
+        fig = px.box(gm, x=gcol, y="method", points="all", hover_name="graph", hover_data=["N", "density", "gtype"],
+                     category_orders={"method": order},
+                     labels={gcol: "gap to reference (%)" if gcol == "gap" else "gap to upper bound (%)"})
         fig.update_layout(height=80 + 28 * len(order))
         show(fig)
     with c2:
@@ -157,7 +158,7 @@ with tab_ov:
 
     st.subheader("Heatmap: method x group")
     h1, h2 = st.columns(2)
-    metric = h1.selectbox("Metric", ["gap", "hit_rate", "std_gap", "time", "rank"])
+    metric = h1.selectbox("Metric", ["gap", "gap_ub", "hit_rate", "std_gap", "time", "rank"])
     by = h2.selectbox("Group by", ["gtype", "N", "density"])
     p = gm.pivot_table(index="method", columns=by, values=metric, aggfunc="mean").reindex(order)
     fig = px.imshow(p, text_auto=".2f", aspect="auto",
@@ -168,10 +169,16 @@ with tab_ov:
 
     st.subheader("Scaling")
     x = st.selectbox("x axis", ["N", "density"])
-    y = st.selectbox("y axis", ["gap", "time", "hit_rate", "std_gap"])
+    y = st.selectbox("y axis", ["gap", "gap_ub", "time", "hit_rate", "std_gap"])
     a = gm.groupby(["method", x])[y].mean().reset_index()
     show(px.line(a, x=x, y=y, color="method", markers=True, log_x=True, log_y=(y == "time"),
                  category_orders={"method": order}))
+
+    st.subheader("Bound tightness")
+    st.caption("gap_ub is the distance to the upper bound = optimum if proven, otherwise min(SDP bound, best MIP "
+               "upper bound). bound_gap = 100*(ub - ref)/ub shows how loose that bound is for the selected graphs: "
+               "a method's gap_ub can never be smaller than this when its gap is 0.")
+    st.dataframe(ar.bound_tightness(fdf).style.format(precision=2), hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ single graph
 with tab_g:
@@ -179,34 +186,40 @@ with tab_g:
     g = st.selectbox("Graph", glist)
     gr = fdf[fdf.graph == g]
     info = gr.iloc[0]
-    m = st.columns(5)
+    m = st.columns(6)
     m[0].metric("Type", info.gtype)
     m[1].metric("N", int(info.N))
     m[2].metric("Density", f"{info.density:.3f}")
     m[3].metric("Reference", f"{info.ref:.0f}")
+    m[5].metric("Upper bound", f"{info.ub:.0f}" if pd.notna(info.ub) else "n/a",
+                help="optimum if proven, otherwise min(SDP bound, best MIP upper bound)")
     m[4].metric("Optimum proven", "yes" if info.proven else "no",
                 help="no = the reference is the best known solution")
 
     gg = gm[gm.graph == g].sort_values("gap")
     st.subheader("Every trial of every method")
-    o1, o2 = st.columns(2)
+    o1, o2, o3 = st.columns(3)
     by_cfg = o1.checkbox("Colour by config", False)
-    xaxis = o2.radio("x axis", ["weight", "gap"], horizontal=True)
+    xaxis = o2.radio("x axis", ["weight", "gap", "gap_ub"], horizontal=True)
+    show_ub = o3.checkbox("Show upper bound line (weight axis)", True)
     hover = [c for c in ["config", "weight", "gap", "time_s", "seed", "trial"] if c in gr.columns]
     fig = px.strip(gr, x=xaxis, y="method", color="config" if by_cfg else None, hover_data=hover,
                    category_orders={"method": gg.method.tolist()})
     fig.update_traces(marker=dict(size=9, opacity=.75))
     fig.add_vline(x=info.ref if xaxis == "weight" else 0, line_dash="dash", line_color="green")
+    if xaxis == "weight" and show_ub and pd.notna(info.ub):
+        fig.add_vline(x=info.ub, line_dash="dot", line_color="red", annotation_text="upper bound")
     fig.update_layout(height=140 + 34 * len(gg), showlegend=by_cfg)
     show(fig)
 
     st.subheader("Per method")
-    st.dataframe(gg[["method", "gap", "std_gap", "hit_rate", "time", "rank"]].set_index("method")
+    st.dataframe(gg[["method", "gap", "gap_ub", "std_gap", "hit_rate", "time", "rank"]].set_index("method")
                  .style.format(precision=3).background_gradient(subset=["gap"], cmap="RdYlGn_r"), width="stretch")
     st.subheader("Per method x config")
     pc = gr.groupby(["method", "config"]).agg(
         runs=("weight", "size"), mean_w=("weight", "mean"), best_w=("weight", "max"), worst_w=("weight", "min"),
-        mean_gap=("gap", "mean"), hit=("hit", "mean"), time=("time_s", "mean")).reset_index()
+        mean_gap=("gap", "mean"), mean_gap_ub=("gap_ub", "mean"), hit=("hit", "mean"),
+        time=("time_s", "mean")).reset_index()
     st.dataframe(pc.sort_values("mean_gap").style.format(precision=3), width="stretch", hide_index=True)
 
 # ------------------------------------------------------------------ method vs method
