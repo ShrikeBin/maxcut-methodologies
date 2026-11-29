@@ -1,6 +1,6 @@
 Script started on 2026-10-13 14:26:32+02:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="270" LINES="16"]
-[?2004h]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ exitpython3 implementation/run_all.py implementation/data/exampleGraphs/N20/ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cexit[Kbatcat out.ansi cd Documents/maxcut-solving-overwiev/[21Ptree --gitignore[5Phelph[K[Kcd Documents/maxcut-solving-overwiev/tree[K -h[Kcd Documents/maxcut-solving-overwiev/[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kpython3 implementation/run_quantum.py implementation/data/exampleGraphs/N20/ -- l[K[Klayers 1 --hw-layers 1 --hardware --backend ibm_marrakesh --max-2q-gates 2--[K[K000 --yes
-[?2004lFound 11 graph file(s)
+[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ python3 implementation/run_quantum.py implementation/data/exampleGraphs/N20/ --layers 1 --hw-layers 1 --hardware --backend ibm_marrakesh --max-2q-gates 2000 --yes
+Found 11 graph file(s)
 
 ==================================================
 LOADING & SOLVING: implementation/data/exampleGraphs/N20/N20E40_1.graph
@@ -878,7 +878,24 @@ N20E60_4            60  1     47.0 30.0000 35.9600 32.0400     34%       374    
 N20E80_1            80  1     56.0 40.0000 46.0100 42.3200     39%       441        56       54
 N20E80_2            80  1     56.0 40.0000 46.1700 42.8900     47%       480        56       56
 
-[?2004h]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ [K]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ exit
-[?2004lexit
+[?2004h]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ 
+[K
+]0;h20@h20-desktop: ~/Documents/maxcut-solving-overwiev[01;32mh20@h20-desktop[00m:[01;34m~/Documents/maxcut-solving-overwiev[00m$ exit
+[?2004l
+exit
 
 Script done on 2026-10-13 14:43:50+02:00 [COMMAND_EXIT_CODE="0"]

@@ -16,6 +16,7 @@ results/parameterTesting/*data*
 results/parameterTesting/src/*.csv
 results/parameterTesting/*.csv
 results/parameterTesting/results
+results/analyze/analysis
 .licenses
 .gurobi_key
 .ibm_quantum_key

@@ -26,8 +26,8 @@ from implementation.methodologies.approximations.python.cpplib_approximations im
 # ===================================================================================================
 # CONFIG (edit here)
 # ===================================================================================================
-TRIALS_ABS = []                     # absolute trial counts
-TRIALS_N_MULTS = [500]              # multiples of N  ->  N, 10N, 100N trials
+TRIALS_ABS = [4096]                 # absolute trial counts
+TRIALS_N_MULTS = []            # multiples of N  ->  N, 10N, 100N trials
 REPEATS = 1                         # independent repeats per trial count (seed + repeat)
 BASE_SEED = 42
 MAX_TRIALS = 0                      # skip trial counts above this (0 = no cap)

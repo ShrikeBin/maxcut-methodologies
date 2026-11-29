@@ -1,12 +1,13 @@
 """
-Interactive explorer for benchmark_all.py results (builds on analyze_results.py, put both in the same folder).
+Simplified interactive explorer for benchmark_all.py results (builds on analyze_results_simple.py, same folder).
 
-  pip install streamlit plotly
-  streamlit run analyze_interactive.py -- ../classic/benchmark_results.csv bench_warm.csv \
-        --bounds-root ../../implementation/data/benchmarkGraphs/
+  pip install streamlit plotly scipy
+  streamlit run analyze_interactive_simple.py -- bench.csv bench_warm.csv --bounds-root <root>
+  streamlit run analyze_interactive_simple.py -- bench.csv --split-param "Simulated Annealing:T0" --exclude "Genetic:k=1"
 
-Tabs: Overview | Single graph (every trial) | Method vs method | Warm vs cold | Raw data
-Sidebar filters (type / size / density / N / methods) apply to every tab.
+Tabs: Overview | Single graph | Method vs method | Warm vs cold | Statistical tests | Raw data
+Sidebar: split algorithms by any config parameter (or by all of them), exclude configs, filter graphs / methods.
+All of it applies to every tab, including the statistical tests.
 """
 import argparse
 import sys
@@ -26,8 +27,9 @@ def cli():
     ap = argparse.ArgumentParser()
     ap.add_argument("results", nargs="*")
     ap.add_argument("--bounds-root", default=".")
-    ap.add_argument("--dens-bins", type=float, nargs="*", default=[0.075, 0.3])
-    ap.add_argument("--size-bins", type=float, nargs="*", default=None)
+    ap.add_argument("--split-mode", nargs="*", default=None, metavar="ALGO")
+    ap.add_argument("--split-param", nargs="*", default=None, metavar="ALGO:PARAMS")
+    ap.add_argument("--exclude", nargs="*", default=None, metavar="ALGO:REGEX")
     return ap.parse_known_args(sys.argv[1:])[0]
 
 
@@ -35,262 +37,271 @@ args = cli()
 
 
 @st.cache_data(show_spinner="Loading results and bounds...")
-def load(paths, root, size_bins, dens_bins):
-    df = ar.attach_reference(ar.load_results(list(paths), size_bins, dens_bins), ar.load_bounds(root))
+def load(paths, root, split_params, exclude):
+    df = ar.attach_reference(ar.load_results(list(paths), None, list(exclude), list(split_params)),
+                             ar.load_bounds(root))
     df["config"] = df["config"].astype(str)
-    if "trial" not in df.columns:
-        df["trial"] = df.groupby(["graph", "method", "config"]).cumcount() + 1
     return df
 
 
-# --------------------------------------------------------------------------- sidebar
+@st.cache_data(show_spinner="Running Friedman + Nemenyi...")
+def run_tests(gm, alpha):
+    return ar.friedman_nemenyi(gm, alpha)
+
+
+def show(fig):
+    st.plotly_chart(fig, width="stretch")
+
+
+def abbr(m):
+    w = "W:" if m.startswith("Warm ") else ""
+    m = m.removeprefix("Warm ")
+    for a, b in [("Island Genetic Memetic", "Island"), ("Genetic Memetic", "GenMem"),
+                 ("Simulated Annealing", "SA"), ("TabuSearch", "Tabu"), ("LocalSearch", "LS"), ("Genetic", "GA")]:
+        m = m.replace(a, b)
+    return w + m
+
+
+# ------------------------------------------------------------------ sidebar
 st.sidebar.title("Data")
 paths = st.sidebar.text_input("Result CSV(s), space-separated", " ".join(args.results)).split()
 root = st.sidebar.text_input("Bounds root", args.bounds_root)
 if not paths:
     st.info("Give at least one results CSV in the sidebar (or on the command line after `--`).")
     st.stop()
-df = load(tuple(paths), root, tuple(args.size_bins) if args.size_bins else None, tuple(args.dens_bins))
+
+raw = load(tuple(paths), root, (), ())          # unsplit, unfiltered: used to discover algorithms and parameters
+params_by_algo = {}
+for algo, s in raw.groupby("algo"):
+    keys = []
+    for cfg in s["config"].unique():
+        keys += [k for k in ar.config_params(cfg) if k not in keys]
+    if keys:
+        params_by_algo[algo] = keys
+
+with st.sidebar.expander("Split algorithms by parameter"):
+    st.caption("By default all configurations of an algorithm are averaged into ONE method. Pick parameters to make "
+               "every value (or combination) a separate method; the other parameters stay averaged. "
+               "'(all parameters)' = every distinct config becomes its own method. Affects rankings and tests.")
+    init = ar.parse_split_specs(args.split_mode, args.split_param)
+    chosen = []
+    for algo, keys in params_by_algo.items():
+        sel = st.multiselect(algo, ["*"] + keys, default=[k for k in init.get(algo, []) if k in ["*"] + keys],
+                             format_func=lambda k: "(all parameters)" if k == "*" else k, key=f"split_{algo}")
+        if sel:
+            chosen.append(f"{algo}:{','.join(sel)}")
+
+with st.sidebar.expander("Exclude configurations"):
+    st.caption("One `ALGORITHM:REGEX` per line; configs of that algorithm whose config string matches the regex are "
+               "dropped from everything (document it in the thesis).")
+    excl_txt = st.text_area("Exclusions", "\n".join(args.exclude or []), placeholder="Simulated Annealing:T0=0.1")
+    excl = [l.strip() for l in excl_txt.splitlines() if ":" in l]
+
+df = load(tuple(paths), root, tuple(chosen), tuple(excl))
+if df.empty:
+    st.warning("No runs left after exclusions.")
+    st.stop()
 
 st.sidebar.title("Filters")
 
 
 def ms(label, col):
-    opts = ar.ordered(col, df[col].dropna().unique())
+    opts = sorted(df[col].dropna().unique())
     return st.sidebar.multiselect(label, opts, default=opts)
 
 
-sel_type = ms("Graph type", "gtype")
-sel_size = ms("Size class", "size_class")
-sel_dens = ms("Density class", "dens_class")
-sel_N = ms("N", "N")
-sel_D = ms("Density (D/1000)", "density")
-kind = st.sidebar.radio("Methods", ["cold + warm", "cold only", "warm only"])
-pool = df if kind == "cold + warm" else df[df.is_warm == (kind == "warm only")]
-all_methods = sorted(pool.method.unique())
-sel_m = st.sidebar.multiselect("Method subset", all_methods, default=all_methods)
+sel_type, sel_N, sel_D = ms("Graph type", "gtype"), ms("N", "N"), ms("Density (D/1000)", "density")
+kind = st.sidebar.radio("Methods", ["cold + warm", "cold", "warm"])
+pool = df if kind == "cold + warm" else df[df.is_warm == (kind == "warm")]
+all_m = sorted(pool.method.unique())
+sel_m = st.sidebar.multiselect("Method subset", all_m, default=all_m)
 
-fdf = df[df.gtype.isin(sel_type) & df.size_class.isin(sel_size) & df.dens_class.isin(sel_dens)
-         & df.N.isin(sel_N) & df.density.isin(sel_D) & df.method.isin(sel_m)]
+fdf = df[df.gtype.isin(sel_type) & df.N.isin(sel_N) & df.density.isin(sel_D) & df.method.isin(sel_m)]
 if fdf.empty:
     st.warning("No runs match the filters.")
     st.stop()
 gm = ar.per_graph_method(fdf)
 st.sidebar.caption(f"{len(fdf)} runs | {fdf.graph.nunique()} graphs | {fdf.method.nunique()} methods")
-st.sidebar.caption("Gap is always measured against the reference computed from ALL runs (before filtering).")
+st.sidebar.caption("Gap is measured against the reference computed from all non-excluded runs (before filtering). "
+                   "Ranks are computed among the currently selected methods only.")
 
-# --------------------------------------------------------------------------- style
-PRESETS = {   # bg, secondary bg, text, accent, plotly template
-    "Dark":      ("#0E1117", "#1A1F2B", "#E6EAF2", "#4F8BF9", "plotly_dark"),
-    "Light":     ("#FFFFFF", "#F0F2F6", "#1F2937", "#2563EB", "plotly_white"),
-    "Midnight":  ("#0B132B", "#1C2541", "#E0E6F5", "#5BC0BE", "plotly_dark"),
-    "Solarized": ("#FDF6E3", "#EEE8D5", "#586E75", "#268BD2", "simple_white"),
-    "Paper (print / thesis)": ("#FFFFFF", "#F7F7F7", "#000000", "#000000", "simple_white"),
-}
-PALETTES = {"Plotly": px.colors.qualitative.Plotly, "D3": px.colors.qualitative.D3,
-            "Set2": px.colors.qualitative.Set2, "Safe (colour-blind)": px.colors.qualitative.Safe,
-            "Bold": px.colors.qualitative.Bold, "Pastel": px.colors.qualitative.Pastel,
-            "Dark24 (many methods)": px.colors.qualitative.Dark24}
-HEAT = {"Red-Yellow-Green": ("RdYlGn", "RdYlGn"), "Viridis": ("Viridis", "viridis"),
-        "Cividis (colour-blind)": ("Cividis", "cividis"), "Blue-Red": ("RdBu", "RdBu"),
-        "Blues": ("Blues", "Blues"), "Plasma": ("Plasma", "plasma")}
+tab_ov, tab_g, tab_cmp, tab_wc, tab_st, tab_raw = st.tabs(
+    ["Overview", "Single graph", "Method vs method", "Warm vs cold", "Statistical tests", "Raw data"])
 
-with st.sidebar.expander("Style", expanded=False):
-    preset = st.selectbox("Theme", list(PRESETS), index=0)
-    palette = st.selectbox("Method colours", list(PALETTES), index=1)
-    heat = st.selectbox("Heatmap / table colours", list(HEAT), index=0)
-BG, BG2, TXT, ACC, TPL = PRESETS[preset]
-px.defaults.template = TPL
-px.defaults.color_discrete_sequence = PALETTES[palette]
-px.defaults.color_continuous_scale = HEAT[heat][0]
-st.markdown(f"""<style>
-.stApp, [data-testid="stHeader"] {{ background: {BG}; }}
-[data-testid="stSidebar"] {{ background: {BG2}; }}
-.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label, .stApp li,
-[data-testid="stMarkdownContainer"], [data-testid="stMetricValue"], [data-testid="stMetricLabel"],
-[data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] {{ color: {TXT} !important; }}
-div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, input {{ background: {BG2} !important; color: {TXT} !important; }}
-button[role="tab"] {{ color: {TXT} !important; }}
-button[role="tab"][aria-selected="true"] {{ border-bottom-color: {ACC} !important; }}
-</style>""", unsafe_allow_html=True)
-
-
-def pscale(good_high=False):
-    """plotly colour scale; reversed when low values are good (gap, time, rank)."""
-    return HEAT[heat][0] + ("" if good_high else "_r")
-
-
-def mscale(good_high=False):
-    """matplotlib cmap for the pandas Styler tables."""
-    return HEAT[heat][1] + ("" if good_high else "_r")
-
-
-def show(fig):
-    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color=TXT)
-    st.plotly_chart(fig, width="stretch", theme=None)
-
-
-tab_ov, tab_g, tab_cmp, tab_wc, tab_raw = st.tabs(
-    ["Overview", "Single graph", "Method vs method", "Warm vs cold", "Raw data"])
-
-# --------------------------------------------------------------------------- overview
+# ------------------------------------------------------------------ overview
 with tab_ov:
     overall = ar.summarize(gm, ["method"])
+    order = overall.method.tolist()
     st.subheader("Leaderboard")
-    st.dataframe(overall.set_index("method").style.format(precision=3).background_gradient(
-        subset=["mean_gap", "mean_rank", "mean_time"], cmap=mscale(False)).background_gradient(
-        subset=["hit_rate", "wins"], cmap=mscale(True)), width="stretch")
+    st.dataframe(overall.set_index("method").style.format(precision=3)
+                 .background_gradient(subset=["mean_gap", "mean_rank", "mean_time"], cmap="RdYlGn_r")
+                 .background_gradient(subset=["hit_rate"], cmap="RdYlGn"), width="stretch")
 
     c1, c2 = st.columns(2)
-    order = overall.method.tolist()
     with c1:
         st.subheader("Gap distribution over graphs")
-        fig = px.box(gm, x="mean_gap", y="method", points="all", hover_name="graph",
-                     hover_data=["N", "density", "gtype"], category_orders={"method": order},
-                     labels={"mean_gap": "gap to reference (%)"})
-        fig.update_layout(height=60 + 28 * len(order))
+        fig = px.box(gm, x="gap", y="method", points="all", hover_name="graph", hover_data=["N", "density", "gtype"],
+                     category_orders={"method": order}, labels={"gap": "gap to reference (%)"})
+        fig.update_layout(height=80 + 28 * len(order))
         show(fig)
     with c2:
         st.subheader("Quality vs time")
-        s = gm.groupby("method").agg(time=("ttime", "mean"), gap=("mean_gap", "mean"),
-                                     hit=("hit_rate", "mean")).reset_index()
+        s = gm.groupby("method").agg(time=("time", "mean"), gap=("gap", "mean"), hit=("hit_rate", "mean")).reset_index()
         s["warm"] = s.method.str.startswith("Warm ")
-        fig = px.scatter(s, x="time", y="gap", text=s.method.map(ar.abbr), symbol="warm", color="hit",
-                         log_x=True, color_continuous_scale=pscale(True), hover_name="method",
+        fig = px.scatter(s, x="time", y="gap", text=s.method.map(abbr), symbol="warm", color="hit", log_x=True,
+                         color_continuous_scale="RdYlGn", hover_name="method",
                          labels={"time": "mean time incl. GW prep (s, log)", "gap": "mean gap (%)"})
         fig.update_traces(textposition="top center", marker_size=11)
-        fig.update_layout(height=60 + 28 * len(order))
+        fig.update_layout(height=80 + 28 * len(order))
         show(fig)
 
     st.subheader("Heatmap: method x group")
     h1, h2 = st.columns(2)
-    metric = h1.selectbox("Metric", ["mean_gap", "mean_gap_ub", "hit_rate", "ttime", "rank", "cv", "best_run_gap"])
-    by = h2.selectbox("Group by", ["gtype", "size_class", "dens_class", "N", "density"])
-    p = ar.pivot(gm, by, metric).reindex(order)
-    good_high = metric == "hit_rate"
-    fig = px.imshow(p, text_auto=".2f", aspect="auto", labels=dict(color=metric),
-                    color_continuous_scale=pscale(good_high))
+    metric = h1.selectbox("Metric", ["gap", "hit_rate", "std_gap", "time", "rank"])
+    by = h2.selectbox("Group by", ["gtype", "N", "density"])
+    p = gm.pivot_table(index="method", columns=by, values=metric, aggfunc="mean").reindex(order)
+    fig = px.imshow(p, text_auto=".2f", aspect="auto",
+                    color_continuous_scale="RdYlGn" if metric == "hit_rate" else "RdYlGn_r")
     fig.update_xaxes(type="category")
-    fig.update_layout(height=80 + 32 * len(order))
+    fig.update_layout(height=100 + 32 * len(order))
     show(fig)
 
     st.subheader("Scaling")
-    x = st.selectbox("x axis", ["N", "density", "E", "avg_deg"])
-    y = st.selectbox("y axis", ["mean_gap", "ttime", "hit_rate", "cv"])
-    a = gm.groupby(["method", x]).agg(v=(y, "mean")).reset_index()
-    fig = px.line(a, x=x, y="v", color="method", markers=True, log_x=True, log_y=(y == "ttime"),
-                  labels={"v": y}, category_orders={"method": order})
-    show(fig)
+    x = st.selectbox("x axis", ["N", "density"])
+    y = st.selectbox("y axis", ["gap", "time", "hit_rate", "std_gap"])
+    a = gm.groupby(["method", x])[y].mean().reset_index()
+    show(px.line(a, x=x, y=y, color="method", markers=True, log_x=True, log_y=(y == "time"),
+                 category_orders={"method": order}))
 
-# --------------------------------------------------------------------------- single graph
+# ------------------------------------------------------------------ single graph
 with tab_g:
-    glist = (gm.drop_duplicates("graph").sort_values(["gtype", "N", "density", "graph"]).graph.tolist())
-    c1, c2 = st.columns([3, 1])
-    g = c1.selectbox("Graph", glist)
-    if c2.button("Random graph"):
-        g = glist[np.random.randint(len(glist))]
-        st.write(f"Random pick: **{g}**")
+    glist = gm.drop_duplicates("graph").sort_values(["gtype", "N", "density", "graph"]).graph.tolist()
+    g = st.selectbox("Graph", glist)
     gr = fdf[fdf.graph == g]
     info = gr.iloc[0]
-    m = st.columns(7)
+    m = st.columns(5)
     m[0].metric("Type", info.gtype)
     m[1].metric("N", int(info.N))
-    m[2].metric("E", int(info.E))
-    m[3].metric("Density", f"{info.density:.3f}")
-    m[4].metric("Avg degree", f"{info.avg_deg:.1f}")
-    m[5].metric("Reference", f"{info.ref:.0f}", help=f"status: {info.status}")
-    m[6].metric("Upper bound", f"{info.ub:.0f}" if pd.notna(info.ub) else "n/a",
-                help="low bound: " + (f"{info.low:.0f}" if pd.notna(info.low) else "n/a"))
-    st.caption(f"Bound status: **{info.status}** (optimal = proven by MIP; no_bounds = not proven, reference is the best solution known, the MIP upper bound is only a loose cap)")
+    m[2].metric("Density", f"{info.density:.3f}")
+    m[3].metric("Reference", f"{info.ref:.0f}")
+    m[4].metric("Optimum proven", "yes" if info.proven else "no",
+                help="no = the reference is the best known solution")
 
-    gg = gm[gm.graph == g].sort_values("mean_gap")
+    gg = gm[gm.graph == g].sort_values("gap")
     st.subheader("Every trial of every method")
-    o1, o2, o3 = st.columns(3)
+    o1, o2 = st.columns(2)
     by_cfg = o1.checkbox("Colour by config", False)
-    show_ub = o2.checkbox("Include upper bound in axis", False)
-    xaxis = o3.radio("x axis", ["weight", "gap (%)"], horizontal=True)
-    xcol = "weight" if xaxis == "weight" else "gap"
-    fig = px.strip(gr, x=xcol, y="method", color="config" if by_cfg else None,
-                   hover_data=["config", "trial", "seed", "weight", "gap", "time_s"],
+    xaxis = o2.radio("x axis", ["weight", "gap"], horizontal=True)
+    hover = [c for c in ["config", "weight", "gap", "time_s", "seed", "trial"] if c in gr.columns]
+    fig = px.strip(gr, x=xaxis, y="method", color="config" if by_cfg else None, hover_data=hover,
                    category_orders={"method": gg.method.tolist()})
     fig.update_traces(marker=dict(size=9, opacity=.75))
-    if xcol == "weight":
-        fig.add_vline(x=info.ref, line_dash="dash", line_color="green", annotation_text="reference")
-        if show_ub and pd.notna(info.ub):
-            fig.add_vline(x=info.ub, line_dash="dot", line_color="red", annotation_text="upper bound")
-    else:
-        fig.add_vline(x=0, line_dash="dash", line_color="green")
-    fig.update_layout(height=140 + 34 * gg.shape[0], showlegend=by_cfg)
+    fig.add_vline(x=info.ref if xaxis == "weight" else 0, line_dash="dash", line_color="green")
+    fig.update_layout(height=140 + 34 * len(gg), showlegend=by_cfg)
     show(fig)
 
-    l, r = st.columns(2)
-    with l:
-        st.subheader("Per method")
-        st.dataframe(gg[["method", "mean_gap", "best_run_gap", "mean_gap_ub", "hit_rate", "cv", "time", "ttime", "rank"]]
-                     .set_index("method").style.format(precision=3).background_gradient(
-            subset=["mean_gap"], cmap=mscale(False)), width="stretch")
-    with r:
-        st.subheader("Mean gap vs time")
-        fig = px.scatter(gg, x="ttime", y="mean_gap", text=gg.method.map(ar.abbr), log_x=True,
-                         color="hit_rate", color_continuous_scale=pscale(True), hover_name="method")
-        fig.update_traces(textposition="top center", marker_size=10)
-        show(fig)
-
+    st.subheader("Per method")
+    st.dataframe(gg[["method", "gap", "std_gap", "hit_rate", "time", "rank"]].set_index("method")
+                 .style.format(precision=3).background_gradient(subset=["gap"], cmap="RdYlGn_r"), width="stretch")
     st.subheader("Per method x config")
     pc = gr.groupby(["method", "config"]).agg(
-        trials=("trial", "size"), mean_w=("weight", "mean"), best_w=("weight", "max"), worst_w=("weight", "min"),
-        std_w=("weight", "std"), mean_gap=("gap", "mean"), hit=("hit", "mean"), time=("time_s", "mean")).reset_index()
+        runs=("weight", "size"), mean_w=("weight", "mean"), best_w=("weight", "max"), worst_w=("weight", "min"),
+        mean_gap=("gap", "mean"), hit=("hit", "mean"), time=("time_s", "mean")).reset_index()
     st.dataframe(pc.sort_values("mean_gap").style.format(precision=3), width="stretch", hide_index=True)
 
-# --------------------------------------------------------------------------- method vs method
+# ------------------------------------------------------------------ method vs method
 with tab_cmp:
     ms_ = sorted(gm.method.unique())
     if len(ms_) < 2:
-        st.info("Need at least two methods selected.")
+        st.info("Select at least two methods.")
     else:
         c1, c2, c3 = st.columns(3)
         A = c1.selectbox("Method A", ms_, index=0)
         B = c2.selectbox("Method B", ms_, index=1)
-        colby = c3.selectbox("Colour by", ["gtype", "size_class", "dens_class", "N"])
-        piv = gm.pivot_table(index=["graph", "gtype", "N", "density", "size_class", "dens_class"],
-                             columns="method", values="mean_gap").reset_index()
+        colby = c3.selectbox("Colour by", ["gtype", "N", "density"])
+        piv = gm.pivot_table(index=["graph", "gtype", "N", "density"], columns="method", values="gap").reset_index()
         piv = piv.dropna(subset=[A, B])
         piv["diff"] = piv[A] - piv[B]
         lim = max(piv[A].max(), piv[B].max()) * 1.05
         fig = px.scatter(piv, x=A, y=B, color=piv[colby].astype(str), hover_name="graph",
-                         hover_data=["N", "density", "diff"], labels={A: f"{A} gap (%)", B: f"{B} gap (%)"})
+                         hover_data=["N", "density", "diff"])
         fig.add_trace(go.Scatter(x=[0, lim], y=[0, lim], mode="lines", line=dict(color="gray", dash="dash"),
                                  showlegend=False))
         fig.update_layout(height=550)
         show(fig)
         st.caption("Points BELOW the diagonal: B is better (smaller gap). ABOVE: A is better.")
-        a_w = (piv["diff"] < -1e-12).mean()
-        b_w = (piv["diff"] > 1e-12).mean()
-        st.write(f"**{A}** better on {a_w:.0%} of graphs, **{B}** better on {b_w:.0%}, tied on {1 - a_w - b_w:.0%} "
+        a_w, b_w = (piv["diff"] < -1e-12).mean(), (piv["diff"] > 1e-12).mean()
+        st.write(f"**{A}** is better on {a_w:.0%} of graphs, **{B}** on {b_w:.0%}, tied on {1 - a_w - b_w:.0%} "
                  f"({len(piv)} graphs). Mean difference A-B: {piv['diff'].mean():.3f} pp.")
+        try:
+            from scipy.stats import wilcoxon
+            if (piv["diff"].abs() > 1e-12).any() and len(piv) >= 3:
+                st.write(f"Paired Wilcoxon signed-rank test for this pair: p = {wilcoxon(piv[A], piv[B]).pvalue:.3g} "
+                         "(uncorrected; for many methods use the Statistical tests tab).")
+        except (ImportError, ValueError):
+            pass
         x1, x2 = st.columns(2)
-        x1.markdown(f"**Where {A} is best relative to {B}**")
+        x1.markdown(f"**Where {A} beats {B} the most**")
         x1.dataframe(piv.nsmallest(10, "diff")[["graph", A, B, "diff"]], hide_index=True)
-        x2.markdown(f"**Where {B} is best relative to {A}**")
+        x2.markdown(f"**Where {B} beats {A} the most**")
         x2.dataframe(piv.nlargest(10, "diff")[["graph", A, B, "diff"]], hide_index=True)
 
-# --------------------------------------------------------------------------- warm vs cold
+# ------------------------------------------------------------------ warm vs cold
 with tab_wc:
-    wc = ar.warm_vs_cold(ar.per_graph_method(df[df.graph.isin(fdf.graph.unique())]))
-    if wc.empty:
+    sub = df[df.graph.isin(fdf.graph.unique())]
+    if not (sub.is_warm.any() and (~sub.is_warm).any()):
         st.info("Need both warm and cold runs in the loaded CSVs.")
     else:
-        by = st.selectbox("Group by", ["ALL", "gtype", "size_class", "dens_class"])
-        w = wc[wc["by"] == by]
-        mt = st.selectbox("Metric", ["mean_gain_pp", "warm_better_frac", "mean_extra_time_s",
-                                      "mean_gap_cold", "mean_gap_warm", "hit_cold", "hit_warm"])
-        fig = px.bar(w, x="base_method", y=mt, color="group" if by != "ALL" else None, barmode="group",
-                     hover_data=["graphs"])
-        show(fig)
-        st.caption("mean_gain_pp > 0: warm start reduces the gap (percentage points). Time includes the GW prep.")
-        st.dataframe(w.drop(columns=["by"]).style.format(precision=3), hide_index=True, width="stretch")
+        try:
+            wc = ar.warm_vs_cold(ar.per_graph_method(sub))
+        except ImportError:
+            st.error("scipy is required (pip install scipy).")
+            st.stop()
+        mt = st.selectbox("Metric", ["gain_pp", "warm_better_frac", "extra_time_s", "gap_cold", "gap_warm",
+                                     "hit_cold", "hit_warm"])
+        show(px.bar(wc, x="method", y=mt, hover_data=["graphs", "p_holm"]))
+        st.caption("gain_pp > 0: warm start reduces the gap (percentage points). Time includes the GW prep. "
+                   "p_holm: paired Wilcoxon over graphs, Holm-corrected across algorithms (and splits).")
+        st.dataframe(wc.style.format(precision=3), hide_index=True, width="stretch")
 
-# --------------------------------------------------------------------------- raw
+# ------------------------------------------------------------------ tests
+with tab_st:
+    st.subheader("Friedman test + Nemenyi critical difference")
+    st.caption("Blocks = graphs, treatments = methods, value = per-graph mean gap. Only graphs on which ALL selected "
+               "methods ran are used. Friedman: are there any differences at all? Nemenyi: methods whose average "
+               "ranks differ by more than CD differ significantly. The graphs are a designed set, not a random "
+               "sample, so treat p-values as descriptive.")
+    alpha = st.slider("Significance level alpha", 0.001, 0.100, 0.05, 0.001, format="%.3f")
+    try:
+        res = run_tests(gm, alpha)
+    except ImportError:
+        res = None
+        st.error("scipy is required (pip install scipy).")
+    if res is None:
+        st.info("Need at least 3 methods and 3 graphs with complete results.")
+    else:
+        k = st.columns(5)
+        k[0].metric("Graphs", res["n"])
+        k[1].metric("Methods", res["k"])
+        k[2].metric("chi2", f"{res['chi2']:.2f}", help=f"df = {res['k'] - 1}")
+        k[3].metric("Friedman p", f"{res['p']:.3g}")
+        k[4].metric("CD", f"{res['cd']:.3f}")
+        if res["p"] >= alpha:
+            st.warning("No evidence of differences between methods - do not interpret the ranks.")
+        rk = res["ranks"]
+        best = rk["avg_rank"].iloc[0]
+        fig = px.bar(rk, x="avg_rank", y="method", orientation="h", hover_data=["mean_gap"],
+                     color="indistinguishable_from_best", category_orders={"method": rk.method.tolist()},
+                     labels={"avg_rank": "average rank (lower = better)"})
+        fig.add_vline(x=best + res["cd"], line_dash="dash", line_color="red",
+                      annotation_text=f"best + CD = {best + res['cd']:.2f}")
+        fig.update_layout(height=140 + 28 * len(rk))
+        show(fig)
+        st.caption("Methods left of the red line (colour 'True') are not significantly different from the best one.")
+        st.dataframe(rk.style.format(precision=3), hide_index=True, width="stretch")
+        st.download_button("Download ranks (CSV)", rk.to_csv(index=False), "friedman_ranks.csv", "text/csv")
+
+# ------------------------------------------------------------------ raw
 with tab_raw:
     lvl = st.radio("Level", ["per graph x method", "individual runs"], horizontal=True)
     t = gm if lvl.startswith("per") else fdf.drop(columns=["key"])

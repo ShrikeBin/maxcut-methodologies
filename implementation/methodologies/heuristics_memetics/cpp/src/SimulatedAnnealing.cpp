@@ -43,6 +43,7 @@ SAResult simulated_annealing(
             double delta = state.flip_delta(v);
 
             // Metropolis Criterion for MaxCut
+            // P(accept worse) = e^(delta / temp) (for delta < 0 it is in [0,1])
             if (delta > 0.0 || dist_real(rng) < std::exp(delta / temp)) {
                 state.flip(v);
                 current_weight += delta;

@@ -48,17 +48,17 @@ CONFIGS = {
         {"mode": hm.LocalSearchMode.KERNIGHAN_LIN},
     ],
     "TabuSearch": [
-        {"max_iterations": 100000, "tabu_tenure": 25, "mode": hm.TabuMode.SHORT_TERM_ONLY},
-        {"max_iterations": 100000, "tabu_tenure": 50, "mode": hm.TabuMode.SHORT_TERM_ONLY},
+        {"max_iterations": 1_000_000, "tabu_tenure": 25, "mode": hm.TabuMode.SHORT_TERM_ONLY},
+        {"max_iterations": 1_000_000, "tabu_tenure": 50, "mode": hm.TabuMode.SHORT_TERM_ONLY},
 
-        {"max_iterations": 100000, "tabu_tenure": 15, "mode": hm.TabuMode.SHORT_AND_LONG_TERM},
-        {"max_iterations": 100000, "tabu_tenure": 25, "mode": hm.TabuMode.SHORT_AND_LONG_TERM},
+        {"max_iterations": 1_000_000, "tabu_tenure": 15, "mode": hm.TabuMode.SHORT_AND_LONG_TERM},
+        {"max_iterations": 1_000_000, "tabu_tenure": 25, "mode": hm.TabuMode.SHORT_AND_LONG_TERM},
     ],
     "Simulated Annealing": [
-        {"max_iterations": 5000000, "cooling_rate": 0.999, "initial_temp": 25},
-        {"max_iterations": 5000000, "cooling_rate": 0.9995, "initial_temp": 25},
-        {"max_iterations": 5000000, "cooling_rate": 0.999, "initial_temp": 5},
-        {"max_iterations": 5000000, "cooling_rate": 0.9995, "initial_temp": 5},
+        {"max_iterations": 5_000_000, "cooling_rate": 0.999, "initial_temp": 25},
+        {"max_iterations": 5_000_000, "cooling_rate": 0.9995, "initial_temp": 25},
+        {"max_iterations": 5_000_000, "cooling_rate": 0.999, "initial_temp": 5},
+        {"max_iterations": 5_000_000, "cooling_rate": 0.9995, "initial_temp": 5},
     ],
     "VNS": [
         {"k_max": 8, "max_iterations": 700},
@@ -107,7 +107,7 @@ WARM_CONFIGS = {
 
 TRIALS_PER_ALGO = {
     "LocalSearch": 25,
-    "TabuSearch": 25,
+    "TabuSearch": 10,
     "Simulated Annealing": 15,
     "VNS": 5,
     "GRASP": 10,
@@ -117,7 +117,7 @@ TRIALS_PER_ALGO = {
     "Island Genetic Memetic": 5,
 
     "Warm LocalSearch": 25,
-    "Warm TabuSearch": 25,
+    "Warm TabuSearch": 10,
     "Warm Simulated Annealing": 15,
     "Warm VNS": 5,
     "Warm Genetic": 5,

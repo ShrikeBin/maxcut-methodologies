@@ -41,27 +41,29 @@ def ensure_cpp_library_built():
             sys.exit(1)
 
 
-
 # -- CONFIG --
+SEED = 42
 
 DO_FANCY = True
 TOP_AMOUNT = 99
+
+PRINT_PARTITION = False
+DRAW_BEST = False
 
 RUN_BASIC = True
 
 RUN_WARM = True
 GOEMANS_VERBOSE = True
 
-RUN_MIP = True
+RUN_MIP = False
 MIP_TIME_LIMIT = 1800
 MIP_VERBOSE = True
 MIP_CALLBACK = [0.30, 0.20, 0.15, 0.12, 0.08, 0.05, 0.03, 0.01]
 
 
-
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python run_all.py <path_or_glob_pattern>")
+        print("Usage: python run_demo.py <path_or_glob_pattern>")
         sys.exit(1)
 
     ensure_cpp_library_built()
@@ -118,8 +120,12 @@ if __name__ == "__main__":
                     global best_result
                     if res.cut_weight > best_result.cut_weight:
                         best_result = res
-                    
-                    p_str = res.clear_partition()
+
+                    if PRINT_PARTITION:
+                        p_str = res
+                    else:
+                        p_str = res.clear_partition()
+                        
                     results_tracker.append({
                         "tag": tag,
                         "weight": res.cut_weight,
@@ -131,28 +137,29 @@ if __name__ == "__main__":
                     print(p_str)
                     return res
 
-                # if RUN_BASIC:
-                #     # --- Simple Randoms (C++) ---
-                #     run_and_track("Randomized 0.5", cpplibax.randomized_half, graph, TRIALS=2000)
-                #     run_and_track("Randomized Greedy Edges", cpplibax.randomized_greedy_edges, graph, TRIALS=1000)
-                #     run_and_track("Randomized Greedy Vertices", cpplibax.randomized_greedy_vertices, graph, TRIALS=1000)
+                if RUN_BASIC:
+                    # --- Simple Randoms (C++) ---
+                    run_and_track("Randomized 0.5", cpplibax.randomized_half, graph, TRIALS=5000)
+                    run_and_track("Randomized Greedy Edges", cpplibax.randomized_greedy_edges, graph, TRIALS=2500)
+                    run_and_track("Randomized Greedy Vertices", cpplibax.randomized_greedy_vertices, graph, TRIALS=2500)
 
-                #     # --- Heuristics (C++) ---
-                #     run_and_track("Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP)
-                #     run_and_track("Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3)
-                #     run_and_track("Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN)
-                #     run_and_track("Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, max_iterations=500000, cooling_rate=0.995, initial_temp=5)
+                    # --- Heuristics (C++) ---
+                    run_and_track("Local Search [Naive]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP)
+                    run_and_track("Local Search [K-Flip]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.K_FLIP, k=2)
+                    run_and_track("Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN)
+                    run_and_track("Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=SEED, max_iterations=5000000, cooling_rate=0.9995, initial_temp=5)
 
-                #     # --- Advanced Metaheuristics (C++) ---
-                #     run_and_track("Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY)
-                #     run_and_track("Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM)
-                #     run_and_track("Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, k_max=2, max_iterations=100)
-                #     run_and_track("GRASP Search", cpplibhm.grasp_search, graph, seed=42, max_iterations=1000, alpha=0.3)
+                    # --- Advanced Metaheuristics (C++) ---
+                    run_and_track("Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=SEED, max_iterations=1000000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY)
+                    run_and_track("Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=SEED, max_iterations=1000000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM)
+                    run_and_track("Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=SEED, k_max=8, max_iterations=700)
+                    run_and_track("GRASP", cpplibhm.grasp_search, graph, seed=SEED, max_iterations=125, alpha=0.5)
+                    run_and_track("GRAPS+PR", cpplibhm.grasp_pr_search, graph, seed=SEED, max_iterations=1250, alpha = 0.7, elite_size=18)
 
-                #     # --- Evolutionary & Memetic Algorithms (C++) ---
-                #     run_and_track("Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7)
-                #     run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7)
-                #     run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5)
+                    # --- Evolutionary & Memetic Algorithms (C++) ---
+                    run_and_track("Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=SEED, population_size=200, generations=1500, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.9)
+                    run_and_track("Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=SEED, population_size=50, generations=50, mutation_rate=0.01, tournament_k=5, crossover_prob=0.7)
+                    run_and_track("Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=SEED, population_size=160, generations=70, migration_interval=10, mutation_rate=-1.0, tournament_k=2)
                 
                 if RUN_WARM:
                     # --- Approximation (SDP) ---
@@ -163,10 +170,14 @@ if __name__ == "__main__":
                     )
                     print(gw_params)
 
-                    warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=200, SOLVE_VERBOSE=GOEMANS_VERBOSE)
+                    warmResult = aprx.goemans_williamson(graph, RANDOM_SLICE_TRIALS=500, SOLVE_VERBOSE=GOEMANS_VERBOSE)[0]
                     gw_time = warmResult.execution_time
 
-                    gw_p_str = warmResult.clear_partition()
+                    if PRINT_PARTITION:
+                        gw_p_str = warmResult
+                    else:
+                        gw_p_str = warmResult.clear_partition()
+
                     results_tracker.append({
                         "tag": "Goemans-Williamson (SDP)",
                         "weight": warmResult.cut_weight,
@@ -176,50 +187,54 @@ if __name__ == "__main__":
                     })
                     print(gw_p_str)
 
-                #     # --- Warm-Started Heuristics (C++) [Includes GW prep time] --- 
-                #     run_and_track("Warm Local Search [Naive]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP, initial_result=warmResult, prep_time=gw_time)
-                #     run_and_track("Warm Local Search [K-Flip]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.K_FLIP, k=3, initial_result=warmResult, prep_time=gw_time)
-                #     run_and_track("Warm Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=42, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN, initial_result=warmResult, prep_time=gw_time)
-                #     run_and_track("Warm Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=42, initial_result=warmResult, max_iterations=500000, cooling_rate=0.995, initial_temp=5, prep_time=gw_time)
+                    # --- Warm-Started Heuristics (C++) [Includes GW prep time] --- 
+                    run_and_track("Warm Local Search [Naive]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.NAIVE_ONE_FLIP, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Local Search [K-Flip]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.K_FLIP, k=2, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Local Search [Kernighan-Lin]", cpplibhm.local_search, graph, seed=SEED, mode=cpplibhm.LocalSearchMode.KERNIGHAN_LIN, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Simulated Annealing", cpplibhm.simulated_annealing, graph, seed=SEED, max_iterations=5000000, cooling_rate=0.9995, initial_temp=5, initial_result=warmResult, prep_time=gw_time)
 
-                #     # --- Warm-Started Advanced Metaheuristics (C++) ---
-                #     run_and_track("Warm Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY, prep_time=gw_time)
-                #     run_and_track("Warm Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=42, initial_result=warmResult, max_iterations=25000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM, prep_time=gw_time)
-                #     run_and_track("Warm Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=42, initial_result=warmResult, k_max=2, max_iterations=100, prep_time=gw_time)
+                    # --- Warm-Started Advanced Metaheuristics (C++) ---
+                    run_and_track("Warm Tabu Search [Short-Term]", cpplibhm.tabu_search, graph, seed=SEED, max_iterations=1000000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_TERM_ONLY, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Tabu Search [Short & Long]", cpplibhm.tabu_search, graph, seed=SEED, max_iterations=1000000, tabu_tenure=25, mode=cpplibhm.TabuMode.SHORT_AND_LONG_TERM, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Variable Neighborhood Search", cpplibhm.variable_neighborhood_search, graph, seed=SEED, k_max=8, max_iterations=700, initial_result=warmResult, prep_time=gw_time)
 
-                #     # --- Warm-Started Evolutionary & Memetic Algorithms ---
-                #     run_and_track("Warm Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=42, initial_result=warmResult, population_size=200, generations=2000, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.7, prep_time=gw_time)
-                #     run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=50, generations=25, mutation_rate=-1.0, tournament_k=2, crossover_prob=0.7, prep_time=gw_time)
-                #     run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=42, initial_result=warmResult, population_size=120, generations=25, migration_interval=5, mutation_rate=-1.0, tournament_k=5, prep_time=gw_time)
-                
-                # # # --- Exact MIP (with gap checkpoints) ---
-                # if RUN_MIP:
-                #     def mip_checkpoint(res, gap):
-                #         pct = f"{gap * 100:.4f}%"
-                #         p_str = res.clear_partition()
+                    # --- Warm-Started Evolutionary & Memetic Algorithms ---
+                    run_and_track("Warm Genetic Algorithm", cpplibhm.genetic_algorithm, graph, seed=SEED, population_size=200, generations=1500, mutation_rate=-1.0, tournament_k=5, crossover_prob=0.9, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Genetic Algorithm + LS memetic", cpplibhm.genetic_ls_algorithm, graph, seed=SEED, population_size=50, generations=50, mutation_rate=0.01, tournament_k=5, crossover_prob=0.7, initial_result=warmResult, prep_time=gw_time)
+                    run_and_track("Warm Island Genetic Algorithm + LS memetic", cpplibhm.island_ls_algorithm, graph, seed=SEED, population_size=160, generations=70, migration_interval=10, mutation_rate=-1.0, tournament_k=2, initial_result=warmResult, prep_time=gw_time)
 
-                #         global best_result
-                #         if res.cut_weight > best_result.cut_weight:
-                #             best_result = res
+                # # --- Exact MIP (with gap checkpoints) ---
+                if RUN_MIP:
+                    def mip_checkpoint(res, gap):
+                        pct = f"{gap * 100:.4f}%"
 
-                #         results_tracker.append({
-                #             "tag": f"Exact MIP [checkpoint gap<={pct} ({res.cut_weight:.4f} : OPT : {res.cut_weight*(gap+1):.4f})]",
-                #             "weight": res.cut_weight,
-                #             "time": res.execution_time,
-                #             "edges": res.cut_edge_count,
-                #             "print_str": p_str
-                #         })
-                #         print(p_str)
+                        if PRINT_PARTITION:
+                            p_str = res
+                        else:
+                            p_str = res.clear_partition()
 
-                #     run_and_track(
-                #         "Exact MIP [final]",
-                #         mip.solve_with_partial_results,
-                #         graph,
-                #         SOLVE_VERBOSE=MIP_VERBOSE,
-                #         time_limit=MIP_TIME_LIMIT,
-                #         gap_checkpoints=MIP_CALLBACK,
-                #         on_checkpoint=mip_checkpoint,
-                #     )
+                        global best_result
+                        if res.cut_weight > best_result.cut_weight:
+                            best_result = res
+
+                        results_tracker.append({
+                            "tag": f"Exact MIP [checkpoint gap<={pct} ({res.cut_weight:.4f} : OPT : {res.cut_weight*(gap+1):.4f})]",
+                            "weight": res.cut_weight,
+                            "time": res.execution_time,
+                            "edges": res.cut_edge_count,
+                            "print_str": p_str
+                        })
+                        print(p_str)
+
+                    run_and_track(
+                        "Exact MIP [final]",
+                        mip.solve_with_partial_results,
+                        graph,
+                        SOLVE_VERBOSE=MIP_VERBOSE,
+                        time_limit=MIP_TIME_LIMIT,
+                        gap_checkpoints=MIP_CALLBACK,
+                        on_checkpoint=mip_checkpoint,
+                    )
 
                 # === FANCY PRINTING ===
                 print()
@@ -251,8 +266,9 @@ if __name__ == "__main__":
                 box_lines.append(f"{MAGENTA}╚════════════════════════════════════════════════════════════╝{RST}")
 
                 print("\n".join(box_lines))
-                # graph.draw(partition=best_result.partition)
-                # graph.draw_interactive(partition=best_result.partition)
+                if DRAW_BEST:
+                    graph.draw(partition=best_result.partition)
+                    graph.draw_interactive(partition=best_result.partition)
                 
             except Exception as e:
                 print(f"Error occurred: {e}")
