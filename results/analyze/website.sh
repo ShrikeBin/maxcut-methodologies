@@ -1,1 +1,0 @@
-streamlit run analyze_interactive.py -- ../classic/benchmark_results.csv --bounds-root ../../data/benchmarkGraphs/

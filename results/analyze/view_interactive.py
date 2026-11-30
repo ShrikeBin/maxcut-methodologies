@@ -1,14 +1,7 @@
-"""
-Simplified interactive explorer for benchmark_all.py results (builds on analyze_static.py, same folder).
-
-  pip install streamlit plotly pandas
-  streamlit run analyze_interactive_simple.py -- bench.csv bench_warm.csv --bounds-root <root>
-
-Tabs: Overview | Single graph | Method vs method | Warm vs cold | Raw data
-Sidebar (nothing is split or excluded by default): split algorithms by any config parameter (or by all of them),
-exclude configs, filter graphs / methods. All of it applies to every tab.
-"""
 import argparse
+import glob
+import os
+import re
 import sys
 
 import numpy as np
@@ -17,8 +10,188 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-import analyze_static as ar
+# ====================================================================== analysis library (inlined)
+NAME_RE = re.compile(r"N(\d+)_(.+?)_D(\d+)_E(\d+)(?:WG)?(?:_(\d+))?$", re.IGNORECASE)
+PARAM_RE = re.compile(r"([A-Za-z_][\w.\-]*)\s*=\s*([^\s,;|]+)")
+CONFIG_LABELS = {
+    "LocalSearch": {"mode=0": "1-flip", "mode=1": "K-Flip", "mode=2": "KN"},
+    "TabuSearch": {"mode=0": "Short-Term", "mode=1": "Short+Long-Term"},
+}
 
+
+def graph_key(s):
+    b = os.path.basename(str(s).strip().replace("\\", "/"))
+    return re.sub(r"\.graph$", "", b, flags=re.I).lower()
+
+
+def parse_name(key):
+    m = NAME_RE.match(key)
+    return (int(m[1]), m[2].lower(), int(m[3])) if m else None
+
+
+def config_params(config):
+    """'k=2,mode=1' -> {'k': '2', 'mode': '1'} (order of appearance kept)."""
+    return dict(PARAM_RE.findall(str(config)))
+
+
+def value_label(algo, key, val):
+    if key == "mode":
+        return CONFIG_LABELS.get(algo, {}).get(f"mode={val}", f"mode={val}")
+    return f"{key}={val}"
+
+
+def parse_split_specs(split_modes, split_params):
+    """-> {algo: [param names]} ('*' = all parameters). `--split-mode` is shorthand for splitting by `mode`."""
+    specs = {}
+    if split_modes is not None:
+        for a in (split_modes or list(CONFIG_LABELS)):
+            specs.setdefault(a, []).append("mode")
+    for s in split_params or []:
+        algo, _, keys = s.partition(":")
+        ks = [k.strip() for k in keys.split(",") if k.strip()] or ["*"]
+        specs.setdefault(algo.strip(), []).extend(ks)
+    return {a: list(dict.fromkeys(k)) for a, k in specs.items()}
+
+
+# ------------------------------------------------------------------ loading
+def load_bounds(root):
+    files = sorted(glob.glob(os.path.join(root, "**", "*bounds*.csv"), recursive=True))
+    if not files:
+        sys.exit(f"No *bounds*.csv under {root}")
+    frames = []
+    for f in files:
+        d = pd.read_csv(f)
+        d.columns = [c.strip().lower() for c in d.columns]
+        if not {"filename", "low", "up"} <= set(d.columns):
+            continue
+        d["key"] = d["filename"].map(graph_key)
+        d["opt"] = pd.to_numeric(d.get("opt", 0), errors="coerce").fillna(0).astype(int)
+        frames.append(d[["key", "low", "up", "opt"]])
+    b = pd.concat(frames, ignore_index=True)
+    return b.groupby("key", as_index=False).agg(low=("low", "max"), up=("up", "min"), opt=("opt", "max"))
+
+
+def load_results(paths, split_modes=None, exclude=None, split_params=None):
+    """split_modes: None = off, [] = algorithms from CONFIG_LABELS, else the named ones.
+    split_params: ["ALGO:P1,P2", "ALGO2:*", ...].  exclude: ["ALGO:REGEX", ...]."""
+    df = pd.concat([pd.read_csv(p) for p in paths], ignore_index=True)
+    df["weight"] = pd.to_numeric(df["weight"], errors="coerce")
+    df = df.dropna(subset=["weight"]).copy()
+    df["key"] = df["graph"].map(graph_key)
+    parsed = {k: parse_name(k) for k in df["key"].unique()}
+    df = df[df["key"].map(lambda k: parsed[k] is not None)].copy()
+    if df.empty:
+        sys.exit("No runs left after filtering by graph name")
+    df["is_warm"] = df["method"].str.startswith("Warm ")
+    df["algo"] = df["method"].str.replace(r"^Warm ", "", regex=True)      # algorithm without splitting suffix
+    df["base_method"] = df["algo"]
+
+    for spec in exclude or []:
+        algo, _, rx = spec.partition(":")
+        drop = (df["algo"] == algo.strip()) & df["config"].astype(str).str.contains(rx, regex=True)
+        print(f"Excluding {int(drop.sum())} run(s) of {algo.strip()} with config matching /{rx}/")
+        df = df[~drop].copy()
+
+    df["N"] = df["key"].map(lambda k: parsed[k][0])
+    df["gtype"] = df["key"].map(lambda k: parsed[k][1])
+    df["density"] = df["key"].map(lambda k: parsed[k][2] / 1000)   # D in the name = target density in per-mille
+
+    if split_params is not None and len(split_params) == 0:      # bare --split-param: every algorithm, all parameters
+        split_params = [f"{a}:*" for a in sorted(df["algo"].unique())]
+    specs = parse_split_specs(split_modes, split_params)
+    if specs:
+        params = df["config"].map(config_params)
+        suffix = pd.Series("", index=df.index)
+        for algo, keys in specs.items():
+            sel = df["algo"] == algo
+            if not sel.any():
+                print(f"[!] split: no such algorithm in the data: {algo!r}; available: {sorted(df['algo'].unique())}")
+                continue
+            ps = params[sel]
+            missing = [k for k in keys if k != "*" and not ps.map(lambda p, k=k: k in p).any()]
+            if missing:
+                print(f"[!] split: {algo}: no config has parameter(s) {missing}; "
+                      f"available: {sorted({k for p in ps for k in p})}")
+
+            def suf(p, algo=algo, keys=keys):
+                ks = list(p) if "*" in keys else [k for k in keys if k in p]
+                return " [" + ", ".join(value_label(algo, k, p[k]) for k in ks) + "]" if ks else ""
+
+            suffix.loc[sel] = ps.map(suf)
+        df["base_method"] = df["algo"] + suffix      # keeps warm-vs-cold pairing per split
+        df["method"] = np.where(df["is_warm"], "Warm ", "") + df["base_method"]
+        print(f"Split: {df['method'].nunique()} methods after splitting")
+        if df["method"].nunique() > 30:
+            print("[!] more than 30 methods - rankings and tests get hard to read; consider splitting fewer parameters")
+
+    prep = pd.to_numeric(df["gw_prep_s"], errors="coerce").fillna(0) if "gw_prep_s" in df else 0
+    df["time"] = df["time_s"] + prep
+    return df
+
+
+def attach_reference(df, b):
+    df = df.merge(b, on="key", how="left")
+    seen = df.groupby("key")["weight"].transform("max")
+    proven = df["opt"].fillna(0).eq(1)
+    df["proven"] = proven
+    df["ref"] = np.where(proven, df["low"], np.fmax(df["low"].fillna(-np.inf), seen))
+    df["gap"] = 100 * (df["ref"] - df["weight"]) / df["ref"]
+    df["ub"] = np.where(proven, df["low"], df["up"])
+    df["gap_ub"] = 100 * (df["ub"] - df["weight"]) / df["ub"]
+    df["hit"] = (df["weight"] >= df["ref"] - 1e-9).astype(float)
+    return df
+
+
+# ------------------------------------------------------------------ aggregation
+KEYS = ["graph", "gtype", "N", "density", "method", "base_method", "is_warm"]
+
+
+def per_graph_method(df):
+    cfg = df.groupby(KEYS + ["config"], dropna=False).agg(
+        gap=("gap", "mean"), gap_ub=("gap_ub", "mean"), std_gap=("gap", "std"), hit=("hit", "mean"),
+        time=("time", "mean")).reset_index()
+    gm = cfg.groupby(KEYS, dropna=False).agg(
+        gap=("gap", "mean"), gap_ub=("gap_ub", "mean"), std_gap=("std_gap", "mean"), hit_rate=("hit", "mean"),
+        time=("time", "mean")).reset_index()
+    gm["rank"] = gm.groupby("graph")["gap"].rank(method="average")
+    return gm
+
+
+def summarize(gm, by):
+    s = gm.groupby(by).agg(graphs=("graph", "nunique"), mean_gap=("gap", "mean"), mean_gap_ub=("gap_ub", "mean"),
+                           std_gap=("std_gap", "mean"),
+                           hit_rate=("hit_rate", "mean"), mean_rank=("rank", "mean"),
+                           mean_time=("time", "mean"), median_time=("time", "median")).reset_index()
+    return s.sort_values([c for c in by if c != "method"] + ["mean_gap"]).reset_index(drop=True)
+
+
+def bound_tightness(df):
+    """Per graph type: how many graphs have a proven optimum and how far the upper bound is above the reference
+    (100 * (ub - ref) / ub; 0 for proven optima). Tells how much the gap_ub of any method can be trusted."""
+    g = df.drop_duplicates("graph").copy()
+    g["bound_gap_pct"] = 100 * (g["ub"] - g["ref"]) / g["ub"]
+    return g.groupby("gtype").agg(graphs=("graph", "size"), proven=("proven", "sum"),
+                                  mean_bound_gap_pct=("bound_gap_pct", "mean"),
+                                  max_bound_gap_pct=("bound_gap_pct", "max")).reset_index()
+
+
+# ------------------------------------------------------------------ warm vs cold
+def warm_vs_cold(gm):
+    """Paired comparison of Warm X vs X on the same graphs (gain_pp = cold gap - warm gap; > 0 => warm is better)."""
+    w, c = gm[gm.is_warm], gm[~gm.is_warm]
+    m = w[["graph", "base_method", "gap", "time", "hit_rate"]].merge(
+        c[["graph", "base_method", "gap", "time", "hit_rate"]], on=["graph", "base_method"], suffixes=("_warm", "_cold"))
+    m["gain_pp"] = m["gap_cold"] - m["gap_warm"]
+    m["extra_time"] = m["time_warm"] - m["time_cold"]
+    out = m.groupby("base_method").agg(
+        graphs=("graph", "nunique"), gap_cold=("gap_cold", "mean"), gap_warm=("gap_warm", "mean"),
+        gain_pp=("gain_pp", "mean"), warm_better_frac=("gain_pp", lambda x: (x > 1e-12).mean()),
+        hit_cold=("hit_rate_cold", "mean"), hit_warm=("hit_rate_warm", "mean"),
+        extra_time_s=("extra_time", "mean")).reset_index()
+    return out.rename(columns={"base_method": "method"})
+
+
+# ====================================================================== app
 st.set_page_config(page_title="Max-Cut results explorer", layout="wide")
 
 
@@ -34,8 +207,8 @@ args = cli()
 
 @st.cache_data(show_spinner="Loading results and bounds...")
 def load(paths, root, split_params, exclude):
-    df = ar.attach_reference(ar.load_results(list(paths), None, list(exclude) or None, list(split_params) or None),
-                             ar.load_bounds(root))
+    df = attach_reference(load_results(list(paths), None, list(exclude) or None, list(split_params) or None),
+                             load_bounds(root))
     df["config"] = df["config"].astype(str)
     return df
 
@@ -66,7 +239,7 @@ params_by_algo = {}
 for algo, s in raw.groupby("algo"):
     keys = []
     for cfg in s["config"].unique():
-        keys += [k for k in ar.config_params(cfg) if k not in keys]
+        keys += [k for k in config_params(cfg) if k not in keys]
     if keys:
         params_by_algo[algo] = keys
 
@@ -110,7 +283,7 @@ fdf = df[df.gtype.isin(sel_type) & df.N.isin(sel_N) & df.density.isin(sel_D) & d
 if fdf.empty:
     st.warning("No runs match the filters.")
     st.stop()
-gm = ar.per_graph_method(fdf)
+gm = per_graph_method(fdf)
 n_bad = fdf.loc[fdf["weight"] > fdf["ub"] + 1e-6, "graph"].nunique()
 if n_bad:
     st.sidebar.warning(f"{n_bad} graph(s) have runs ABOVE the upper bound / proven optimum - check bounds vs graphs.")
@@ -123,7 +296,7 @@ tab_ov, tab_g, tab_cmp, tab_wc, tab_raw = st.tabs(
 
 # ------------------------------------------------------------------ overview
 with tab_ov:
-    overall = ar.summarize(gm, ["method"])
+    overall = summarize(gm, ["method"])
     order = overall.method.tolist()
     st.subheader("Leaderboard")
     st.dataframe(overall.set_index("method").style.format(precision=3)
@@ -173,7 +346,7 @@ with tab_ov:
     st.caption("gap_ub is the distance to the upper bound = optimum if proven, otherwise min(SDP bound, best MIP "
                "upper bound). bound_gap = 100*(ub - ref)/ub shows how loose that bound is for the selected graphs: "
                "a method's gap_ub can never be smaller than this when its gap is 0.")
-    st.dataframe(ar.bound_tightness(fdf).style.format(precision=2), hide_index=True, width="stretch")
+    st.dataframe(bound_tightness(fdf).style.format(precision=2), hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ single graph
 with tab_g:
@@ -253,7 +426,7 @@ with tab_wc:
     if not (sub.is_warm.any() and (~sub.is_warm).any()):
         st.info("Need both warm and cold runs in the loaded CSVs.")
     else:
-        wc = ar.warm_vs_cold(ar.per_graph_method(sub))
+        wc = warm_vs_cold(per_graph_method(sub))
         mt = st.selectbox("Metric", ["gain_pp", "warm_better_frac", "extra_time_s", "gap_cold", "gap_warm",
                                      "hit_cold", "hit_warm"])
         show(px.bar(wc, x="method", y=mt, hover_data=["graphs"]))

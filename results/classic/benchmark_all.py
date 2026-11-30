@@ -23,19 +23,11 @@ import sys
 import time
 import traceback
 from datetime import datetime
-
-try:
-  from tqdm import tqdm
-except ImportError:
-  tqdm = None
-
+from tqdm import tqdm
 from implementation.util.python.Graph import Graph
 import implementation.methodologies.heuristics_memetics.python.cpplib_heuristics_memetics as hm
+from implementation.methodologies.approximations.python.Approximate import goemans_williamson
 
-try:
-  from implementation.methodologies.approximations.python.Approximate import goemans_williamson
-except ImportError:
-  goemans_williamson = None
 
 # ===================================================================================================
 # Elite Parameter Sets

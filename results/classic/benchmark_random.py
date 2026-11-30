@@ -30,11 +30,7 @@ import sys
 import time
 import traceback
 from datetime import datetime
-
-try:
-  from tqdm import tqdm
-except ImportError:
-  tqdm = None
+from tqdm import tqdm
 
 from implementation.util.python.Graph import Graph
 import implementation.methodologies.approximations.python.cpplib_approximations as cpplibax
