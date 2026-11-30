@@ -1,12 +1,12 @@
 """
-Simplified interactive explorer for benchmark_all.py results (builds on analyze_results_simple.py, same folder).
+Simplified interactive explorer for benchmark_all.py results (builds on analyze_static.py, same folder).
 
-  pip install streamlit plotly scipy
+  pip install streamlit plotly pandas
   streamlit run analyze_interactive_simple.py -- bench.csv bench_warm.csv --bounds-root <root>
 
-Tabs: Overview | Single graph | Method vs method | Warm vs cold | Statistical tests | Raw data
+Tabs: Overview | Single graph | Method vs method | Warm vs cold | Raw data
 Sidebar (nothing is split or excluded by default): split algorithms by any config parameter (or by all of them),
-exclude configs, filter graphs / methods. All of it applies to every tab, including the statistical tests.
+exclude configs, filter graphs / methods. All of it applies to every tab.
 """
 import argparse
 import sys
@@ -38,11 +38,6 @@ def load(paths, root, split_params, exclude):
                              ar.load_bounds(root))
     df["config"] = df["config"].astype(str)
     return df
-
-
-@st.cache_data(show_spinner="Running Friedman + Nemenyi...")
-def run_tests(gm, alpha):
-    return ar.friedman_nemenyi(gm, alpha)
 
 
 def show(fig):
@@ -123,8 +118,8 @@ st.sidebar.caption(f"{len(fdf)} runs | {fdf.graph.nunique()} graphs | {fdf.metho
 st.sidebar.caption("Gap is measured against the reference computed from all non-excluded runs (before filtering). "
                    "Ranks are computed among the currently selected methods only.")
 
-tab_ov, tab_g, tab_cmp, tab_wc, tab_st, tab_raw = st.tabs(
-    ["Overview", "Single graph", "Method vs method", "Warm vs cold", "Statistical tests", "Raw data"])
+tab_ov, tab_g, tab_cmp, tab_wc, tab_raw = st.tabs(
+    ["Overview", "Single graph", "Method vs method", "Warm vs cold", "Raw data"])
 
 # ------------------------------------------------------------------ overview
 with tab_ov:
@@ -246,13 +241,6 @@ with tab_cmp:
         a_w, b_w = (piv["diff"] < -1e-12).mean(), (piv["diff"] > 1e-12).mean()
         st.write(f"**{A}** is better on {a_w:.0%} of graphs, **{B}** on {b_w:.0%}, tied on {1 - a_w - b_w:.0%} "
                  f"({len(piv)} graphs). Mean difference A-B: {piv['diff'].mean():.3f} pp.")
-        try:
-            from scipy.stats import wilcoxon
-            if (piv["diff"].abs() > 1e-12).any() and len(piv) >= 3:
-                st.write(f"Paired Wilcoxon signed-rank test for this pair: p = {wilcoxon(piv[A], piv[B]).pvalue:.3g} "
-                         "(uncorrected; for many methods use the Statistical tests tab).")
-        except (ImportError, ValueError):
-            pass
         x1, x2 = st.columns(2)
         x1.markdown(f"**Where {A} beats {B} the most**")
         x1.dataframe(piv.nsmallest(10, "diff")[["graph", A, B, "diff"]], hide_index=True)
@@ -265,54 +253,13 @@ with tab_wc:
     if not (sub.is_warm.any() and (~sub.is_warm).any()):
         st.info("Need both warm and cold runs in the loaded CSVs.")
     else:
-        try:
-            wc = ar.warm_vs_cold(ar.per_graph_method(sub))
-        except ImportError:
-            st.error("scipy is required (pip install scipy).")
-            st.stop()
+        wc = ar.warm_vs_cold(ar.per_graph_method(sub))
         mt = st.selectbox("Metric", ["gain_pp", "warm_better_frac", "extra_time_s", "gap_cold", "gap_warm",
                                      "hit_cold", "hit_warm"])
-        show(px.bar(wc, x="method", y=mt, hover_data=["graphs", "p_holm"]))
-        st.caption("gain_pp > 0: warm start reduces the gap (percentage points). Time includes the GW prep. "
-                   "p_holm: paired Wilcoxon over graphs, Holm-corrected across algorithms (and splits).")
+        show(px.bar(wc, x="method", y=mt, hover_data=["graphs"]))
+        st.caption("gain_pp > 0: warm start reduces the gap (percentage points), averaged over the same graphs. "
+                   "Time includes the GW prep.")
         st.dataframe(wc.style.format(precision=3), hide_index=True, width="stretch")
-
-# ------------------------------------------------------------------ tests
-with tab_st:
-    st.subheader("Friedman test + Nemenyi critical difference")
-    st.caption("Blocks = graphs, treatments = methods, value = per-graph mean gap. Only graphs on which ALL selected "
-               "methods ran are used. Friedman: are there any differences at all? Nemenyi: methods whose average "
-               "ranks differ by more than CD differ significantly. The graphs are a designed set, not a random "
-               "sample, so treat p-values as descriptive.")
-    alpha = st.slider("Significance level alpha", 0.001, 0.100, 0.05, 0.001, format="%.3f")
-    try:
-        res = run_tests(gm, alpha)
-    except ImportError:
-        res = None
-        st.error("scipy is required (pip install scipy).")
-    if res is None:
-        st.info("Need at least 3 methods and 3 graphs with complete results.")
-    else:
-        k = st.columns(5)
-        k[0].metric("Graphs", res["n"])
-        k[1].metric("Methods", res["k"])
-        k[2].metric("chi2", f"{res['chi2']:.2f}", help=f"df = {res['k'] - 1}")
-        k[3].metric("Friedman p", f"{res['p']:.3g}")
-        k[4].metric("CD", f"{res['cd']:.3f}")
-        if res["p"] >= alpha:
-            st.warning("No evidence of differences between methods - do not interpret the ranks.")
-        rk = res["ranks"]
-        best = rk["avg_rank"].iloc[0]
-        fig = px.bar(rk, x="avg_rank", y="method", orientation="h", hover_data=["mean_gap"],
-                     color="indistinguishable_from_best", category_orders={"method": rk.method.tolist()},
-                     labels={"avg_rank": "average rank (lower = better)"})
-        fig.add_vline(x=best + res["cd"], line_dash="dash", line_color="red",
-                      annotation_text=f"best + CD = {best + res['cd']:.2f}")
-        fig.update_layout(height=140 + 28 * len(rk))
-        show(fig)
-        st.caption("Methods left of the red line (colour 'True') are not significantly different from the best one.")
-        st.dataframe(rk.style.format(precision=3), hide_index=True, width="stretch")
-        st.download_button("Download ranks (CSV)", rk.to_csv(index=False), "friedman_ranks.csv", "text/csv")
 
 # ------------------------------------------------------------------ raw
 with tab_raw:

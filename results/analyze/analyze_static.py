@@ -13,10 +13,8 @@ Metrics (per graph x method; first averaged over repetitions, then over configur
   time     = run time [s] (Warm variants include the Goemans-Williamson preparation)
   rank     = rank of the method on the graph by mean gap (1 = best, ties get the average rank)
 
-Statistical tests (separately for the cold and warm groups; only graphs on which ALL methods ran):
-  Friedman  -> are there any differences between the methods at all?
-  Nemenyi   -> critical difference CD: methods whose average ranks differ by more than CD differ significantly
-Warm vs cold: paired Wilcoxon signed-rank test over graphs, one test per algorithm, Holm correction across algorithms.
+No significance tests: methods are compared through gap, gap_ub, hit rate, rank and time (cold and warm groups
+are ranked separately). Warm vs cold is a paired comparison of Warm X and X on the same graphs.
 
 Graphs not named N<n>_<TYPE>_D<d>_E<e>_<i> are ignored.
 Bounds: every *bounds*.csv under --bounds-root with columns filename,low,up[,gap,opt] (opt==1 -> low is optimal).
@@ -28,7 +26,7 @@ Config strings are parsed as `name=value` pairs, e.g. "k=2,mode=1,T0=0.5".
   --split-param "ALGO:*"         split ALGO by ALL its parameters (every distinct config = separate method)
   --split-param                  (no arguments) the same for EVERY algorithm
   --split-param "ALGO:T0" "ALGO2:k"   several algorithms at once; give a parameter in a separate run for one-at-a-time
-Splitting applies to rankings, Friedman/Nemenyi and warm vs cold alike (Warm X is paired with X per split).
+Splitting applies to rankings and warm vs cold alike (Warm X is paired with X per split).
 Dropping configs:
   --exclude "ALGO:REGEX"         drop configs of ALGO whose config string matches REGEX (document it in the thesis!)
 Put these options AFTER the result CSVs, otherwise they swallow them.
@@ -226,78 +224,20 @@ def bound_tightness(df):
                                   max_bound_gap_pct=("bound_gap_pct", "max")).reset_index()
 
 
-# ------------------------------------------------------------------ tests
-def friedman_nemenyi(gm, alpha):
-    """Friedman test + Nemenyi critical difference. Blocks = graphs, treatments = methods, value = mean gap.
-    Returns None when there are fewer than 3 graphs or 3 methods with complete results."""
-    from scipy.stats import friedmanchisquare, studentized_range
-    piv = gm.pivot_table(index="graph", columns="method", values="gap").dropna()
-    n, k = piv.shape
-    if n < 3 or k < 3:
-        return None
-    chi2, p = friedmanchisquare(*[piv[c] for c in piv.columns])
-    ranks = piv.rank(axis=1).mean().sort_values()
-    q = studentized_range.ppf(1 - alpha, k, np.inf) / np.sqrt(2)
-    cd = q * np.sqrt(k * (k + 1) / (6 * n))
-    out = pd.DataFrame({"method": ranks.index, "avg_rank": ranks.values,
-                        "mean_gap": piv.mean()[ranks.index].values})
-    out["indistinguishable_from_best"] = out["avg_rank"] - out["avg_rank"].iloc[0] <= cd
-    return dict(n=n, k=k, chi2=chi2, p=p, cd=cd, ranks=out)
-
-
-def plot_ranks(res, path, label):
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        return
-    r = res["ranks"]
-    fig, ax = plt.subplots(figsize=(7, 0.35 * len(r) + 1.8))
-    ax.barh(r["method"], r["avg_rank"], color="tab:blue", alpha=.85)
-    best = r["avg_rank"].iloc[0]
-    ax.axvline(best + res["cd"], color="red", ls="--", label=f"best + CD ({res['cd']:.2f})")
-    ax.invert_yaxis()
-    ax.set_xlabel("average Friedman rank (lower = better)")
-    ax.set_title(f"[{label}] Friedman p={res['p']:.3g}, {res['n']} graphs x {res['k']} methods", fontsize=9)
-    ax.legend(fontsize=8)
-    ax.grid(alpha=.3)
-    fig.tight_layout()
-    fig.savefig(path, dpi=140)
-    plt.close(fig)
-
-
-def holm(p):
-    """Holm step-down adjustment of p-values."""
-    p = np.asarray(p, float)
-    order = np.argsort(p)
-    adj = np.empty(len(p))
-    run = 0.0
-    for r, i in enumerate(order):
-        run = max(run, (len(p) - r) * p[i])
-        adj[i] = min(1.0, run)
-    return adj
-
-
+# ------------------------------------------------------------------ warm vs cold
 def warm_vs_cold(gm):
-    from scipy.stats import wilcoxon
+    """Paired comparison of Warm X vs X on the same graphs (gain_pp = cold gap - warm gap; > 0 => warm is better)."""
     w, c = gm[gm.is_warm], gm[~gm.is_warm]
     m = w[["graph", "base_method", "gap", "time", "hit_rate"]].merge(
         c[["graph", "base_method", "gap", "time", "hit_rate"]], on=["graph", "base_method"], suffixes=("_warm", "_cold"))
-    rows = []
-    for a, s in m.groupby("base_method"):
-        d = s["gap_cold"] - s["gap_warm"]                 # > 0 => warm is better
-        try:
-            p = float(wilcoxon(d).pvalue) if (d.abs() > 1e-12).any() else 1.0
-        except ValueError:
-            p = 1.0
-        rows.append(dict(method=a, graphs=len(s), gap_cold=s["gap_cold"].mean(), gap_warm=s["gap_warm"].mean(),
-                         gain_pp=d.mean(), warm_better_frac=(d > 1e-12).mean(),
-                         hit_cold=s["hit_rate_cold"].mean(), hit_warm=s["hit_rate_warm"].mean(),
-                         extra_time_s=(s["time_warm"] - s["time_cold"]).mean(), p=p))
-    out = pd.DataFrame(rows)
-    out["p_holm"] = holm(out["p"].values)
-    return out
+    m["gain_pp"] = m["gap_cold"] - m["gap_warm"]
+    m["extra_time"] = m["time_warm"] - m["time_cold"]
+    out = m.groupby("base_method").agg(
+        graphs=("graph", "nunique"), gap_cold=("gap_cold", "mean"), gap_warm=("gap_warm", "mean"),
+        gain_pp=("gain_pp", "mean"), warm_better_frac=("gain_pp", lambda x: (x > 1e-12).mean()),
+        hit_cold=("hit_rate_cold", "mean"), hit_warm=("hit_rate_warm", "mean"),
+        extra_time_s=("extra_time", "mean")).reset_index()
+    return out.rename(columns={"base_method": "method"})
 
 
 # ------------------------------------------------------------------ reporting
@@ -307,9 +247,13 @@ def show(title, d):
         print(d.to_string(index=False) if len(d) else "(empty)")
 
 
-def run_group(gm, label, outdir, alpha, plots):
+def run_group(gm, label, outdir):
     os.makedirs(outdir, exist_ok=True)
     print(f"\n{'#' * 80}\n# {label.upper()} ({gm.method.nunique()} methods, {gm.graph.nunique()} graphs)\n{'#' * 80}")
+    per_g = gm.groupby("graph")["method"].nunique()
+    if per_g.nunique() > 1:
+        print(f"[!] methods per graph differ ({per_g.min()}..{per_g.max()}): partial run? ranks are only comparable "
+              f"between methods that ran on the same graphs")
     overall = summarize(gm, ["method"])
     tables = {"summary_overall": overall, "summary_by_type": summarize(gm, ["gtype", "method"]),
               "summary_by_N": summarize(gm, ["N", "method"]), "summary_by_density": summarize(gm, ["density", "method"]),
@@ -321,31 +265,12 @@ def run_group(gm, label, outdir, alpha, plots):
         p = gm.pivot_table(index="method", columns=by, values="gap", aggfunc="mean").reindex(overall["method"])
         show(f"[{label}] mean gap (%) by {by}", p.reset_index())
 
-    try:
-        res = friedman_nemenyi(gm, alpha)
-    except ImportError:
-        print("scipy not installed -> no statistical tests (pip install scipy)")
-        return
-    if res is None:
-        print(f"[{label}] tests skipped (need >= 3 graphs and >= 3 methods with complete results)")
-        return
-    print(f"\n[{label}] Friedman: chi2={res['chi2']:.2f}, df={res['k'] - 1}, p={res['p']:.3g} "
-          f"({res['n']} graphs x {res['k']} methods); Nemenyi CD (alpha={alpha:g}) = {res['cd']:.3f}")
-    show(f"[{label}] average ranks", res["ranks"])
-    res["ranks"].to_csv(os.path.join(outdir, "friedman_ranks.csv"), index=False)
-    pd.DataFrame([dict(group=label, n_graphs=res["n"], k_methods=res["k"], chi2=res["chi2"], p=res["p"],
-                       cd=res["cd"], alpha=alpha)]).to_csv(os.path.join(outdir, "friedman_summary.csv"), index=False)
-    if plots:
-        plot_ranks(res, os.path.join(outdir, "ranks_cd.png"), label)
-
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results", nargs="+", help="CSV(s) from benchmark_all.py")
     ap.add_argument("--bounds-root", default=".")
     ap.add_argument("--out-dir", default="analysis")
-    ap.add_argument("--alpha", type=float, default=0.05, help="significance level (default 0.05)")
-    ap.add_argument("--no-plots", action="store_true")
     ap.add_argument("--list-params", action="store_true", help="print config parameters per algorithm and exit")
     ap.add_argument("--split-mode", nargs="*", default=None, metavar="ALGO",
                     help="split by `mode` (no names: algorithms in CONFIG_LABELS)")
@@ -380,15 +305,12 @@ def main():
         if df[mask].empty:
             print(f"\n(no {label} runs found)")
             continue
-        run_group(per_graph_method(df[mask]), label, os.path.join(args.out_dir, label), args.alpha, not args.no_plots)
+        run_group(per_graph_method(df[mask]), label, os.path.join(args.out_dir, label))
 
     if df.is_warm.any() and (~df.is_warm).any():
-        try:
-            wc = warm_vs_cold(per_graph_method(df))
-            wc.to_csv(os.path.join(args.out_dir, "warm_vs_cold.csv"), index=False)
-            show("Warm vs cold (gain_pp > 0 => warm better; p_holm = Wilcoxon with Holm correction)", wc)
-        except ImportError:
-            print("scipy not installed -> no warm vs cold test")
+        wc = warm_vs_cold(per_graph_method(df))
+        wc.to_csv(os.path.join(args.out_dir, "warm_vs_cold.csv"), index=False)
+        show("Warm vs cold (gain_pp > 0 => warm better)", wc)
     print(f"\nEverything written to {args.out_dir}/")
 
 
